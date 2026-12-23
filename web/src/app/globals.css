@@ -18,4 +18,6 @@ html, body { height: 100%; background: var(--surface-0); color: var(--text-prima
 body { font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
 /* Tanpa backdrop-filter: blur di atas kanvas 3D yang terus bergerak berat untuk GPU laptop. */
 .panel { background: color-mix(in srgb, var(--surface-1) 95%, transparent); border: 1px solid var(--line); border-radius: 10px; }
+/* Bilah gulir tipis dan senada panel; bilah bawaan Windows lebar dan terang. */
+* { scrollbar-width: thin; scrollbar-color: #4a4e52 transparent; }
 .muted { color: var(--text-secondary); }

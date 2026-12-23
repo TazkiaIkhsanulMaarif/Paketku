@@ -27,7 +27,6 @@ export default function RadarPanel() {
   return (
     <div className="space-y-3">
       <PanelIntro
-        kicker="Radar · Demand Planning"
         title="Puncak Lebaran 2026 terdeteksi 8 minggu sebelumnya"
         lede={<>
           Model regresi dengan variabel hari raya menghasilkan WAPE {fmtPct(u(best)?.WAPE ?? 0)} pada data uji 2026, dibandingkan

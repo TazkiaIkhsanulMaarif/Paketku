@@ -35,7 +35,6 @@ export default function IntelPanel() {
   return (
     <div className="space-y-3">
       <PanelIntro
-        kicker="Intel · Data"
         title="Hasil uji hipotesis dan keandalan sumber data"
         lede={<>
           Empat hipotesis beserta kriterianya ditetapkan sebelum analisis. {h.length - ok} di antaranya tidak terbukti dan tetap

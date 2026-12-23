@@ -45,7 +45,6 @@ export default function PengaruhPanel() {
   return (
     <div className="space-y-3">
       <PanelIntro
-        kicker="Pengaruh · Marketing"
         title="Share of search J&T turun saat volume paketnya naik"
         lede="Share of search umum dipakai sebagai proksi pangsa pasar. Pada kurir, proksi ini tidak konsisten. Porsi pencarian J&T menurun, sementara volume paketnya meningkat."
         tiles={[

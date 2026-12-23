@@ -34,7 +34,6 @@ export default function SuaraPanel() {
   return (
     <div className="space-y-3">
       <PanelIntro
-        kicker="Suara Pelanggan · CX"
         title={overlap
           ? `Porsi keluhan tertinggi di ${STAGE_LABEL[s1.stage].toLowerCase()}, tetapi belum signifikan`
           : `Porsi keluhan tertinggi di ${STAGE_LABEL[s1.stage].toLowerCase()}`}

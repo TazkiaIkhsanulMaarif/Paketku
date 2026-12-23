@@ -161,10 +161,14 @@ export default function Game() {
             <aside ref={sheetRef} key={mission === "off" ? "mode" : mission}
                    className="panel pointer-events-auto absolute inset-x-0 bottom-0 flex max-h-[46dvh] flex-col text-xs lg:inset-x-auto lg:left-0 lg:top-0 lg:max-h-none lg:w-[420px]">
               {!missionPanel && (
-                <button onClick={() => setPanelOpen(false)} aria-label="Tutup panel"
-                        className="absolute right-2 top-2 z-10 grid h-7 w-7 place-items-center rounded-md muted hover:bg-white/10 hover:text-white">✕</button>
+                // kepala panel tidak ikut tergulung, sehingga isi memakai lebar penuh tanpa tertimpa tombol tutup
+                <div className="flex items-center justify-between gap-2 pl-3 pr-1.5 pt-1.5">
+                  <span className="text-[11px] uppercase tracking-wide muted">{modeName} · {MODES.find((m) => m.id === mode)?.role}</span>
+                  <button onClick={() => setPanelOpen(false)} aria-label="Tutup panel"
+                          className="grid h-7 w-7 shrink-0 place-items-center rounded-md muted hover:bg-white/10 hover:text-white">✕</button>
+                </div>
               )}
-              <div className="min-h-0 flex-1 overflow-y-auto p-3 pr-9">
+              <div className={`min-h-0 flex-1 overflow-y-auto px-3 pb-3 ${missionPanel ? "pt-3" : "pt-0.5"}`}>
                 {missionPanel ? <MissionPanel />
                   : mode === "radar" ? <RadarPanel /> : mode === "suara" ? <SuaraPanel /> : mode === "pengaruh" ? <PengaruhPanel /> : mode === "intel" ? <IntelPanel /> : <LogistikPanel />}
                 {mode !== "pengaruh" && mode !== "intel" && (

@@ -35,7 +35,6 @@ export default function LogistikPanel() {
     <div className="space-y-3">
       {fromBt && nv && lv && (
         <PanelIntro
-          kicker="Logistik · Operations"
           title={`Cadangan ${pctTxt(fromBt.buffer_dari_backtest)} di atas ramalan menurunkan biaya ${Math.round(saving * 100)}% dibandingkan naive`}
           lede={<>
             Tingkat cadangan dipilih dari backtest 2024–25 dan dievaluasi pada data 2026. Biaya kekurangan diasumsikan {costRatio}×

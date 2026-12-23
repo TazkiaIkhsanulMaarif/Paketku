@@ -23,16 +23,15 @@ const MIN_ZOOM = 5;
 const MAX_ZOOM = 70;
 /** Batas titik pandang saat zoom maksimum: seluruh alas diorama (46 × 26) bisa dijelajahi. */
 const WORLD = { x0: -21, x1: 21, z0: -12, z1: 12 };
-/** Ruang geser di zoom awal: kecil, supaya dunia tetap di tengah layar. */
-const SLACK = 3;
-/** Zoom yang memuat seluruh alas (±50 × 34 satuan layar termasuk menara) di area layar yang tidak tertutup UI. */
-const fitZoom = (w: number, h: number) => Math.min(30, Math.max(MIN_ZOOM, Math.min(w / 50, h / 31)));
+/** Ruang geser di zoom awal: secukupnya untuk melihat tepi alas yang terpotong, dunia tetap di tengah layar. */
+const SLACK = 4;
+/** Zoom awal sekaligus batas zoom out: area bebas UI memuat 40 × 25 satuan layar, yaitu seluruh bangunan; tepi alas yang kosong terpotong. */
+const fitZoom = (w: number, h: number) => Math.min(40, Math.max(MIN_ZOOM, Math.min(w / 40, h / 25)));
 const freeFit = () => fitZoom(window.innerWidth - inset.left, window.innerHeight - inset.top - inset.bottom - 8);
 const base = { zoom: ZOOM };
-const minZoom = (fit: number) => Math.min(12, fit * 0.8);
 
 /**
- * Kunci geser kamera. Pada zoom awal titik pandang hanya bisa bergeser ±3 satuan dari tengah;
+ * Kunci geser kamera. Pada zoom awal titik pandang hanya bisa bergeser ±4 satuan dari tengah;
  * makin diperbesar, batasnya melebar sampai tepi alas. Kamera ikut digeser sejauh koreksi target.
  */
 const _v = new THREE.Vector3();
@@ -54,7 +53,7 @@ function ClampPan() {
       if (fit !== base.zoom) {
         camera.zoom = Math.min(MAX_ZOOM, (camera.zoom * fit) / base.zoom);
         base.zoom = fit;
-        if (controls) controls.minZoom = minZoom(fit);
+        if (controls) controls.minZoom = fit;
         camera.updateProjectionMatrix();
       }
     }
@@ -127,7 +126,11 @@ function LabelProjector() {
       const p = anchors[id];
       if (!p) continue;
       v.set(p[0], p[1], p[2]).project(camera);
-      const x = (v.x * 0.5 + 0.5) * size.width;
+      let x = (v.x * 0.5 + 0.5) * size.width;
+      // bangunan masih terlihat di dekat tepi: label ditahan di dalam area bebas agar tidak terpotong
+      if (id !== "capacity" && x > inset.left && x < size.width) {
+        x = Math.min(size.width - w / 2 - 4, Math.max(inset.left + w / 2 + 4, x));
+      }
       const y = (-v.y * 0.5 + 0.5) * size.height;
       el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`;
       const x0 = x - w / 2, x1 = x + w / 2 - (id === "capacity" ? CAPACITY_PAD : 0);
@@ -394,7 +397,7 @@ export default function Scene() {
     }}>
       <color attach="background" args={["#101214"]} />
       <OrthographicCamera makeDefault position={[TARGET[0] + 28, 26, TARGET[2] + 28]} zoom={zoom} near={-100} far={300} />
-      <MapControls makeDefault enableRotate={false} minZoom={minZoom(zoom)} maxZoom={MAX_ZOOM} target={TARGET} screenSpacePanning />
+      <MapControls makeDefault enableRotate={false} minZoom={zoom} maxZoom={MAX_ZOOM} target={TARGET} screenSpacePanning />
       <ClampPan />
       {/* senja: langit dingin, pantulan tanah hangat, matahari rendah kekuningan, cahaya pinggir kebiruan */}
       <hemisphereLight args={["#c3cfdb", "#4a3f35", 1.25]} />
