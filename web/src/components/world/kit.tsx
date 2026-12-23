@@ -1,6 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useFrame } from "@react-three/fiber";
+import { useRef, type ReactNode } from "react";
 import * as THREE from "three";
 import { useGame } from "@/lib/store";
 
@@ -69,27 +70,71 @@ export const G = {
 };
 
 const cache = new Map<string, THREE.Material>();
+let glowF = 1; // pengali cahaya jendela dan layar, naik saat malam
 /** Material standar bersama (satu instans per kombinasi warna/emisi/transparansi). */
 export function mat(c: string, glow = 0, opacity = 1): THREE.Material {
   const key = `${c}|${glow}|${opacity}`;
   let m = cache.get(key);
   if (!m) {
     m = new THREE.MeshStandardMaterial({
-      color: c, roughness: 0.85, emissive: glow ? c : "#000000", emissiveIntensity: glow,
+      color: c, roughness: 0.85, emissive: glow ? c : "#000000", emissiveIntensity: glow * (c === C.lit || c === C.screen ? glowF : 1),
       transparent: opacity < 1, opacity, depthWrite: opacity >= 1,
     });
+    m.userData.shared = true;
     cache.set(key, m);
   }
   return m;
 }
 export const SHADOW = new THREE.MeshBasicMaterial({ color: "#000000", transparent: true, opacity: 0.32, depthWrite: false });
 
+/** Permintaan hitung ulang bayangan dari luar halaman staging; dan menara CS yang diturunkan agar tidak menutupi paket. */
+export const redraw = { shadow: 0, towerCut: false };
+
+/** Penanda untuk Bake: Part boleh digabung; grup LIVE bergerak atau muncul-hilang sehingga dilewati. */
+const PART = { part: true }, NONE = {};
+export const LIVE = { live: true };
+
+/* ------------------------------------------------------------------ cahaya malam */
+
+/** 0 = senja, 1 = malam. */
+export const nightK = { k: 0 };
+/** Kalikan cahaya semua jendela, lampu, dan layar (material bersinar di atas). */
+export function eachGlow(f: number) {
+  glowF = f;
+  for (const [key, m] of cache) {
+    const [c, glow] = key.split("|");
+    if (+glow > 0 && (c === C.lit || c === C.screen)) (m as THREE.MeshStandardMaterial).emissiveIntensity = +glow * f;
+  }
+}
+const additive = (color: string) => new THREE.MeshBasicMaterial({ color, vertexColors: true, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, visible: false });
+/** Sorot lampu kendaraan dan genangan cahaya lampu jalan; pudar lewat warna titik sudut. */
+export const BEAM = additive("#ffe3ae"), POOL = additive("#ffd596");
+function fade(g: THREE.BufferGeometry, f: (x: number, z: number) => number) {
+  const p = g.attributes.position, col = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) col.fill(Math.max(0, f(p.getX(i), p.getZ(i))), i * 3, i * 3 + 3);
+  g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  return g;
+}
+export const POOL_GEO = fade(new THREE.RingGeometry(0, 1, 28, 4).rotateX(-Math.PI / 2), (x, z) => Math.max(0, 1 - Math.hypot(x, z)) ** 2);
+const BEAM_GEO = (() => {
+  const g = new THREE.PlaneGeometry(1, 1, 6, 4).rotateX(-Math.PI / 2).translate(0.5, 0, 0), p = g.attributes.position;
+  fade(g, (x, z) => Math.max(0, 1 - x) ** 1.6 * Math.max(0, 1 - Math.abs(z) * 2));
+  for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) * (0.35 + p.getX(i) * 0.9));
+  return g;
+})();
+/** Sorot lampu depan; padam saat kendaraan parkir. */
+export function Beam({ x, l, w, on }: { x: number; l: number; w: number; on: () => boolean }) {
+  const m = useRef<THREE.Mesh>(null);
+  useFrame(() => { if (m.current) m.current.visible = nightK.k > 0 && on(); });
+  return <mesh ref={m} geometry={BEAM_GEO} material={BEAM} position={[x, 0.03, 0]} scale={[l, 1, w]} raycast={noRay} renderOrder={2} />;
+}
+
 type PartProps = { p: V3; s: V3 | number; c?: string; m?: THREE.Material; g?: THREE.BufferGeometry; r?: V3; glow?: number; o?: number; cast?: boolean; ray?: boolean };
 /** Satu bagian benda: geometri dan material bersama, tidak menangkap klik kecuali ray. */
 export function Part({ p, s, c = C.trim, m, g = G.box, r, glow = 0, o = 1, cast = false, ray = false }: PartProps) {
   return (
     <mesh geometry={g} material={m ?? mat(c, glow, o)} position={p} scale={s} rotation={r}
-          castShadow={cast} receiveShadow raycast={ray ? undefined : noRay} />
+          castShadow={cast} receiveShadow raycast={ray ? undefined : noRay} userData={ray ? NONE : PART} />
   );
 }
 

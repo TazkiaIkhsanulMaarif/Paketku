@@ -38,6 +38,8 @@ button:active:not(:disabled) { scale: .96; }
 .fx-tick { animation: fx-tick .5s ease-out; }
 .fx-row { animation: fx-rise .35s ease-out both; }
 [role="tabpanel"] { animation: fx-slide .2s ease-out; }
+.track-now { animation: track-now 1.4s ease-in-out infinite; }
+@keyframes track-now { 50% { opacity: .35; } }
 @keyframes fx-fade { from { opacity: 0; } }
 @keyframes fx-slide { from { opacity: 0; transform: translateY(6px); } }
 @keyframes fx-pop { from { opacity: 0; scale: .94; } }

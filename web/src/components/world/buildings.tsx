@@ -1,14 +1,16 @@
 "use client";
 
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
 import * as THREE from "three";
-import { focusStation, type Station } from "@/lib/stations";
+import { STATIONS, focusStation, type Station } from "@/lib/stations";
 import { STATION_STAGE, heatColor, stageShares } from "@/lib/cx";
 import { useGame, type StationId } from "@/lib/store";
 import { play, reducedMotion } from "@/lib/fx";
-import { C, G, Group, Part, clock, gableGeo, mat, noRay, seg, ease, weekRatio, isPlaying, type V3 } from "./kit";
+import { C, G, Group, LIVE, Part, clock, gableGeo, mat, nightK, noRay, redraw, seg, ease, weekRatio, isPlaying, type V3 } from "./kit";
 import { BAY, BIKE_JOB, DOCK_IN, DOCK_OUT, HOUSES, KIOSK_CAGE, PICKUP_CAGE, RACK_X, SLOT_X, WINDOW, doorOf, sim, slotZ, type House } from "./layout";
+import { Bake } from "./bake";
+import { track } from "./track";
 
 /* ------------------------------------------------------------------ pembungkus bangunan */
 
@@ -21,6 +23,31 @@ export function StationGroup({ s, children }: { s: Station; children: (wall: str
   const body = useRef<THREE.Group>(null);
   const t = useRef(9);
   useEffect(() => { if (selected && !reducedMotion()) t.current = 0; }, [selected]);
+  // pembukaan: bangunan naik dari tanah berurutan mengikuti alur paket
+  const rise = useRef(0);
+  const delay = STATIONS.indexOf(s) * 0.13;
+  useLayoutEffect(() => {
+    if (reducedMotion()) rise.current = 9;
+    else if (rise.current === 0) body.current!.scale.y = 0.001;
+  }, []);
+  useFrame((_, dt) => {
+    if (rise.current > 2 || !body.current) return;
+    rise.current += Math.min(dt, 0.05);
+    const v = seg(rise.current, 0.15 + delay, 0.95 + delay) - 1;
+    body.current.scale.y = Math.max(0.001, 1 + 2.2 * v ** 3 + 1.2 * v ** 2);
+  });
+  // menara menutupi halaman Loket Pickup dari arah kamera: diturunkan selama paket berada di sana
+  const cut = useRef(0);
+  useFrame((_, dt) => {
+    if (s.id !== "cs" || !body.current || rise.current <= 2) return;
+    const to = track.step === 0 || track.step === 1 ? 1 : 0;
+    redraw.towerCut = to === 1;
+    if (cut.current === to) return;
+    cut.current = reducedMotion() ? to : seg(cut.current + Math.sign(to - cut.current) * Math.min(dt, 0.05) / 0.6, 0, 1);
+    body.current.scale.y = Math.max(0.001, 1 - ease(cut.current));
+    body.current.visible = cut.current < 1;
+    redraw.shadow = 1;
+  });
   // pantulan kecil saat dipilih: bangunan memanjang lalu kembali ke tinggi semula
   useFrame((_, dt) => {
     if (t.current > 1 || !body.current) return;
@@ -53,7 +80,7 @@ export function StationGroup({ s, children }: { s: Station; children: (wall: str
         <meshStandardMaterial color={C.lot} roughness={1} />
       </mesh>
       {(selected || hover) && <Brackets w={w + 1.3} d={d + 1.3} strong={selected} />}
-      <group ref={body}>{children(wall)}</group>
+      <group ref={body}><Bake wall={C.wall}>{children(wall)}</Bake></group>
     </group>
   );
 }
@@ -192,6 +219,9 @@ function Belt({ a, b, y = 0.32 }: { a: [number, number]; b: [number, number]; y?
   );
 }
 
+/** Paket latar disembunyikan bila bertumpuk dengan paket yang sedang diikuti. */
+const nearTrack = (x: number, z: number) => track.visible && Math.abs(track.pos[0] - x) < 0.4 && Math.abs(track.pos[2] - z) < 0.4;
+
 function SorterParcels({ ox, oz }: { ox: number; oz: number }) {
   const MAXL = 14;
   const loop = useRef<(THREE.Mesh | null)[]>([]);
@@ -202,8 +232,8 @@ function SorterParcels({ ox, oz }: { ox: number; oz: number }) {
     const n = Math.max(3, Math.min(MAXL, Math.round(5 * weekRatio())));
     loop.current.forEach((m, k) => {
       if (!m) return;
-      m.visible = k < n;
       const [x, z] = onLoop(t * 0.55 + (k / n) * loopLen);
+      m.visible = k < n && !nearTrack(x + ox, z + oz);
       m.position.set(x, 0.45, z);
     });
     // paket turun ke dok keluar hanya saat truk di dok itu sedang dimuat
@@ -227,7 +257,6 @@ function SorterParcels({ ox, oz }: { ox: number; oz: number }) {
       m.visible = v.tag === "unload" && v.u < 0.95;
       m.position.set(DOCK_IN - ox, 0.45, 2.45 - u * 3.05);
     }
-    void oz;
   });
   const parcel = (ref: React.MutableRefObject<(THREE.Mesh | null)[]>, k: number, c = C.parcel) => (
     <mesh key={k} ref={(el) => { ref.current[k] = el; }} geometry={G.box} material={mat(c)} scale={[0.22, 0.17, 0.2]} raycast={noRay} />
@@ -252,7 +281,7 @@ function SortWorkers() {
       {[-1.0, 1.0, 3.0].map((x, k) => (
         <group key={x} position={[x, 0.08, -1.85]} rotation={[0, -Math.PI / 2, 0]}>
           <Figure p={[0, 0, 0]} />
-          <group ref={(el) => { arms.current[k] = el; }} position={[0.02, 0.41, 0]}>
+          <group userData={LIVE} ref={(el) => { arms.current[k] = el; }} position={[0.02, 0.41, 0]}>
             <Part p={[0.06, -0.06, 0.1]} s={[0.15, 0.035, 0.035]} c={C.vest} />
           </group>
         </group>
@@ -377,7 +406,7 @@ export function PickupShop({ s, wall }: { s: Station; wall: string }) {
           {[0.35, 0.75].map((y) => <Part key={y} p={[x, y, -fz + 0.4]} s={[0.6, 0.25, 0.28]} c={y > 0.5 ? C.parcel : C.parcelDark} />)}
         </group>
       ))}
-      <group ref={staff} position={[-0.2, 0.08, fz - 0.85]} rotation={[0, -Math.PI / 2, 0]}>
+      <group userData={LIVE} ref={staff} position={[-0.2, 0.08, fz - 0.85]} rotation={[0, -Math.PI / 2, 0]}>
         <Figure p={[0, 0, 0]} shirt={C.jacket} />
       </group>
       <Cage p={[PICKUP_CAGE[0] - ox, 0.08, PICKUP_CAGE[2] - oz]} get={() => sim.cage} max={9} />
@@ -411,6 +440,7 @@ function HubFlow({ ox, oz }: { ox: number; oz: number }) {
         const dd = ((p.u * 2.2 + j / 3) % 1) * (L1 + L2);
         const [x, z] = dd < L1 ? [bx, -4.25 - dd] : [bx + (dd - L1), -7.15];
         m.position.set(x - ox, 0.45, z - oz);
+        if (nearTrack(x, z)) m.visible = false;
       }
     });
   });
@@ -497,7 +527,7 @@ export function Hub({ s, wall }: { s: Station; wall: string }) {
       {BAY.map((bx) => <Belt key={bx} a={[bx - ox, 1.35]} b={[bx - ox, -1.55]} y={0.28} />)}
       {/* pekerja bongkar di tiap bay */}
       {BAY.map((bx, k) => (
-        <group key={bx} ref={(el) => { workers.current[k] = el; }} position={[bx - ox + 0.45, 0.08, 1.0]}>
+        <group key={bx} userData={LIVE} ref={(el) => { workers.current[k] = el; }} position={[bx - ox + 0.45, 0.08, 1.0]}>
           <Figure p={[0, 0, 0]} />
         </group>
       ))}
@@ -616,7 +646,7 @@ export function Kiosk({ s, wall }: { s: Station; wall: string }) {
       {/* pelanggan klaim dengan ponsel */}
       <group position={[0.3, 0.02, d / 2 + 0.5]} rotation={[0, Math.PI / 2, 0]}>
         <Figure p={[0, 0, 0]} shirt="#6d6459" />
-        <group ref={phone} position={[0.02, 0.41, -0.095]}>
+        <group userData={LIVE} ref={phone} position={[0.02, 0.41, -0.095]}>
           <Part p={[0.09, 0, 0]} s={[0.18, 0.035, 0.035]} c="#6d6459" />
           <Part p={[0.18, 0.02, 0]} s={[0.02, 0.07, 0.04]} c={C.screen} glow={0.8} />
         </group>
@@ -645,7 +675,7 @@ function HouseModel({ k, wall, door, win }: { k: number; wall: string; door: (el
       <mesh geometry={gableGeo(1.1, 1.05, 0.45)} material={mat(HOUSE_ROOFS[k % HOUSE_ROOFS.length])} position={[0, wh, 0]} raycast={noRay} castShadow />
       {/* pintu (berengsel), kusen, teras */}
       <Part p={[-0.2, 0.28, fz + 0.005]} s={[0.24, 0.48, 0.02]} c={C.dark} />
-      <group ref={door} position={[-0.32, 0.28, fz + 0.02]}>
+      <group userData={LIVE} ref={door} position={[-0.32, 0.28, fz + 0.02]}>
         <Part p={[0.11, 0, 0]} s={[0.22, 0.46, 0.03]} c="#6e5a48" />
       </group>
       <Part p={[-0.2, 0.05, fz + 0.15]} s={[0.4, 0.05, 0.28]} c="#6f7478" />
@@ -682,10 +712,10 @@ export function Neighborhood({ s, wall }: { s: Station; wall: string }) {
     wins.forEach((m, k) => {
       const slot = Math.floor(t / 9 + k * 0.37);
       const on = ((slot * 9301 + k * 49297) % 233280) / 233280 > 0.3;
+      m.emissiveIntensity = on ? 0.45 + 0.6 * nightK.k : 0;
       if (winState.current[k] === on) return;
       winState.current[k] = on;
       m.color.set(on ? C.lit : C.glass);
-      m.emissiveIntensity = on ? 0.45 : 0;
     });
   });
   const lx = (x: number) => x - ox, lz = (z: number) => z - oz;
@@ -711,7 +741,7 @@ export function Neighborhood({ s, wall }: { s: Station; wall: string }) {
             <group position={[lx(hs.x), 0.1, lz(hs.z)]} rotation={[0, rot, 0]}>
               <HouseModel k={k} wall={wall} win={wins[k]} door={(el) => { doors.current[k] = el; }} />
               {/* penghuni di ambang pintu saat menerima paket */}
-              <group ref={(el) => { residents.current[k] = el; }} position={[-0.2, 0, 0.32]} rotation={[0, -Math.PI / 2, 0]} visible={false}>
+              <group userData={LIVE} ref={(el) => { residents.current[k] = el; }} position={[-0.2, 0, 0.32]} rotation={[0, -Math.PI / 2, 0]} visible={false}>
                 <Figure p={[0, 0, 0]} shirt={["#56695a", "#6b5a52", "#4f6b7a"][k % 3]} />
               </group>
             </group>

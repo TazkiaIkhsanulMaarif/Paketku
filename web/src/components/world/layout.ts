@@ -205,6 +205,8 @@ export const sim = {
   vanCargo: 0,
   truckCargo: [0, 0, 0],
   csHit: [] as number[],
+  /** Posisi kurir (orangnya, bukan motornya) dan apakah sedang memegang paket. Diisi Bikes. */
+  riders: BIKE_JOB.map(() => ({ x: 0, z: 0, a: 0, carry: false })),
 };
 
 const prev = new Map<Fleet, string[]>();

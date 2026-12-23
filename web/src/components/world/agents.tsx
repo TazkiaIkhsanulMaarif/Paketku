@@ -4,10 +4,12 @@ import { useFrame } from "@react-three/fiber";
 import { Billboard } from "@react-three/drei";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
-import { C, G, Part, SHADOW, SHIRTS, arc, clock, ease, isPlaying, mat, noRay, path, seg, at, type Path, type Pt, type V3 } from "./kit";
+import { Beam, C, G, LIVE, Part, SHADOW, SHIRTS, arc, clock, ease, isPlaying, mat, noRay, path, seg, at, type Path, type Pt, type V3 } from "./kit";
 import {
   BIKE_JOB, HOUSES, KIOSK_CAGE, KIOSK_COUNTER, PICKUP_CAGE, PICKUP_COUNTER, VAN_BAY, WINDOW, bikeStop, doorOf, gateOf, sim, stepSim, windowZ,
 } from "./layout";
+import { Bake } from "./bake";
+import { track } from "./track";
 import { DESKS } from "./buildings";
 import { UnitHit } from "./units";
 
@@ -74,7 +76,7 @@ function RearDoors({ x, y, h, w, refs }: { x: number; y: number; h: number; w: n
     <>
       <Part p={[x - 0.004, y, 0]} s={[0.01, h * 0.92, w * 0.92]} c="#15181a" />
       {[1, -1].map((sz, i) => (
-        <group key={sz} ref={(el) => { refs[i] = el; }} position={[x - 0.01, y, (sz * w) / 2]}>
+        <group key={sz} userData={LIVE} ref={(el) => { refs[i] = el; }} position={[x - 0.01, y, (sz * w) / 2]}>
           <Part p={[0, 0, (-sz * w) / 4]} s={[0.02, h, w / 2 - 0.01]} c={C.truck} />
           <Part p={[-0.012, 0, (-sz * w) / 2.2]} s={[0.01, h * 0.8, 0.015]} c={C.steel} />
         </group>
@@ -124,7 +126,7 @@ export function Trucks() {
   const doors = useMemo(() => [0, 1, 2].map(() => [null, null] as (THREE.Group | null)[]), []);
   const ang = useRef<number[]>([]);
   useFrame((_, dt) => {
-    stepSim(Math.min(dt, 0.1));
+    stepSim(Math.min(dt, 0.1) * track.tempo); // dunia dipercepat hanya saat mengikuti paket
     sim.trucks.poses.forEach((p, k) => {
       const o = g.current[k];
       if (!o) return;
@@ -139,7 +141,8 @@ export function Trucks() {
     <>
       {[0, 1, 2].map((k) => (
         <group key={k} ref={(el) => { g.current[k] = el; }}>
-          <TruckModel doors={doors[k]} k={k} />
+          <Bake><TruckModel doors={doors[k]} k={k} /></Bake>
+          <Beam x={1.05} l={2.4} w={1.3} on={() => sim.trucks.poses[k].moving} />
           <UnitHit id={`truk:${k}`} p={[0, 0.5, 0]} s={[2.3, 1.1, 0.9]} />
         </group>
       ))}
@@ -184,6 +187,8 @@ export function Van() {
     <>
       <group ref={g}>
         <UnitHit id="van" p={[0, 0.4, 0]} s={[1.5, 0.9, 0.8]} />
+        <Beam x={0.65} l={1.9} w={1.1} on={() => sim.van.poses[0].moving} />
+        <Bake>
         <BlobShadow s={[1.45, 0.75]} />
         {[0.42, -0.42].map((x) => [0.26, -0.26].map((z) => <Part key={`${x}${z}`} g={G.wheel} p={[x, 0.1, z]} s={[0.1, 0.1, 0.07]} c="#141618" />))}
         <Part p={[-0.12, 0.42, 0]} s={[1.05, 0.56, 0.58]} c={C.van} />
@@ -196,6 +201,7 @@ export function Van() {
         <Part p={[0.635, 0.3, 0.2]} s={[0.01, 0.05, 0.08]} c={C.lit} glow={1.2} />
         <Part p={[0.635, 0.3, -0.2]} s={[0.01, 0.05, 0.08]} c={C.lit} glow={1.2} />
         <RearDoors x={-0.645} y={0.42} h={0.52} w={0.58} refs={doors} />
+        </Bake>
         <mesh ref={box} geometry={G.box} material={mat(C.parcel)} scale={0.1} visible={false} raycast={noRay} />
       </group>
       <Person rig={loader} shirt={C.jacket} />
@@ -329,13 +335,17 @@ export function Bikes() {
       r.rotation.y = rAng.current[k] ?? tmp.a;
       poseRig(rig, walking ? d * 26 : null, carry);
     });
+    rigs.forEach(({ root, parcel }, k) => {
+      if (root) Object.assign(sim.riders[k], { x: root.position.x, z: root.position.z, a: root.rotation.y, carry: !!parcel?.visible });
+    });
   });
   return (
     <>
       {Array.from({ length: N }, (_, k) => (
         <group key={k}>
           <group ref={(el) => { g.current[k] = el; }}>
-            <BikeModel boxRef={(el) => { extra.current[k] = el; }} />
+            <Bake><BikeModel boxRef={(el) => { extra.current[k] = el; }} /></Bake>
+            <Beam x={0.22} l={1.1} w={0.6} on={() => sim.bikes.poses[k].moving} />
             <UnitHit id={`motor:${k}`} p={[0, 0.3, 0]} s={[0.75, 0.7, 0.5]} />
           </group>
           <Person rig={rigs[k]} shirt={k % 2 ? C.jacket : "#4a5866"} helmet />

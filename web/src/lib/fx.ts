@@ -7,9 +7,10 @@ export const reducedMotion = () => typeof window !== "undefined" && (mq ??= wind
 
 /** Tujuan kamera; dibaca ClampPan tiap frame. home = kembali ke zoom awal dan titik tengah. */
 export type CamGoal = { x: number; z: number; zoom: number } | "home" | null;
-export const cam: { goal: CamGoal } = { goal: null };
-export const focusOn = (x: number, z: number, zoom: number) => { cam.goal = { x, z, zoom }; };
-export const resetView = () => { cam.goal = "home"; };
+/** follow = sasaran yang terus bergerak (perjalanan paket). rate = kecepatan menuju goal. soft = batas geser diterapkan perlahan. */
+export const cam: { goal: CamGoal; follow: { x: number; z: number; zoom: number } | null; rate: number; soft: boolean } = { goal: null, follow: null, rate: 5, soft: false };
+export const focusOn = (x: number, z: number, zoom: number) => { cam.rate = 5; cam.goal = { x, z, zoom }; };
+export const resetView = () => { cam.rate = 5; cam.goal = "home"; };
 
 /* ------------------------------------------------------------------ bunyi (sintesis, tanpa berkas audio) */
 
@@ -20,6 +21,7 @@ const SOUNDS = {
   week: [[660, 0, 0.1, 0.035], [880, 0.07, 0.16, 0.03]],
   ok: [[523, 0, 0.08, 0.05, "triangle"]],
   short: [[196, 0, 0.16, 0.09, "triangle"], [147, 0.08, 0.2, 0.08, "triangle"]],
+  scan: [[1175, 0, 0.07, 0.04]],
   start: [[330, 0, 0.12, 0.06, "triangle"], [440, 0.1, 0.12, 0.06, "triangle"], [659, 0.2, 0.25, 0.06, "triangle"]],
   result: [[392, 0, 0.16, 0.06, "triangle"], [523, 0.12, 0.16, 0.06, "triangle"], [784, 0.24, 0.4, 0.05, "triangle"]],
 } satisfies Record<string, Note[]>;

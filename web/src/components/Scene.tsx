@@ -6,13 +6,17 @@ import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState }
 import * as THREE from "three";
 import { STATIONS } from "@/lib/stations";
 import { PER_LAYER, YARD_COLS, YARD_ROWS, boxesFor, capacityFor, missionYhat, useGame } from "@/lib/store";
-import { C, G, Part, ease, mat, noRay, seg } from "./world/kit";
+import { C, G, Part, ease, mat, noRay, redraw, seg } from "./world/kit";
 import { APRON, AISLE, ROAD, SLOT_X, VAN_BAY, slotZ } from "./world/layout";
 import { inset } from "@/lib/viewport";
 import { BUILDING, StationGroup } from "./world/buildings";
 import { UnitRing, unitPose, unitText } from "./world/units";
 import { cam, play, reducedMotion } from "@/lib/fx";
 import { Bikes, Complaints, Forklift, Pedestrians, Trucks, Van } from "./world/agents";
+import { Atmosphere } from "./world/atmosphere";
+import { Bake } from "./world/bake";
+import { TrackedParcel } from "./world/parcel";
+import { track } from "./world/track";
 
 /* Diorama senja. Aturan warna: oranye (#e76624) dan putih kapasitas HANYA untuk makna data
    (palet berlebih, panas keluhan, batas kapasitas). Dekorasi memakai netral + cahaya jendela redup. */
@@ -45,14 +49,17 @@ function ClampPan() {
   // geser, cubit, atau roda tetikus mengambil alih gerakan kamera otomatis
   useEffect(() => {
     if (!controls) return;
-    const stop = () => { cam.goal = null; };
+    const stop = () => {
+      cam.goal = null;
+      if (cam.follow) { cam.follow = null; cam.soft = true; useGame.getState().setTrackCam(false); }
+    };
     controls.addEventListener("start", stop);
     return () => controls.removeEventListener("start", stop);
   }, [controls]);
   useFrame((state, dt) => {
     // Geser proyeksi (bukan kamera) agar pusat dunia jatuh di tengah area yang tidak tertutup panel.
     const { width: w, height: h } = state.size;
-    const tx = -inset.left / 2, ty = (inset.bottom - inset.top) / 2;
+    const tx = -inset.left / 2, ty = (Math.max(inset.bottom, inset.card) - inset.top) / 2;
     const vw = view.current;
     // Ukuran jendela berubah: paskan ulang selama beberapa frame (tinggi panel menyusul), perbesaran relatif pengguna tetap.
     if (vw.w && (vw.w !== w || vw.h !== h)) refit.current = 30;
@@ -79,9 +86,20 @@ function ClampPan() {
     // geser layar menggerakkan target juga ke atas/bawah; ambil titik tanah yang terlihat di tengah layar
     const k = -tg.y / _v.y;
     let gx = tg.x + _v.x * k, gz = tg.z + _v.z * k;
+    if (cam.follow) {
+      // mengejar sasaran bergerak; batas geser tidak berlaku karena paket selalu berada di atas alas
+      const q = cam.follow, e = reducedMotion() ? 1 : 1 - Math.exp(-Math.min(dt, 0.1) * 3.2);
+      camera.zoom += (Math.max(base.zoom, q.zoom) - camera.zoom) * e;
+      const mx = (q.x - gx) * e, mz = (q.z - gz) * e;
+      tg.x += mx; tg.z += mz; camera.position.x += mx; camera.position.z += mz;
+      camera.updateProjectionMatrix();
+      cam.soft = true;
+      if (!useGame.getState().moved) useGame.getState().setMoved(true);
+      return;
+    }
     if (cam.goal) {
       const q = cam.goal === "home" ? { x: TARGET[0], z: TARGET[2], zoom: base.zoom } : cam.goal;
-      const e = reducedMotion() ? 1 : 1 - Math.exp(-Math.min(dt, 0.1) * 5);
+      const e = reducedMotion() ? 1 : 1 - Math.exp(-Math.min(dt, 0.1) * cam.rate);
       const z = Math.max(base.zoom, q.zoom);
       camera.zoom += (z - camera.zoom) * e;
       const mx = (q.x - gx) * e, mz = (q.z - gz) * e;
@@ -90,7 +108,7 @@ function ClampPan() {
       if (Math.abs(z - camera.zoom) < 0.05 && Math.hypot(q.x - gx, q.z - gz) < 0.03) { camera.zoom = z; cam.goal = null; }
       camera.updateProjectionMatrix();
     }
-    const moved = camera.zoom > base.zoom * 1.04 || Math.hypot(gx - TARGET[0], gz - TARGET[2]) > 1;
+    const moved = cam.goal !== "home" && (camera.zoom > base.zoom * 1.04 || Math.hypot(gx - TARGET[0], gz - TARGET[2]) > 1);
     if (moved !== useGame.getState().moved) useGame.getState().setMoved(moved);
     const u = Math.min(1, Math.max(0, (camera.zoom - base.zoom) / (MAX_ZOOM - base.zoom)));
     const lim = (c: number, a: number, b: number) => [c - SLACK + (a - c + SLACK) * u, c + SLACK + (b - c - SLACK) * u];
@@ -98,7 +116,12 @@ function ClampPan() {
     const [z0, z1] = lim(TARGET[2], WORLD.z0, WORLD.z1);
     const dx = Math.min(x1, Math.max(x0, gx)) - gx;
     const dz = Math.min(z1, Math.max(z0, gz)) - gz;
-    if (dx || dz) { tg.x += dx; tg.z += dz; camera.position.x += dx; camera.position.z += dz; }
+    if (!dx && !dz) cam.soft = false;
+    else {
+      const s = cam.soft ? 1 - Math.exp(-Math.min(dt, 0.1) * 6) : 1;
+      if (cam.soft && Math.hypot(dx, dz) < 0.02) cam.soft = false;
+      tg.x += dx * s; tg.z += dz * s; camera.position.x += dx * s; camera.position.z += dz * s;
+    }
   });
   return null;
 }
@@ -137,6 +160,7 @@ function LabelProjector() {
   useFrame(() => {
     const { selected, hoverStation, hoverUnit, unit } = useGame.getState();
     const anchors = labelAnchors();
+    if (redraw.towerCut) delete anchors.cs;
     const uid = hoverUnit ?? unit;
     if (uid) { const p = unitPose(uid); anchors.unit = [p.x, uid.startsWith("truk") ? 1.5 : 1.1, p.z]; }
     const rank = (id: string) => (id === "unit" ? 3 : id === hoverStation ? 2 : id === selected ? 1 : 0);
@@ -149,6 +173,12 @@ function LabelProjector() {
       // urutan prioritas: kendaraan, bangunan yang ditunjuk, bangunan terpilih, lalu urutan DOM (label kapasitas paling akhir)
       .sort((a, b) => rank(b.id) - rank(a.id));
     const placed: [number, number, number, number][] = [];
+    if (track.step >= 0) {
+      // ruang di sekitar paket yang diikuti dan penandanya dikosongkan dari label
+      v.set(...track.pos).project(camera);
+      const x = (v.x * 0.5 + 0.5) * size.width, y = (-v.y * 0.5 + 0.5) * size.height;
+      placed.push([x - 30, y - 60, x + 30, y + 24]);
+    }
     for (const { el, id, w, h } of els) {
       const p = anchors[id];
       if (!p) { el.style.visibility = "hidden"; continue; }
@@ -179,10 +209,13 @@ function ShadowOnDemand() {
   const gl = useThree((s) => s.gl);
   const key = useGame((g) => `${g.idx}|${g.buffer}|${g.missionBuffer}|${g.mission}|${g.weeks.length}|${g.mode}`);
   const left = useRef(30);
+  const boot = useRef(0); // selama bangunan naik di pembukaan, bayangan menyusul tiap beberapa frame
   useEffect(() => { gl.shadowMap.autoUpdate = false; }, [gl]);
   useEffect(() => { left.current = Math.max(left.current, 1); }, [key]);
   useFrame(() => {
     if (yard.shadow > 0) { left.current = Math.max(left.current, yard.shadow); yard.shadow = 0; }
+    if (redraw.shadow > 0) { left.current = Math.max(left.current, 1); redraw.shadow = 0; }
+    if (boot.current < 130) { if (boot.current++ % 5 === 0 || boot.current === 130) left.current = 1; else left.current = 0; }
     if (left.current > 0) { gl.shadowMap.needsUpdate = true; left.current--; }
   });
   return null;
@@ -461,6 +494,12 @@ export default function Scene() {
   const select = useGame((g) => g.select);
   // zoom awal menyesuaikan ukuran layar; dihitung sekali agar tidak melawan zoom pengguna
   const [zoom] = useState(() => (base.zoom = freeFit()));
+  // pembukaan: kamera mundur dari dekat ke tampilan awal
+  const [open] = useState(() => {
+    if (reducedMotion()) return zoom;
+    cam.goal = "home"; cam.rate = 1.7;
+    return zoom * 1.7;
+  });
   return (
     <AdaptiveCanvas onPointerMissed={() => {
       // Klik di tanah kosong (bukan geser peta): tutup kartu info dan panel kiri. Selama misi panel tetap terbuka.
@@ -468,37 +507,22 @@ export default function Scene() {
       useGame.getState().setUnit(null);
       if (useGame.getState().mission === "off") useGame.getState().setPanelOpen(false);
     }}>
-      <color attach="background" args={["#101214"]} />
-      <OrthographicCamera makeDefault position={[TARGET[0] + 28, 26, TARGET[2] + 28]} zoom={zoom} near={-100} far={300} />
+      <OrthographicCamera makeDefault position={[TARGET[0] + 28, 26, TARGET[2] + 28]} zoom={open} near={-100} far={300} />
       <MapControls makeDefault enableRotate={false} minZoom={zoom} maxZoom={MAX_ZOOM} target={TARGET} screenSpacePanning />
       <ClampPan />
-      {/* senja: langit dingin, pantulan tanah hangat, matahari rendah kekuningan, cahaya pinggir kebiruan */}
-      <hemisphereLight args={["#c3cfdb", "#4a3f35", 1.25]} />
-      <directionalLight
-        position={[22, 26, 8]}
-        intensity={2.6}
-        color="#ffe9cf"
-        castShadow
-        shadow-mapSize={[2048, 2048]}
-        shadow-bias={-0.0004}
-        shadow-normalBias={0.03}
-        shadow-camera-left={-30}
-        shadow-camera-right={30}
-        shadow-camera-top={30}
-        shadow-camera-bottom={-30}
-      />
-      <directionalLight position={[-20, 12, -14]} intensity={0.35} color="#8fa6c4" />
+      <Atmosphere />
       <Ground />
-      <Roads />
+      <Bake><Roads /></Bake>
       <Trees />
       {STATIONS.map((s) => <StationGroup key={s.id} s={s}>{(wall) => BUILDING[s.id](s, wall)}</StationGroup>)}
-      <ParcelYard />
+      <Bake><ParcelYard /></Bake>
       <Trucks />
       <Van />
       <Bikes />
       <Pedestrians />
       <Forklift />
       <Complaints />
+      <TrackedParcel />
       <UnitRing />
       <LabelProjector />
       <ShadowOnDemand />

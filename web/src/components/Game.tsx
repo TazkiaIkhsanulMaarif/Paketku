@@ -15,6 +15,7 @@ import { COURIER_LABEL, PROBLEM_LABEL, STATION_STAGE, stageShares } from "@/lib/
 import RadarPanel from "./RadarPanel";
 import SceneGate from "./SceneGate";
 import Hud from "./Hud";
+import Follow from "./Follow";
 import { Notes } from "./ui";
 import { play } from "@/lib/fx";
 import { focusStation } from "@/lib/stations";
@@ -42,6 +43,7 @@ export default function Game() {
     q.addEventListener("change", apply);
     return () => q.removeEventListener("change", apply);
   }, [setAutoplay]);
+  const following = useGame((g) => g.track !== null);
   const inMission = mission !== "off";
   const missionPanel = mission === "decide" || mission === "run";
   const showPanel = panelOpen || missionPanel;
@@ -160,7 +162,7 @@ export default function Game() {
 
         {/* Area bawah bilah atas: panel mode (kiri di layar lebar, lembar bawah di layar sempit) dan kartu info */}
         <div className="relative min-h-0 flex-1">
-          {!showPanel && (
+          {!showPanel && !following && (
             <button onClick={() => setPanelOpen(true)}
                     className="panel pointer-events-auto absolute bottom-0 left-0 px-3 py-2 text-xs font-medium hover:bg-white/10 lg:bottom-auto lg:top-0">
               Buka panel {modeName}
@@ -198,6 +200,7 @@ export default function Game() {
             </aside>
           )}
           <Hud />
+          <Follow />
           <InfoCard />
         </div>
       </div>

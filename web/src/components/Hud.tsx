@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { SEASON_LABEL, fmtDate, fmtNum, useGame, type Mode, type Season } from "@/lib/store";
 import { play, resetView, setSoundOn } from "@/lib/fx";
+import { stopFollow } from "./Follow";
 
 const SOUND_KEY = "paketku-bunyi", HINT_KEY = "paketku-petunjuk";
 const read = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -11,6 +12,8 @@ const write = (k: string, v: string) => { try { localStorage.setItem(k, v); } ca
 const MODE_KEYS: Mode[] = ["radar", "logistik", "suara", "pengaruh", "intel"];
 const SHORTCUTS: [string, string][] = [
   ["1–5", "Pindah mode"],
+  ["P", "Ikuti satu paket"],
+  ["L", "Suasana senja / malam"],
   ["M", "Mulai atau keluar misi"],
   ["0", "Kembali ke tampilan awal"],
   ["S", "Bunyi aktif / mati"],
@@ -22,6 +25,10 @@ export default function Hud() {
   const moved = useGame((g) => g.moved);
   const mission = useGame((g) => g.mission);
   const mode = useGame((g) => g.mode);
+  const track = useGame((g) => g.track !== null);
+  const night = useGame((g) => g.night);
+  const playing = useGame((g) => g.playing);
+  const { startTrack, setNight } = useGame.getState();
   const [sound, setSound] = useState(false);
   const [help, setHelp] = useState(false);
   const [hint, setHint] = useState(false);
@@ -45,7 +52,7 @@ export default function Hud() {
   useEffect(() => {
     if (!hint) return;
     const hide = () => { setHint(false); write(HINT_KEY, "1"); };
-    const off = useGame.subscribe((g) => { if (g.selected || g.unit || g.moved || g.mission !== "off") hide(); });
+    const off = useGame.subscribe((g) => { if (g.selected || g.unit || g.track !== null || g.mission !== "off") hide(); });
     const t = setTimeout(() => setHint(false), 12000);
     return () => { off(); clearTimeout(t); };
   }, [hint]);
@@ -71,14 +78,20 @@ export default function Hud() {
       if (e.key === "Escape") {
         if (help) setHelp(false);
         else if (g.mission === "brief") g.setMission("off");
+        else if (g.track !== null) stopFollow();
         else if (g.selected || g.unit) { g.select(null); g.setUnit(null); }
         else if (g.mission === "off") g.setPanelOpen(false);
         return;
       }
-      if (e.key === "0") return resetView();
+      if (e.key === "0") return g.track !== null ? stopFollow() : resetView();
       if (e.key === "?") return setHelp((h) => !h);
       const k = e.key.toLowerCase();
       if (k === "s") return toggle.current();
+      if (k === "l") return g.setNight(!g.night);
+      if (k === "p") {
+        if (g.track !== null) stopFollow(); else if (g.playing) { g.startTrack(); play("start"); }
+        return;
+      }
       if (k === "m" && g.analysis && g.weeks.length) {
         if (g.mission === "off") { g.startMission(); play("start"); } else g.setMission("off");
         return;
@@ -118,7 +131,18 @@ export default function Hud() {
             </dl>
           </div>
         )}
-        {moved && <button className={`${btn} fx-pop`} onClick={resetView}>Tampilan awal</button>}
+        {!track && mission === "off" && playing && (
+          <button className={`${btn} gap-1.5 px-2.5 font-medium [grid-auto-flow:column]`} onClick={() => { startTrack(); play("start"); }} title="Kamera mengikuti satu paket dari pengirim sampai penerima">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" aria-hidden><path d="M8 1.8 14 5v6l-6 3.2L2 11V5l6-3.2Zm0 6.4v6M2 5l6 3.2L14 5M5 3.4l6 3.2" /></svg>
+            Ikuti paket
+          </button>
+        )}
+        {moved && !track && <button className={`${btn} fx-pop`} onClick={resetView}>Tampilan awal</button>}
+        <button className={btn} onClick={() => setNight(!night)} aria-pressed={night} aria-label="Suasana malam" title={night ? "Suasana malam" : "Suasana senja"}>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            {night ? <path d="M13 9.7A5.6 5.6 0 0 1 6.3 3 5.6 5.6 0 1 0 13 9.7Z" /> : <path d="M4.8 11a3.2 3.2 0 0 1 6.4 0M1.5 11h13M4 13.5h8M8 3v2M3 5.8l1.4 1.3M13 5.8l-1.4 1.3" />}
+          </svg>
+        </button>
         <button className={btn} onClick={toggleSound} aria-pressed={sound} aria-label="Bunyi" title={sound ? "Bunyi aktif" : "Bunyi mati"}>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M2 6v4h2.5L8 13V3L4.5 6H2Z" />
@@ -127,12 +151,12 @@ export default function Hud() {
         </button>
         <button className={btn} onClick={() => setHelp((h) => !h)} aria-expanded={help} aria-label="Kontrol dan pintasan" title="Kontrol dan pintasan">?</button>
       </div>
-      {hint && !help && mission === "off" && mode !== "pengaruh" && mode !== "intel" && (
+      {hint && !help && !track && mission === "off" && mode !== "pengaruh" && mode !== "intel" && (
         <p className="panel fx-pop absolute left-0 top-0 max-w-[calc(100%-100px)] px-3 py-1.5 text-[11px] leading-snug muted lg:bottom-0 lg:left-[calc(var(--panel)+12px)] lg:top-auto lg:max-w-none">
           Klik bangunan atau kendaraan untuk rincian. Klik dua kali untuk mendekat.
         </p>
       )}
-      <WeekToast />
+      {!track && <WeekToast />}
     </>
   );
 }

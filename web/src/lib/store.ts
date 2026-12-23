@@ -80,6 +80,18 @@ type State = {
   setHoverUnit: (u: UnitId | null) => void;
   moved: boolean; // kamera tidak lagi di tampilan awal
   setMoved: (m: boolean) => void;
+  /** Perjalanan satu paket: tahap 0..6, 7 = diterima, null = tidak aktif. trackReq naik tiap kali pengguna memilih tahap. */
+  track: number | null;
+  trackReq: number;
+  trackText: string;
+  trackCam: boolean; // kamera mengikuti paket
+  startTrack: (step?: number) => void;
+  stopTrack: () => void;
+  setTrackStep: (s: number) => void;
+  setTrackText: (s: string) => void;
+  setTrackCam: (c: boolean) => void;
+  night: boolean; // suasana malam; hanya pencahayaan
+  setNight: (n: boolean) => void;
   mode: Mode;
   analysis: Analysis | null;
   costRatio: number; // asumsi biaya kekurangan : menganggur
@@ -124,6 +136,17 @@ export const useGame = create<State>((set, get) => ({
   setHoverUnit: (hoverUnit) => set({ hoverUnit }),
   moved: false,
   setMoved: (moved) => set({ moved }),
+  track: null,
+  trackReq: 0,
+  trackText: "",
+  trackCam: true,
+  startTrack: (step = 0) => set((s) => ({ track: step, trackReq: s.trackReq + 1, trackCam: true, trackText: "", panelOpen: false, selected: null, unit: null })),
+  stopTrack: () => set({ track: null }),
+  setTrackStep: (track) => set({ track }),
+  setTrackText: (trackText) => set({ trackText }),
+  setTrackCam: (trackCam) => set({ trackCam }),
+  night: false,
+  setNight: (night) => set({ night }),
   mode: "logistik",
   analysis: null,
   costRatio: 5,
@@ -140,13 +163,13 @@ export const useGame = create<State>((set, get) => ({
   startMission: () => {
     const { weeks } = get();
     const o = weeks.findIndex((w) => w.y === 2026 && w.wl === -8);
-    set({ mission: "brief", idx: Math.max(0, o), half: 0, playing: false, selected: null, missionStage: null, missionBuffer: 0 });
+    set({ mission: "brief", idx: Math.max(0, o), half: 0, playing: false, track: null, selected: null, missionStage: null, missionBuffer: 0 });
   },
   setCxCourier: (cxCourier) => set({ cxCourier }),
   setAnalysis: (analysis) => set({ analysis }),
-  setMode: (mode) => set({ mode, panelOpen: true }),
+  setMode: (mode) => set({ mode, panelOpen: true, track: null }),
   panelOpen: true,
-  setPanelOpen: (panelOpen) => set({ panelOpen }),
+  setPanelOpen: (panelOpen) => set(panelOpen ? { panelOpen, track: null } : { panelOpen }),
   setCostRatio: (costRatio) => set({ costRatio }),
   setWeeks: (weeks) => set({ weeks, half: 0, idx: Math.max(0, weeks.findIndex((w) => w.w >= "2025-01-05")) }),
   setIdx: (idx) => set({ idx, half: 0 }),
