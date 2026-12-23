@@ -1,0 +1,11 @@
+data/raw/
+__pycache__/
+data/sumber/
+data/interim/gate_sample_100.csv
+data/interim/cx_sample_300.csv
+data/interim/label_tool.html
+data/interim/verifikasi_100.csv
+data/interim/cx_ketidaksepakatan.csv
+data/interim/cx_ketidaksepakatan_*.csv
+# teks ulasan lengkap; versi tanpa teks ada di powerbi/data/fakta_ulasan.csv
+data/processed/reviews.csv

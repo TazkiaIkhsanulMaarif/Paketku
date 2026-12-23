@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Paketku di Mana? — laporan satu halaman</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 8.6pt/1.38 "Segoe UI", system-ui, sans-serif; color: #1d1f21; background: #e9eaec; }
+.sheet { width: 210mm; height: 297mm; margin: 0 auto; background: #fff; padding: 9mm 12mm 7mm; display: flex; flex-direction: column; gap: 2.3mm; overflow: hidden; }
+@media print { body { background: #fff; } .sheet { margin: 0; } }
+header { display: flex; align-items: flex-end; gap: 6mm; border-bottom: 2px solid #1d1f21; padding-bottom: 2.5mm; }
+h1 { font-size: 19pt; line-height: 1.05; letter-spacing: -.01em; }
+.sub { font-size: 9.4pt; color: #4b4f54; margin-top: 1mm; }
+.meta { margin-left: auto; text-align: right; font-size: 7.4pt; color: #6a6e73; white-space: nowrap; line-height: 1.45; }
+
+.meta .who { color: #1d1f21; font-size: 9pt; } .meta a { color: #1f6fbf; text-decoration: none; }
+h2 { font-size: 8pt; text-transform: uppercase; letter-spacing: .06em; color: #6a6e73; margin-bottom: 1.4mm; }
+.lead { font-size: 9.4pt; line-height: 1.4; }
+.lead b { font-weight: 650; }
+.cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.2mm; }
+.card { border: 1px solid #d5d7da; border-radius: 4px; padding: 2.2mm 2.4mm; }
+.role { font-size: 7pt; text-transform: uppercase; letter-spacing: .05em; color: #6a6e73; }
+.q { font-weight: 600; font-size: 8.2pt; line-height: 1.25; min-height: 2.5em; }
+.big { font-size: 17pt; font-weight: 650; line-height: 1.1; margin: .8mm 0 .6mm; }
+.card p { font-size: 7.6pt; line-height: 1.33; }
+.card .cav { color: #6a6e73; margin-top: 1mm; }
+.row { display: grid; grid-template-columns: 90mm 1fr; gap: 5mm; }
+svg text { font: 7pt "Segoe UI", sans-serif; }
+.grid { stroke: #e3e5e7; } .ax { fill: #6a6e73; } .o { fill: #c4501a; }
+.band { fill: #338ced; opacity: .14; } .leb { stroke: #e76624; stroke-width: 1.2; }
+.act { fill: none; stroke: #338ced; stroke-width: 2; } .fc { fill: none; stroke: #1d1f21; stroke-width: 1.4; stroke-dasharray: 4 3; }
+.naive { fill: none; stroke: #9a9ea3; stroke-width: 1.4; stroke-dasharray: 1.5 2.5; }
+.lb { fill: #1d1f21; } .lb.a { fill: #1d1f21; font-weight: 600; } .lb.m { fill: #6a6e73; }
+.legend { display: flex; gap: 3mm; font-size: 7pt; color: #4b4f54; margin-bottom: 1mm; }
+.legend i { display: inline-block; width: 5mm; height: 0; border-top: 2px solid #338ced; vertical-align: middle; margin-right: 1mm; }
+.legend .f { border-top: 1.4px dashed #1d1f21; } .legend .n { border-top: 1.6px dotted #9a9ea3; }
+.legend .b { height: 2.4mm; border: 0; background: rgba(51,140,237,.2); }
+.note { font-size: 7.4pt; color: #4b4f54; line-height: 1.38; margin-top: 1mm; }
+table { width: 100%; border-collapse: collapse; font-size: 7.7pt; }
+th { text-align: left; font-weight: 600; color: #6a6e73; font-size: 7pt; border-bottom: 1px solid #1d1f21; padding: .8mm 1.2mm .8mm 0; }
+td { border-bottom: 1px solid #e3e5e7; padding: .7mm 1.2mm .7mm 0; vertical-align: top; line-height: 1.32; }
+td:nth-child(2), td:nth-child(3) { white-space: nowrap; color: #4b4f54; }
+.cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm; font-size: 7.4pt; line-height: 1.3; }
+.cols ul { padding-left: 3.4mm; } .cols li { margin-bottom: .6mm; }
+footer { margin-top: auto; border-top: 1px solid #d5d7da; padding-top: 1.8mm; font-size: 6.8pt; color: #6a6e73; line-height: 1.35; }
+</style></head>
+<body><div class="sheet">
+<header>
+  <div><h1>Paketku di Mana?</h1>
+  <div class="sub">Perencanaan kapasitas musim puncak dan pengalaman pelanggan jasa kurir Indonesia, <span style="white-space:nowrap">2022–2026</span></div></div>
+  <div class="meta"><b class="who">Moh. Tazkia Ikhsanul Ma&#x27;arif</b> · Data Analyst<br>GitHub <a href="https://github.com/TazkiaIkhsanulMaarif">github.com/TazkiaIkhsanulMaarif</a><br>LinkedIn <a href="https://www.linkedin.com/in/mohtazkiaikshanulmaarif/">linkedin.com/in/mohtazkiaikshanulmaarif</a></div>
+</header>
+
+<section>
+  <h2>Ringkasan</h2>
+  <p class="lead">Analisis ini mencakup lima kurir besar dan lima peran analis, dengan pertanyaan utama: <b>kapan lonjakan paket terjadi,
+  berapa kapasitas yang perlu disiapkan, dan tahap layanan mana yang diprioritaskan?</b> Model ramalan dengan variabel kalender Lebaran
+  mendeteksi puncak 2026 delapan minggu sebelumnya dengan WAPE 7,5%. Cadangan +5% menurunkan biaya simulasi
+  40% dibandingkan naive. Dari 4 hipotesis yang ditetapkan sebelum analisis, 2 terbukti dan sisanya tetap dilaporkan.</p>
+</section>
+
+<section><h2>Temuan per peran</h2><div class="cards"><article class="card"><div class="role">Demand Planning</div><div class="q">Kapan puncak datang?</div>
+<div class="big">7,5%</div><p>WAPE horizon 5–8 minggu pada uji 2026 (naive musiman 27,0%). Backtest 2024–25: 13,6% vs 45,2%.</p><p class="cav">Pada minggu Lebaran di backtest, model belum lebih akurat daripada model level saja (24,2% vs 21,4%).</p></article><article class="card"><div class="role">Operations</div><div class="q">Berapa cadangan kapasitas?</div>
+<div class="big">+5%</div><p>di atas ramalan, dipilih dari backtest. Biaya simulasi uji 2026: 114,5 vs naive 190,0 (−40%).</p><p class="cav">Rasio biaya kekurangan : menganggur sebesar 5 : 1 merupakan asumsi.</p></article><article class="card"><div class="role">CX</div><div class="q">Tahap mana yang dibenahi?</div>
+<div class="big">35%</div><p>keluhan dengan tahap teridentifikasi berada di last mile (CI 95% 28%–42%), lalu aplikasi/CS 27%.</p><p class="cav">Interval kepercayaan tumpang tindih, sehingga H2 tidak terbukti. Saat puncak, porsi negatif naik 2,4 poin dan hanya J&amp;T yang signifikan.</p></article><article class="card"><div class="role">Marketing</div><div class="q">Apakah share of search mencerminkan pangsa pasar?</div>
+<div class="big">0,62×</div><p>share of search J&amp;T 2022→2025, sementara volume paketnya di Asia Tenggara 3,0× (laporan tahunan).</p><p class="cav">Untuk J&amp;T, share of search tidak dapat digunakan sebagai proksi pangsa pasar.</p></article><article class="card"><div class="role">Data</div><div class="q">Seberapa andal sumber datanya?</div>
+<div class="big">2 dari 4</div><p>hipotesis memenuhi kriteria yang ditetapkan sebelum analisis. Lonjakan Lebaran di Trends 1,6–2,0×, sedangkan kargo udara BPS 0,94–1,17×.</p><p class="cav">Rating Anteraja menunjukkan anomali pada 11 bulan (56%–86% positif vs median 10%), sehingga dikeluarkan dari analisis.</p></article></div></section>
+
+<section class="row">
+  <div>
+    <h2>Uji out-of-sample: Lebaran 2026, ramalan dari 18 Januari</h2>
+    <div class="legend"><span><i></i>Aktual</span><span><i class="f"></i>Ramalan</span><span><i class="b"></i>Rentang 80%</span><span><i class="n"></i>Naive musiman</span></div>
+    <svg viewBox="0 0 330 150" width="330" height="150" role="img" aria-label="Ramalan Lebaran 2026 dari 18 Januari dibanding aktual">
+<line x1="26" x2="266" y1="130.0" y2="130.0" class="grid"/><text x="22" y="133.0" class="ax" text-anchor="end">0</text><line x1="26" x2="266" y1="93.0" y2="93.0" class="grid"/><text x="22" y="96.0" class="ax" text-anchor="end">10</text><line x1="26" x2="266" y1="55.9" y2="55.9" class="grid"/><text x="22" y="58.9" class="ax" text-anchor="end">20</text><line x1="26" x2="266" y1="18.9" y2="18.9" class="grid"/><text x="22" y="21.9" class="ax" text-anchor="end">30</text><text x="26.0" y="145" class="ax">Jan</text><text x="50.0" y="145" class="ax">Feb</text><text x="146.0" y="145" class="ax">Mar</text><text x="266.0" y="145" class="ax">Apr</text>
+<polygon points="26.0,69.6 50.0,69.3 74.0,68.6 98.0,63.2 122.0,59.2 146.0,44.9 170.0,23.2 194.0,82.4 218.0,79.3 242.0,75.0 266.0,72.3 266.0,89.0 242.0,90.9 218.0,94.0 194.0,96.1 170.0,56.9 146.0,68.1 122.0,76.0 98.0,81.0 74.0,89.4 50.0,85.5 26.0,84.2" class="band"/>
+<line x1="194.0" x2="194.0" y1="10" y2="130" class="leb"/>
+<text x="197.0" y="18" class="ax o">Lebaran</text>
+<polyline points="26.0,67.0 50.0,55.9 74.0,59.6 98.0,67.0 122.0,67.0 146.0,37.4 170.0,37.4 194.0,18.9 218.0,18.9 242.0,89.3 266.0,59.6" class="naive"/>
+<polyline points="26.0,76.1 50.0,76.1 74.0,77.8 98.0,67.9 122.0,64.3 146.0,52.9 170.0,33.3 194.0,85.5 218.0,82.6 242.0,78.7 266.0,76.1" class="fc"/>
+<polyline points="26.0,74.4 50.0,74.4 74.0,74.4 98.0,78.1 122.0,67.0 146.0,55.9 170.0,37.4 194.0,67.0 218.0,89.3 242.0,78.1 266.0,74.4" class="act"/>
+<text x="271.0" y="62.6" class="lb m">Naive</text><text x="271.0" y="77.4" class="lb a">Aktual</text><text x="271.0" y="88.4" class="lb">Ramalan</text>
+</svg>
+    <p class="note">Satuan: indeks minat “cek resi” Google Trends dibagi tren, <b>bukan jumlah paket</b>. Dengan cadangan +5%, kapasitas kurang pada 2 dari 11 minggu (biaya 36,2); naive kurang pada 1 minggu tetapi kapasitas menganggurnya 55,0 poin (biaya 70,0).</p>
+  </div>
+  <div>
+    <h2>Rekomendasi</h2>
+    <table><thead><tr><th>Tindakan</th><th>Pemilik</th><th>Keyakinan</th></tr></thead><tbody><tr><td>Tetapkan kapasitas Lebaran 5–8 minggu sebelumnya berdasarkan ramalan dengan variabel jarak ke Lebaran. Cadangan awal +5–10%, disesuaikan dengan rasio biaya internal.</td><td>Ops / Demand Planning</td><td>Sedang</td></tr><tr><td>Gunakan Google Trends untuk menentukan waktu puncak dan data volume (internal/BPS) untuk besarannya.</td><td>Demand Planning</td><td>Sedang</td></tr><tr><td>Prioritaskan last mile. Uji notifikasi keterlambatan proaktif (status tidak akurat: 8,6% keluhan) melalui pilot acak per cabang.</td><td>CX / Ops</td><td>Rendah–sedang</td></tr><tr><td>Pos: perbaiki alur pendaftaran, OTP, dan login sebelum menambah fitur (71% keluhan dengan tahap teridentifikasi berada di aplikasi).</td><td>Produk digital</td><td>Sedang</td></tr><tr><td>Hindari share of search sebagai proksi pangsa pasar. Bandingkan kurir berdasarkan jenis keluhan, bukan rating bintang.</td><td>Marketing / Data</td><td>Tinggi</td></tr></tbody></table>
+  </div>
+</section>
+
+<section class="cols">
+  <div><h2>Data</h2><ul>
+    <li>32.909 ulasan Google Play lima kurir, 2024–2026</li>
+    <li>Google Trends mingguan 2022–2026 (“cek resi”, nama merek)</li>
+    <li>BPS kargo udara domestik bulanan; laporan tahunan J&amp;T</li>
+    <li>300 ulasan berlabel tahap dan jenis masalah (anotasi LLM)</li></ul></div>
+  <div><h2>Metode</h2><ul>
+    <li>Regresi dengan jarak-ke-Lebaran, ARIMAX, naive; backtest bergulir 2024–25, uji 2026</li>
+    <li>Simulasi biaya kapasitas; cadangan dipilih dari backtest, bukan dari hasil uji</li>
+    <li>Selang kepercayaan bootstrap, chi-kuadrat + koreksi Holm, regresi logistik</li>
+    <li>Dashboard web bergaya game strategi; angka identik dengan notebook</li></ul></div>
+  <div><h2>Batasan</h2><ul>
+    <li>Google Trends merupakan indeks relatif berbasis sampel, diambil satu kali</li>
+    <li>Label hasil anotasi LLM (kappa uji-ulang 0,97), belum divalidasi anotator manusia</li>
+    <li>Ulasan aplikasi bias terhadap pengguna yang tidak puas</li>
+    <li>Uji Lebaran 2026 merupakan satu kejadian, belum dapat digeneralisasi</li></ul></div>
+</section>
+
+<footer>Proyek portofolio pribadi; tidak berafiliasi dengan J&amp;T Express, JNE, SiCepat, Anteraja, Pos Indonesia, maupun perusahaan terkait.
+Semua data berasal dari sumber publik; temuan adalah interpretasi penulis.</footer>
+</div></body></html>

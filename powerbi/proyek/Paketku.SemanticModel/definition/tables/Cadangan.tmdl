@@ -1,0 +1,15 @@
+table Cadangan
+	lineageTag: 90013f08-7946-5e24-a547-492c7e8cb0af
+
+	column Value
+		dataType: double
+		formatString: 0%
+		lineageTag: 5c21259e-a94d-5aba-91b0-549b6e9d631b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition Cadangan = calculated
+		mode: import
+		source = GENERATESERIES ( -0.5, 1.0, 0.05 )
+

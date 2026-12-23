@@ -1,0 +1,31 @@
+table dim_tahap
+	lineageTag: c1a1aa7c-7ec9-5275-9587-eaf7ba2996df
+
+	column kode
+		dataType: string
+		lineageTag: 05756ef7-e40d-5270-b79f-45fcc8c48b5c
+		summarizeBy: none
+		sourceColumn: kode
+
+	column tahap
+		dataType: string
+		lineageTag: 679153b2-f5bb-5bd1-b9e2-4405f8991ff3
+		summarizeBy: none
+		sourceColumn: tahap
+
+	column urutan
+		dataType: int64
+		lineageTag: d222e1a6-e81b-529c-96d2-0ffba424ba4d
+		summarizeBy: none
+		sourceColumn: urutan
+
+	partition dim_tahap = m
+		mode: import
+		source =
+				let
+				    Sumber = Csv.Document(File.Contents(FolderData & "dim_tahap.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Header = Table.PromoteHeaders(Sumber, [PromoteAllScalars = true]),
+				    Tipe = Table.TransformColumnTypes(Header, {{"kode", type text}, {"tahap", type text}, {"urutan", Int64.Type}}, "en-US")
+				in
+				    Tipe
+

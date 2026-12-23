@@ -1,0 +1,133 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "d38a1879e5cb5c6d9f2f",
+  "position": {
+    "x": 780,
+    "y": 300,
+    "z": 7,
+    "height": 336,
+    "width": 476,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_model"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "dim_model.model",
+              "nativeQueryRef": "model",
+              "displayName": "Model"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Minggu kurang"
+                }
+              },
+              "queryRef": "_Ukuran.Minggu kurang",
+              "nativeQueryRef": "Minggu kurang",
+              "displayName": "Mgg kurang"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Kekurangan"
+                }
+              },
+              "queryRef": "_Ukuran.Kekurangan",
+              "nativeQueryRef": "Kekurangan"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Menganggur"
+                }
+              },
+              "queryRef": "_Ukuran.Menganggur",
+              "nativeQueryRef": "Menganggur"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Biaya"
+                }
+              },
+              "queryRef": "_Ukuran.Biaya",
+              "nativeQueryRef": "Biaya"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Per model pada cadangan terpilih'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

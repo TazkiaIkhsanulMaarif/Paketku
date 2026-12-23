@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "364eac7f4b1b55d49275",
+  "position": {
+    "x": 24,
+    "y": 210,
+    "z": 3,
+    "height": 222,
+    "width": 1232,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "intel_hypotheses"
+                    }
+                  },
+                  "Property": "id"
+                }
+              },
+              "queryRef": "intel_hypotheses.id",
+              "nativeQueryRef": "id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "intel_hypotheses"
+                    }
+                  },
+                  "Property": "hipotesis"
+                }
+              },
+              "queryRef": "intel_hypotheses.hipotesis",
+              "nativeQueryRef": "hipotesis",
+              "displayName": "Hipotesis"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "intel_hypotheses"
+                    }
+                  },
+                  "Property": "hasil"
+                }
+              },
+              "queryRef": "intel_hypotheses.hasil",
+              "nativeQueryRef": "hasil",
+              "displayName": "Hasil"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Ikon status"
+                }
+              },
+              "queryRef": "_Ukuran.Ikon status",
+              "nativeQueryRef": "Ikon status",
+              "displayName": "Status"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Buku besar hipotesis'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "28abadb6c5105ab19a6a",
+  "position": {
+    "x": 780,
+    "y": 438,
+    "z": 5,
+    "height": 198,
+    "width": 476,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "intel_trends_vs_bps"
+                    }
+                  },
+                  "Property": "year"
+                }
+              },
+              "queryRef": "intel_trends_vs_bps.year",
+              "nativeQueryRef": "year",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Lonjakan Trends"
+                }
+              },
+              "queryRef": "_Ukuran.Lonjakan Trends",
+              "nativeQueryRef": "Lonjakan Trends"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Lonjakan BPS"
+                }
+              },
+              "queryRef": "_Ukuran.Lonjakan BPS",
+              "nativeQueryRef": "Lonjakan BPS"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Lonjakan menjelang Lebaran: minat (Trends) vs kargo udara (BPS)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

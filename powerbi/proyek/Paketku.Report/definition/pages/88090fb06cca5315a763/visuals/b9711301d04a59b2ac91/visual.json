@@ -1,0 +1,99 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "b9711301d04a59b2ac91",
+  "position": {
+    "x": 24,
+    "y": 210,
+    "z": 4,
+    "height": 196,
+    "width": 740,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_tahap"
+                    }
+                  },
+                  "Property": "tahap"
+                }
+              },
+              "queryRef": "dim_tahap.tahap",
+              "nativeQueryRef": "tahap",
+              "displayName": "Tahap",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Porsi tahap"
+                }
+              },
+              "queryRef": "_Ukuran.Porsi tahap",
+              "nativeQueryRef": "Porsi tahap",
+              "displayName": "Porsi"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Ukuran"
+                  }
+                },
+                "Property": "Porsi tahap"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Porsi keluhan per tahap (tahap jelas)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

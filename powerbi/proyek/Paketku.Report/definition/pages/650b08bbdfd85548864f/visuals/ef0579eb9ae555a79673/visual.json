@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "ef0579eb9ae555a79673",
+  "position": {
+    "x": 24,
+    "y": 210,
+    "z": 4,
+    "height": 426,
+    "width": 1232,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_minggu"
+                    }
+                  },
+                  "Property": "minggu"
+                }
+              },
+              "queryRef": "dim_minggu.minggu",
+              "nativeQueryRef": "minggu",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Minat cek resi (× tren)"
+                }
+              },
+              "queryRef": "_Ukuran.Minat cek resi (× tren)",
+              "nativeQueryRef": "Minat cek resi (× tren)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Minat “cek resi” ÷ tren mingguan (1 = normal); puncak tiap tahun = Lebaran'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

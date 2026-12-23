@@ -1,0 +1,7 @@
+sumber,isi,cakupan,n,dipakai,batasan,kepercayaan
+Google Trends “cek resi”,"Indeks minat pencarian mingguan, Indonesia",Jan 2022 – Des 2026,259 minggu,Waktu dan pola musim puncak; ramalan,Indeks relatif (0–100) berbasis sampel; diambil 1 kali,sedang
+Google Trends nama merek,Indeks lima merek dalam satu permintaan,Jan 2022 – Des 2026,5 merek,Share of search,Kata kunci “Pos Indonesia” ambigu; bukan ukuran pangsa pasar,rendah
+Ulasan Google Play,Bintang dan teks ulasan aplikasi lima kurir,Jan 2024 – Des 2026,32.909 ulasan,"Porsi negatif, tahap keluhan",Hanya mencakup pengguna aplikasi; rating Anteraja anomali sejak Okt 2025,sedang
+Label keluhan (300 ulasan),"Tahap dan jenis masalah, hasil anotasi LLM",Sampel berstrata 60 per kurir,300 ulasan,Melatih dan menguji klasifikasi aturan,"Kappa uji-ulang 0,97 (batas atas, anotator sama); akurasi klasifikasi aturan 67% tahap, 56% masalah",rendah
+BPS kargo udara domestik,"Ton bongkar-muat, 5 bandara utama + lainnya",Jan 2022 – Okt 2026,58 bulan,Pembanding besaran puncak,"Moda udara saja, data bulanan, bukan paket kurir",tinggi
+Laporan tahunan J&T,Volume paket Asia Tenggara,2022–2025,4 tahun,Uji share of search vs volume,"Cakupan Asia Tenggara, bukan Indonesia saja",tinggi

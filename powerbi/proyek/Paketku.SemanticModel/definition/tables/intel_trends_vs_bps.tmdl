@@ -1,0 +1,55 @@
+table intel_trends_vs_bps
+	lineageTag: b2f1b55f-1d3a-5f54-b950-38a77a11c766
+
+	column year
+		dataType: int64
+		lineageTag: 69705249-24e5-54d1-9345-b263dac2cb19
+		summarizeBy: none
+		sourceColumn: year
+
+	column bulan_pra_lebaran
+		dataType: string
+		lineageTag: 1e59bb12-0bb7-5d6a-b756-9c564d202bdb
+		summarizeBy: none
+		sourceColumn: bulan_pra_lebaran
+
+	column n_bulan_normal
+		dataType: int64
+		lineageTag: 0ab84d0f-ec8a-59eb-949e-01eac078d75c
+		summarizeBy: none
+		sourceColumn: n_bulan_normal
+
+	column bps_pra_lebaran
+		dataType: double
+		lineageTag: f6cfbe84-e7ac-5c71-9f69-6c711a9ece7d
+		summarizeBy: sum
+		sourceColumn: bps_pra_lebaran
+
+	column bps_desember
+		dataType: double
+		lineageTag: a4f15796-caf1-5d2c-bc87-b9af81f179c9
+		summarizeBy: sum
+		sourceColumn: bps_desember
+
+	column trends_lebaran
+		dataType: double
+		lineageTag: c6632301-0760-58e3-a7b4-8e124ee2c7f1
+		summarizeBy: sum
+		sourceColumn: trends_lebaran
+
+	column trends_1212
+		dataType: double
+		lineageTag: 429f6c13-8474-5bb6-8784-143fd0f43519
+		summarizeBy: sum
+		sourceColumn: trends_1212
+
+	partition intel_trends_vs_bps = m
+		mode: import
+		source =
+				let
+				    Sumber = Csv.Document(File.Contents(FolderData & "intel_trends_vs_bps.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Header = Table.PromoteHeaders(Sumber, [PromoteAllScalars = true]),
+				    Tipe = Table.TransformColumnTypes(Header, {{"year", Int64.Type}, {"bulan_pra_lebaran", type text}, {"n_bulan_normal", Int64.Type}, {"bps_pra_lebaran", type number}, {"bps_desember", type number}, {"trends_lebaran", type number}, {"trends_1212", type number}}, "en-US")
+				in
+				    Tipe
+

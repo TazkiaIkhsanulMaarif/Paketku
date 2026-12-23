@@ -1,0 +1,85 @@
+table h3_chi2
+	lineageTag: 72afce78-be91-5ab5-bd75-5e738565efc5
+
+	column data
+		dataType: string
+		lineageTag: 3ef91b09-2298-521b-bd94-9ec460192cc3
+		summarizeBy: none
+		sourceColumn: data
+
+	column courier
+		dataType: string
+		lineageTag: 2d4cbbb2-7998-5ad7-8c65-b3343eae5d03
+		summarizeBy: none
+		sourceColumn: courier
+
+	column n_normal
+		dataType: int64
+		lineageTag: 319804e5-3b6f-5aad-a133-8501f2a83ee1
+		summarizeBy: none
+		sourceColumn: n_normal
+
+	column n_puncak
+		dataType: int64
+		lineageTag: 2c63c2ce-2513-5bf6-9385-c81b4dda166b
+		summarizeBy: none
+		sourceColumn: n_puncak
+
+	column neg_normal
+		dataType: double
+		lineageTag: bf2c7ebb-2875-5e81-888c-1864d22fd68f
+		summarizeBy: sum
+		sourceColumn: neg_normal
+
+	column neg_puncak
+		dataType: double
+		lineageTag: e543fe19-c32e-5850-a053-63a054164a5e
+		summarizeBy: sum
+		sourceColumn: neg_puncak
+
+	column chi2
+		dataType: double
+		lineageTag: 01365df5-d652-5515-897e-d242ce442bcb
+		summarizeBy: sum
+		sourceColumn: chi2
+
+	column p
+		dataType: double
+		lineageTag: 06cebd53-0517-5ace-85b7-52c7be281a4c
+		summarizeBy: sum
+		sourceColumn: p
+
+	column cramers_v
+		dataType: double
+		lineageTag: cf069967-0749-5dc0-9bc1-2fb8341c8123
+		summarizeBy: sum
+		sourceColumn: cramers_v
+
+	column selisih_pp
+		dataType: double
+		lineageTag: 828feabd-f4e2-5302-bd68-45abd0e9f9b1
+		summarizeBy: sum
+		sourceColumn: selisih_pp
+
+	column p_holm
+		dataType: double
+		lineageTag: dfb21348-ae41-5e91-bab0-2f9b2b59b599
+		summarizeBy: sum
+		sourceColumn: p_holm
+
+	column didukung
+		dataType: boolean
+		lineageTag: 6b0374e6-f3e1-5306-86dc-369e7a9ab760
+		summarizeBy: none
+		sourceColumn: didukung
+
+	partition h3_chi2 = m
+		mode: import
+		source =
+				let
+				    Sumber = Csv.Document(File.Contents(FolderData & "h3_chi2.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Header = Table.PromoteHeaders(Sumber, [PromoteAllScalars = true]),
+				    Tipe = Table.TransformColumnTypes(Header, {{"data", type text}, {"courier", type text}, {"n_normal", Int64.Type}, {"n_puncak", Int64.Type}, {"neg_normal", type number}, {"neg_puncak", type number}, {"chi2", type number}, {"p", type number}, {"cramers_v", type number}, {"selisih_pp", type number}, {"p_holm", type number}, {"didukung", type logical}}, "en-US")
+				in
+				    Tipe
+

@@ -1,0 +1,43 @@
+model Model
+	culture: id-ID
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["FolderData","anomaly_monthly","dim_kurir","dim_minggu","dim_model","dim_tahap","fakta_bps_bulanan","fakta_jnt_tahunan","fakta_kapasitas","fakta_minat","fakta_misi","fakta_porsi_pencarian","fakta_ramalan","fakta_ulasan","h1_peak_lift","h3_chi2","intel_hypotheses","intel_sources","intel_trends_vs_bps","porsi_tahap","_Ukuran"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table anomaly_monthly
+ref table dim_kurir
+ref table dim_minggu
+ref table dim_model
+ref table dim_tahap
+ref table fakta_bps_bulanan
+ref table fakta_jnt_tahunan
+ref table fakta_kapasitas
+ref table fakta_minat
+ref table fakta_misi
+ref table fakta_porsi_pencarian
+ref table fakta_ramalan
+ref table fakta_ulasan
+ref table h1_peak_lift
+ref table h3_chi2
+ref table intel_hypotheses
+ref table intel_sources
+ref table intel_trends_vs_bps
+ref table porsi_tahap
+ref table Cadangan
+ref table 'Rasio Biaya'
+ref table _Ukuran
+ref table DateTableTemplate_12a40f3d-e20c-49c8-ae8c-72890bbce125
+ref table LocalDateTable_a717b504-c1e7-4ad2-b7dc-82da10c509a4
+ref table LocalDateTable_11e9204d-bbef-48ed-85fe-546e670cbab6
+ref table LocalDateTable_fec5eefb-cbc6-4679-8e66-9a9396dd638c
+
+ref cultureInfo id-ID
+

@@ -1,0 +1,67 @@
+relationship a9676be0-5845-5466-85b0-b7fc60dd8c7b
+	fromColumn: fakta_minat.minggu
+	toColumn: dim_minggu.minggu
+
+relationship c68751bd-5376-5ebb-aec6-fdaac1694b15
+	fromColumn: fakta_ramalan.minggu
+	toColumn: dim_minggu.minggu
+
+relationship 8e297387-b61c-561a-9ad3-44be99103126
+	fromColumn: fakta_ulasan.minggu
+	toColumn: dim_minggu.minggu
+
+relationship ea5178d3-d6e1-5229-bed8-1fea67f2403c
+	fromColumn: fakta_porsi_pencarian.minggu
+	toColumn: dim_minggu.minggu
+
+relationship aa90fbd0-7f1a-505a-afc3-95fefab94aa1
+	fromColumn: fakta_misi.minggu
+	toColumn: dim_minggu.minggu
+
+relationship d48b168b-6c4e-526f-8a21-ec44eafd5198
+	fromColumn: fakta_misi.kode_model
+	toColumn: dim_model.kode
+
+relationship 75f7d85c-71ca-505f-8791-38ad5a295054
+	fromColumn: fakta_ulasan.kode_kurir
+	toColumn: dim_kurir.kode
+
+relationship f602923f-e5b1-577e-a433-2cef58ed354e
+	fromColumn: fakta_porsi_pencarian.kode_kurir
+	toColumn: dim_kurir.kode
+
+relationship 04b0a3c3-fb22-531e-9c36-7a16c4e4a61a
+	fromColumn: anomaly_monthly.courier
+	toColumn: dim_kurir.kode
+
+relationship 43256f12-8922-5cfe-8d01-872255aee965
+	fromColumn: fakta_ramalan.kode_model
+	toColumn: dim_model.kode
+
+relationship 49cc7174-0214-5c7c-824d-d9dc3681d7d7
+	fromColumn: fakta_kapasitas.kode_model
+	toColumn: dim_model.kode
+
+relationship 581f66ae-09d2-5c56-aa18-72bf98b91f5d
+	fromColumn: porsi_tahap.kode_tahap
+	toColumn: dim_tahap.kode
+
+relationship 2c2fe550-55d5-50c1-8d34-f05a2f2f938f
+	fromColumn: fakta_ulasan.tahap_model_aturan
+	toColumn: dim_tahap.kode
+
+relationship 5f0c2497-520e-43ed-84c3-39c5849fc9dd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_minggu.minggu
+	toColumn: LocalDateTable_a717b504-c1e7-4ad2-b7dc-82da10c509a4.Date
+
+relationship 8410a7d6-a351-4aeb-85ba-fa35dc81d164
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fakta_ramalan.titik_ramal
+	toColumn: LocalDateTable_11e9204d-bbef-48ed-85fe-546e670cbab6.Date
+
+relationship 2dd13ce7-a7e3-4761-ac69-905cf6262769
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fakta_ulasan.tanggal
+	toColumn: LocalDateTable_fec5eefb-cbc6-4679-8e66-9a9396dd638c.Date
+

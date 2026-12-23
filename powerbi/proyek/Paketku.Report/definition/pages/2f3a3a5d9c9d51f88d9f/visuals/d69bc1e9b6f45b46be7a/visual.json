@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "d69bc1e9b6f45b46be7a",
+  "position": {
+    "x": 780,
+    "y": 366,
+    "z": 3,
+    "height": 270,
+    "width": 476,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fakta_jnt_tahunan"
+                    }
+                  },
+                  "Property": "tahun"
+                }
+              },
+              "queryRef": "fakta_jnt_tahunan.tahun",
+              "nativeQueryRef": "tahun",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Indeks volume J&T (2022 = 1)"
+                }
+              },
+              "queryRef": "_Ukuran.Indeks volume J&T (2022 = 1)",
+              "nativeQueryRef": "Indeks volume J&T (2022 = 1)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Indeks porsi pencarian J&T (2022 = 1)"
+                }
+              },
+              "queryRef": "_Ukuran.Indeks porsi pencarian J&T (2022 = 1)",
+              "nativeQueryRef": "Indeks porsi pencarian J&T (2022 = 1)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'J&T: volume naik, porsi pencarian turun (2022 = 1)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

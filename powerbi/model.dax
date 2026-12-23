@@ -1,0 +1,237 @@
+// ============================================================================
+// Paketku di Mana? · model semantik Power BI
+// Tabel dari powerbi/data/*.csv (buat ulang: python scripts/export_powerbi.py).
+// Setiap ukuran punya nilai pembanding di powerbi/nilai_cek.csv.
+// Aturan: Power BI tidak menghitung ulang analisis. Ukuran di bawah hanya
+// meringkas tabel yang sama dengan notebook, dengan rumus yang sama.
+// ============================================================================
+
+// ---------------------------------------------------------------------------
+// 1. RELASI (Model view → Manage relationships). Semua satu-ke-banyak, satu arah.
+// ---------------------------------------------------------------------------
+// dim_minggu[minggu]   1 → *  fakta_minat[minggu]
+// dim_minggu[minggu]   1 → *  fakta_ramalan[minggu]
+// dim_minggu[minggu]   1 → *  fakta_ulasan[minggu]
+// dim_minggu[minggu]   1 → *  fakta_porsi_pencarian[minggu]
+// dim_minggu[minggu]   1 → *  fakta_misi[minggu]
+// dim_model[kode]      1 → *  fakta_misi[kode_model]
+// dim_kurir[kode]      1 → *  fakta_ulasan[kode_kurir]
+// dim_kurir[kode]      1 → *  fakta_porsi_pencarian[kode_kurir]
+// dim_kurir[kode]      1 → *  anomaly_monthly[courier]
+// dim_model[kode]      1 → *  fakta_ramalan[kode_model]
+// dim_model[kode]      1 → *  fakta_kapasitas[kode_model]
+// dim_tahap[kode]      1 → *  porsi_tahap[kode_tahap]
+// dim_tahap[kode]      1 → *  fakta_ulasan[tahap_model_aturan]
+//
+// Urutan tampil: dim_kurir[kurir], dim_model[model], dim_tahap[tahap]
+// → Column tools → Sort by column → [urutan].
+// Tanpa relasi (tabel berdiri sendiri): fakta_kapasitas ke minggu, fakta_jnt_tahunan,
+// fakta_bps_bulanan, intel_*, h1_peak_lift, h3_chi2.
+
+// ---------------------------------------------------------------------------
+// 2. TABEL PARAMETER (Modeling → New table)
+// ---------------------------------------------------------------------------
+Cadangan = GENERATESERIES ( -0.5, 1.0, 0.05 )
+// Format kolom [Value]: persen, 0 desimal. Slicer: tunggal, default 0,05.
+
+Rasio Biaya = DATATABLE ( "Rasio", INTEGER, { { 1 }, { 2 }, { 3 }, { 5 }, { 10 } } )
+// Slicer tombol; default 5. Rasio = biaya 1 poin kekurangan ÷ biaya 1 poin menganggur (ASUMSI).
+
+// ---------------------------------------------------------------------------
+// 3. UKURAN. Buat tabel kosong "_Ukuran" (Enter data → satu kolom, hapus kolomnya),
+//    lalu taruh semua ukuran di sana, dikelompokkan dengan Display folder.
+// ---------------------------------------------------------------------------
+
+// --- Radar · Demand Planning ------------------------------------------------
+WAPE =
+DIVIDE (
+    SUMX ( fakta_ramalan, ABS ( fakta_ramalan[y] - fakta_ramalan[yhat] ) ),
+    SUM ( fakta_ramalan[y] )
+)
+// Format: persen 1 desimal. Selalu filter fakta_ramalan[horizon] = "5-8" dan satu [split].
+
+WAPE minggu Lebaran =
+CALCULATE ( [WAPE], fakta_ramalan[musim] = "lebaran" )
+
+WAPE backtest =
+VAR m = SELECTEDVALUE ( dim_model[kode], "regresi_hariraya" )
+RETURN
+    CALCULATE ( [WAPE], fakta_ramalan[horizon] = "5-8", fakta_ramalan[split] = "backtest_2024_2025", fakta_ramalan[kode_model] = m )
+
+WAPE uji 2026 =
+VAR m = SELECTEDVALUE ( dim_model[kode], "regresi_hariraya" )
+RETURN
+    CALCULATE ( [WAPE], fakta_ramalan[horizon] = "5-8", fakta_ramalan[split] = "uji_2026", fakta_ramalan[kode_model] = m )
+
+WAPE Lebaran uji 2026 =
+CALCULATE ( [WAPE uji 2026], fakta_ramalan[musim] = "lebaran" )
+
+Aktual (ramalan 18 Jan 2026) =
+VAR m = SELECTEDVALUE ( dim_model[kode], "regresi_hariraya" )
+RETURN
+    CALCULATE ( SUM ( fakta_misi[y] ), fakta_misi[kode_model] = m )
+
+Ramalan (dari 18 Jan 2026) =
+VAR m = SELECTEDVALUE ( dim_model[kode], "regresi_hariraya" )
+RETURN
+    CALCULATE ( SUM ( fakta_misi[yhat] ), fakta_misi[kode_model] = m )
+
+Minat cek resi (× tren) =
+AVERAGE ( fakta_minat[rasio_ke_tren] )
+
+// --- Logistik · Operations --------------------------------------------------
+Cadangan dipilih = SELECTEDVALUE ( Cadangan[Value], 0.05 )
+Split kapasitas  = SELECTEDVALUE ( fakta_kapasitas[split], "uji_2026" )
+Model dipilih    = SELECTEDVALUE ( dim_model[kode], "regresi_hariraya" )
+// Nilai bawaan: tanpa pilihan di slicer, kartu memakai uji 2026 dan model regresi + hari raya,
+// bukan jumlah semua skenario.
+Rasio dipilih    = SELECTEDVALUE ( 'Rasio Biaya'[Rasio], 5 )
+
+Kekurangan =
+VAR c = ROUND ( [Cadangan dipilih], 2 )
+VAR sp = [Split kapasitas]
+VAR m = [Model dipilih]
+RETURN
+    CALCULATE (
+        SUM ( fakta_kapasitas[kekurangan] ),
+        FILTER ( VALUES ( fakta_kapasitas[cadangan] ), ROUND ( fakta_kapasitas[cadangan], 2 ) = c ),
+        fakta_kapasitas[split] = sp,
+        fakta_kapasitas[kode_model] = m
+    )
+
+Menganggur =
+VAR c = ROUND ( [Cadangan dipilih], 2 )
+VAR sp = [Split kapasitas]
+VAR m = [Model dipilih]
+RETURN
+    CALCULATE (
+        SUM ( fakta_kapasitas[menganggur] ),
+        FILTER ( VALUES ( fakta_kapasitas[cadangan] ), ROUND ( fakta_kapasitas[cadangan], 2 ) = c ),
+        fakta_kapasitas[split] = sp,
+        fakta_kapasitas[kode_model] = m
+    )
+
+Minggu kurang =
+VAR c = ROUND ( [Cadangan dipilih], 2 )
+VAR sp = [Split kapasitas]
+VAR m = [Model dipilih]
+RETURN
+    CALCULATE (
+        SUM ( fakta_kapasitas[minggu_kurang] ),
+        FILTER ( VALUES ( fakta_kapasitas[cadangan] ), ROUND ( fakta_kapasitas[cadangan], 2 ) = c ),
+        fakta_kapasitas[split] = sp,
+        fakta_kapasitas[kode_model] = m
+    )
+
+Biaya = [Rasio dipilih] * [Kekurangan] + [Menganggur]
+// Format: desimal 1. Filter halaman: fakta_kapasitas[split] dan satu model.
+
+Biaya per cadangan =
+// untuk grafik garis: sumbu X = fakta_kapasitas[cadangan], legenda = dim_model[model]
+VAR r = [Rasio dipilih]
+VAR sp = [Split kapasitas]
+RETURN
+    CALCULATE ( r * SUM ( fakta_kapasitas[kekurangan] ) + SUM ( fakta_kapasitas[menganggur] ), fakta_kapasitas[split] = sp )
+
+Biaya terendah =
+VAR r = [Rasio dipilih]
+VAR sp = [Split kapasitas]
+VAR m = [Model dipilih]
+RETURN
+    MINX (
+        VALUES ( fakta_kapasitas[cadangan] ),
+        CALCULATE (
+            r * SUM ( fakta_kapasitas[kekurangan] ) + SUM ( fakta_kapasitas[menganggur] ),
+            fakta_kapasitas[split] = sp,
+            fakta_kapasitas[kode_model] = m
+        )
+    )
+
+// --- Suara Pelanggan · CX ---------------------------------------------------
+Ulasan = COUNTROWS ( fakta_ulasan )
+
+% Negatif =
+DIVIDE ( CALCULATE ( [Ulasan], fakta_ulasan[sentimen] = "negatif" ), [Ulasan] )
+
+% Negatif (dasar uji H3) =
+CALCULATE (
+    [% Negatif],
+    fakta_ulasan[periode] = "analisis_2024_2025",
+    fakta_ulasan[musim] <> "pasca_lebaran"
+)
+
+% Negatif normal (H3) =
+CALCULATE ( [% Negatif (dasar uji H3)], fakta_ulasan[puncak] = FALSE () )
+
+% Negatif puncak (H3) =
+CALCULATE ( [% Negatif (dasar uji H3)], fakta_ulasan[puncak] = TRUE () )
+
+Selisih puncak (poin) =
+100 * (
+    CALCULATE ( [% Negatif (dasar uji H3)], fakta_ulasan[puncak] = TRUE () )
+        - CALCULATE ( [% Negatif (dasar uji H3)], fakta_ulasan[puncak] = FALSE () )
+)
+// Signifikansi TIDAK dihitung di sini; ambil dari tabel h3_chi2[didukung].
+
+Porsi tahap =
+CALCULATE ( SUM ( porsi_tahap[porsi] ), porsi_tahap[dasar] = "tahap_teridentifikasi" )
+Porsi tahap CI bawah =
+CALCULATE ( SUM ( porsi_tahap[lo95] ), porsi_tahap[dasar] = "tahap_teridentifikasi" )
+Porsi tahap CI atas =
+CALCULATE ( SUM ( porsi_tahap[hi95] ), porsi_tahap[dasar] = "tahap_teridentifikasi" )
+// Porsi tahap resmi = sampel berlabel, dibobot. JANGAN hitung dari fakta_ulasan[tahap_model_aturan]:
+// label model aturan (akurasi ~67%) memberi last mile ±44%, bukan 35%.
+
+// --- Pengaruh · Marketing ---------------------------------------------------
+Porsi pencarian =
+AVERAGE ( fakta_porsi_pencarian[porsi] )
+
+Porsi pencarian tanpa Pos =
+VAR bukanPos = NOT ( SELECTEDVALUE ( dim_kurir[kode] ) = "pos" )
+RETURN
+    IF (
+        bukanPos,
+        DIVIDE (
+            SUM ( fakta_porsi_pencarian[porsi] ),
+            CALCULATE ( SUM ( fakta_porsi_pencarian[porsi] ), REMOVEFILTERS ( dim_kurir ), dim_kurir[kode] <> "pos" )
+        )
+    )
+
+Porsi pencarian 2022 = CALCULATE ( [Porsi pencarian], dim_minggu[tahun] = 2022 )
+Porsi pencarian 2026 = CALCULATE ( [Porsi pencarian], dim_minggu[tahun] = 2026 )
+Tanpa Pos 2026 = CALCULATE ( [Porsi pencarian tanpa Pos], dim_minggu[tahun] = 2026 )
+
+Indeks volume J&T (2022 = 1) =
+DIVIDE (
+    SUM ( fakta_jnt_tahunan[paket_juta] ),
+    CALCULATE ( SUM ( fakta_jnt_tahunan[paket_juta] ), REMOVEFILTERS ( fakta_jnt_tahunan ), fakta_jnt_tahunan[tahun] = 2022 )
+)
+
+Indeks porsi pencarian J&T (2022 = 1) =
+VAR thn = SELECTEDVALUE ( fakta_jnt_tahunan[tahun] )
+RETURN
+    DIVIDE (
+        CALCULATE ( [Porsi pencarian], REMOVEFILTERS ( fakta_jnt_tahunan ), dim_kurir[kode] = "jnt", dim_minggu[tahun] = thn ),
+        CALCULATE ( [Porsi pencarian], REMOVEFILTERS ( fakta_jnt_tahunan ), dim_kurir[kode] = "jnt", dim_minggu[tahun] = 2022 )
+    )
+
+// --- Intel · Data ------------------------------------------------------------
+Hipotesis lolos =
+COUNTROWS ( FILTER ( intel_hypotheses, intel_hypotheses[status] = "didukung" ) )
+Hipotesis total = COUNTROWS ( intel_hypotheses )
+Hipotesis lolos (teks) = [Hipotesis lolos] & " dari " & [Hipotesis total]
+
+Bulan ditandai =
+COUNTROWS ( FILTER ( anomaly_monthly, anomaly_monthly[flag] = TRUE () ) )
+
+Porsi positif = AVERAGE ( anomaly_monthly[pos] )
+Lonjakan Trends = SUM ( intel_trends_vs_bps[trends_lebaran] )
+Lonjakan BPS = SUM ( intel_trends_vs_bps[bps_pra_lebaran] )
+
+Ikon status =
+SWITCH (
+    SELECTEDVALUE ( intel_hypotheses[status] ),
+    "didukung", "✓ Didukung",
+    "tidak_terbukti", "○ Tidak terbukti",
+    "tidak_didukung", "✕ Tidak didukung"
+)

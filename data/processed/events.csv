@@ -1,0 +1,33 @@
+start,end,event_code,event_name,event_type,source
+2022-04-03,2022-05-02,ramadan_2022,Ramadan 2022,hari_raya,Kalender hari libur nasional & cuti bersama (SKB 3 Menteri) tahun terkait
+2022-04-04,2022-05-16,puncak_lebaran_2022,Jendela puncak Lebaran 2022 (H-28 s.d. H+14),jendela_analisis,Definisi proyek
+2022-05-02,2022-05-02,lebaran_2022,Idul Fitri 2022,hari_raya,Kalender hari libur nasional & cuti bersama (SKB 3 Menteri) tahun terkait
+2022-05-17,2022-06-13,pasca_lebaran_2022,Jendela pasca-Lebaran 2022 (H+15 s.d. H+42),jendela_analisis,Definisi proyek
+2022-11-11,2022-11-24,puncak_1111_2022,Jendela 11.11 2022,jendela_analisis,Definisi proyek
+2022-12-12,2022-12-25,puncak_1212_2022,Jendela 12.12 / Harbolnas 2022,jendela_analisis,Definisi proyek
+2023-03-23,2023-04-22,ramadan_2023,Ramadan 2023,hari_raya,Kalender hari libur nasional & cuti bersama (SKB 3 Menteri) tahun terkait
+2023-03-25,2023-05-06,puncak_lebaran_2023,Jendela puncak Lebaran 2023 (H-28 s.d. H+14),jendela_analisis,Definisi proyek
+2023-04-22,2023-04-22,lebaran_2023,Idul Fitri 2023,hari_raya,Kalender hari libur nasional & cuti bersama (SKB 3 Menteri) tahun terkait
+2023-05-07,2023-06-03,pasca_lebaran_2023,Jendela pasca-Lebaran 2023 (H+15 s.d. H+42),jendela_analisis,Definisi proyek
+2023-10-04,2023-12-11,tiktok_shop_tutup,TikTok Shop berhenti beroperasi di Indonesia,pasar,Permendag 31/2023; berita penutupan 4 Okt 2023 dan pembukaan kembali via Tokopedia 12 Des 2023
+2023-11-11,2023-11-24,puncak_1111_2023,Jendela 11.11 2023,jendela_analisis,Definisi proyek
+2023-12-12,2023-12-25,puncak_1212_2023,Jendela 12.12 / Harbolnas 2023,jendela_analisis,Definisi proyek
+2024-03-12,2024-04-10,ramadan_2024,Ramadan 2024,hari_raya,Kalender hari libur nasional & cuti bersama (SKB 3 Menteri) tahun terkait
+2024-03-13,2024-04-24,puncak_lebaran_2024,Jendela puncak Lebaran 2024 (H-28 s.d. H+14),jendela_analisis,Definisi proyek
+2024-04-10,2024-04-10,lebaran_2024,Idul Fitri 2024,hari_raya,Kalender hari libur nasional & cuti bersama (SKB 3 Menteri) tahun terkait
+2024-04-25,2024-05-22,pasca_lebaran_2024,Jendela pasca-Lebaran 2024 (H+15 s.d. H+42),jendela_analisis,Definisi proyek
+2024-11-11,2024-11-24,puncak_1111_2024,Jendela 11.11 2024,jendela_analisis,Definisi proyek
+2024-12-12,2024-12-25,puncak_1212_2024,Jendela 12.12 / Harbolnas 2024,jendela_analisis,Definisi proyek
+2025-03-01,2025-03-31,ramadan_2025,Ramadan 2025,hari_raya,Kalender hari libur nasional & cuti bersama (SKB 3 Menteri) tahun terkait
+2025-03-03,2025-04-14,puncak_lebaran_2025,Jendela puncak Lebaran 2025 (H-28 s.d. H+14),jendela_analisis,Definisi proyek
+2025-03-31,2025-03-31,lebaran_2025,Idul Fitri 2025,hari_raya,Kalender hari libur nasional & cuti bersama (SKB 3 Menteri) tahun terkait
+2025-04-15,2025-05-12,pasca_lebaran_2025,Jendela pasca-Lebaran 2025 (H+15 s.d. H+42),jendela_analisis,Definisi proyek
+2025-05-14,,permen_komdigi_8_2025,"Permenkomdigi 8/2025 berlaku (layanan pos komersial, batas gratis ongkir)",regulasi,"Komdigi, PM 8/2025 disahkan 9 Mei 2025, berlaku 14 Mei 2025"
+2025-11-11,2025-11-24,puncak_1111_2025,Jendela 11.11 2025,jendela_analisis,Definisi proyek
+2025-12-12,2025-12-25,puncak_1212_2025,Jendela 12.12 / Harbolnas 2025,jendela_analisis,Definisi proyek
+2026-02-19,2026-03-20,ramadan_2026,Ramadan 2026,hari_raya,Kalender hari libur nasional & cuti bersama (SKB 3 Menteri) tahun terkait
+2026-02-20,2026-04-03,puncak_lebaran_2026,Jendela puncak Lebaran 2026 (H-28 s.d. H+14),jendela_analisis,Definisi proyek
+2026-03-20,2026-03-20,lebaran_2026,Idul Fitri 2026,hari_raya,Kalender hari libur nasional & cuti bersama (SKB 3 Menteri) tahun terkait
+2026-04-04,2026-05-01,pasca_lebaran_2026,Jendela pasca-Lebaran 2026 (H+15 s.d. H+42),jendela_analisis,Definisi proyek
+2026-11-11,2026-11-24,puncak_1111_2026,Jendela 11.11 2026,jendela_analisis,Definisi proyek
+2026-12-12,2026-12-25,puncak_1212_2026,Jendela 12.12 / Harbolnas 2026,jendela_analisis,Definisi proyek

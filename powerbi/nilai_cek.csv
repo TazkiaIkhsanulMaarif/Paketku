@@ -1,0 +1,21 @@
+halaman,ukuran,konteks,nilai,tampil
+Radar,WAPE,split=backtest_2024_2025; model=Regresi level + hari raya; horizon=5-8,0.136,"13,6%"
+Radar,WAPE,split=backtest_2024_2025; model=Naive musiman (t-52); horizon=5-8,0.4519,"45,2%"
+Radar,WAPE,split=backtest_2024_2025; model=Regresi level saja; horizon=5-8,0.1452,"14,5%"
+Radar,WAPE,split=uji_2026; model=Regresi level + hari raya; horizon=5-8,0.0752,"7,5%"
+Radar,WAPE,split=uji_2026; model=Naive musiman (t-52); horizon=5-8,0.2701,"27,0%"
+Radar,WAPE,split=uji_2026; model=Regresi level saja; horizon=5-8,0.1034,"10,3%"
+Logistik,Biaya,split=uji_2026; model=Regresi level + hari raya; cadangan=+5%; rasio=5,114.5,"114,5"
+Logistik,Biaya,split=uji_2026; model=Naive musiman (t-52); cadangan=-20%; rasio=5,190.0,"190,0"
+Logistik,Biaya,split=uji_2026; model=Regresi level saja; cadangan=+5%; rasio=5,184.8,"184,8"
+Suara Pelanggan,% Negatif,periode=analisis_2024_2025; musim≠pasca_lebaran; puncak=False,0.849,"84,9%"
+Suara Pelanggan,% Negatif,periode=analisis_2024_2025; musim≠pasca_lebaran; puncak=True,0.8733,"87,3%"
+Suara Pelanggan,Porsi tahap,dasar=tahap_teridentifikasi; tahap=Last mile,0.3501,"35,0% (CI 27,6%–42,4%)"
+Suara Pelanggan,Porsi tahap,dasar=tahap_teridentifikasi; tahap=Aplikasi / CS,0.2713,"27,1% (CI 20,8%–33,8%)"
+Pengaruh,Porsi pencarian,tahun=2022; kurir=JNE (rata-rata mingguan),0.3579,"35,8%"
+Pengaruh,Porsi pencarian,tahun=2026; kurir=JNE (rata-rata mingguan),0.6204,"62,0%"
+Pengaruh,Porsi pencarian tanpa Pos,tahun=2026; kurir=JNE,0.6736,"67,4%"
+Pengaruh,Indeks porsi pencarian J&T,tahun=2025 (2022 = 1),0.623,"0,62×"
+Pengaruh,Indeks volume J&T,tahun=2025 (2022 = 1),3.047,"3,05×"
+Intel,Hipotesis lolos,semua,2.0,2 dari 4
+Intel,Bulan ditandai,kurir=Anteraja,11.0,11 bulan

@@ -1,0 +1,5 @@
+expression FolderData = "D:\DataAnalyst\Telekomunikasi\paketku\powerbi\data\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 6dd8475f-d7bd-5dfd-9ca1-a7f02b48fdb4
+
+	annotation PBI_ResultType = Text
+

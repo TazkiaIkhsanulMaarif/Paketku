@@ -1,0 +1,106 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "af53b0da418b5dce8249",
+  "position": {
+    "x": 780,
+    "y": 210,
+    "z": 6,
+    "height": 426,
+    "width": 476,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_kurir"
+                    }
+                  },
+                  "Property": "kurir"
+                }
+              },
+              "queryRef": "dim_kurir.kurir",
+              "nativeQueryRef": "kurir",
+              "displayName": "Kurir"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "% Negatif normal (H3)"
+                }
+              },
+              "queryRef": "_Ukuran.% Negatif normal (H3)",
+              "nativeQueryRef": "% Negatif normal (H3)",
+              "displayName": "Normal"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "% Negatif puncak (H3)"
+                }
+              },
+              "queryRef": "_Ukuran.% Negatif puncak (H3)",
+              "nativeQueryRef": "% Negatif puncak (H3)",
+              "displayName": "Puncak"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Selisih puncak (poin)"
+                }
+              },
+              "queryRef": "_Ukuran.Selisih puncak (poin)",
+              "nativeQueryRef": "Selisih puncak (poin)",
+              "displayName": "Selisih"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'% negatif normal vs puncak, 2024–25'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

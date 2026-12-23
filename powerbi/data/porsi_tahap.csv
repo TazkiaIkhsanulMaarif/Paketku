@@ -1,0 +1,12 @@
+dasar,kode_tahap,porsi,lo95,hi95,n
+semua_ulasan_negatif,pickup,0.0671,0.0376,0.1009,20
+semua_ulasan_negatif,gudang,0.1459,0.1016,0.1946,36
+semua_ulasan_negatif,last_mile,0.229,0.1743,0.2851,64
+semua_ulasan_negatif,retur,0.0371,0.0145,0.0631,10
+semua_ulasan_negatif,aplikasi_cs,0.1902,0.1402,0.2439,67
+semua_ulasan_negatif,tidak_jelas,0.3306,0.2727,0.3888,103
+tahap_teridentifikasi,pickup,0.1027,0.0599,0.1512,20
+tahap_teridentifikasi,gudang,0.2205,0.1561,0.2861,36
+tahap_teridentifikasi,last_mile,0.3501,0.2759,0.4241,64
+tahap_teridentifikasi,retur,0.0554,0.0231,0.0942,10
+tahap_teridentifikasi,aplikasi_cs,0.2713,0.2081,0.3377,67

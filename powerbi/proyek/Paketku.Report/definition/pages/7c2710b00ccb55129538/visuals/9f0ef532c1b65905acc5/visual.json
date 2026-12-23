@@ -1,0 +1,61 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "9f0ef532c1b65905acc5",
+  "position": {
+    "x": 340,
+    "y": 102,
+    "z": 2,
+    "height": 96,
+    "width": 300,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Minggu kurang"
+                }
+              },
+              "queryRef": "_Ukuran.Minggu kurang",
+              "nativeQueryRef": "Minggu kurang",
+              "displayName": "Mgg kurang"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Minggu kapasitas kurang (dari 45)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

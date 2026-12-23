@@ -1,0 +1,58 @@
+table fakta_misi
+	lineageTag: d1b5c077-056e-587f-9222-04767260074e
+
+	column kode_model
+		dataType: string
+		lineageTag: 899ed01e-281e-588d-b1a0-b81491825a0d
+		summarizeBy: none
+		sourceColumn: kode_model
+
+	column minggu
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 483b97f1-d588-58c8-b96c-4894da42a3bd
+		summarizeBy: none
+		sourceColumn: minggu
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column musim
+		dataType: string
+		lineageTag: f400bc4a-c58b-55c0-b633-7bd37f30091a
+		summarizeBy: none
+		sourceColumn: musim
+
+	column y
+		dataType: double
+		lineageTag: e74e8ec4-419f-56e9-96df-92d3a08d3f4e
+		summarizeBy: sum
+		sourceColumn: y
+
+	column yhat
+		dataType: double
+		lineageTag: fea0f6fd-791b-5792-bc57-73e6a9f18ff9
+		summarizeBy: sum
+		sourceColumn: yhat
+
+	column lo80
+		dataType: double
+		lineageTag: 89b90552-f4f7-581e-876f-ec7953505737
+		summarizeBy: sum
+		sourceColumn: lo80
+
+	column hi80
+		dataType: double
+		lineageTag: 80855e4b-178a-5f8d-ba98-4c2336a9393d
+		summarizeBy: sum
+		sourceColumn: hi80
+
+	partition fakta_misi = m
+		mode: import
+		source =
+				let
+				    Sumber = Csv.Document(File.Contents(FolderData & "fakta_misi.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Header = Table.PromoteHeaders(Sumber, [PromoteAllScalars = true]),
+				    Tipe = Table.TransformColumnTypes(Header, {{"kode_model", type text}, {"minggu", type date}, {"musim", type text}, {"y", type number}, {"yhat", type number}, {"lo80", type number}, {"hi80", type number}}, "en-US")
+				in
+				    Tipe
+

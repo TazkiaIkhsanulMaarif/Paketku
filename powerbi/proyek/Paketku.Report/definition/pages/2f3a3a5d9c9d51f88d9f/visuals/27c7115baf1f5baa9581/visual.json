@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "27c7115baf1f5baa9581",
+  "position": {
+    "x": 24,
+    "y": 104,
+    "z": 1,
+    "height": 532,
+    "width": 740,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_minggu"
+                    }
+                  },
+                  "Property": "minggu"
+                }
+              },
+              "queryRef": "dim_minggu.minggu",
+              "nativeQueryRef": "minggu",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Porsi pencarian"
+                }
+              },
+              "queryRef": "_Ukuran.Porsi pencarian",
+              "nativeQueryRef": "Porsi pencarian"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_kurir"
+                    }
+                  },
+                  "Property": "kurir"
+                }
+              },
+              "queryRef": "dim_kurir.kurir",
+              "nativeQueryRef": "kurir",
+              "displayName": "Kurir"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Porsi pencarian mingguan per merek'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

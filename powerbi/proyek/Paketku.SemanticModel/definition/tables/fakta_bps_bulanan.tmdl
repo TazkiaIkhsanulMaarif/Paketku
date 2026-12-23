@@ -1,0 +1,25 @@
+table fakta_bps_bulanan
+	lineageTag: 39735368-0ed1-5191-aeca-df29839a1740
+
+	column bulan
+		dataType: string
+		lineageTag: 69f3f8b1-77dc-54f9-9d6f-082100a914d2
+		summarizeBy: none
+		sourceColumn: bulan
+
+	column ton
+		dataType: double
+		lineageTag: 728af772-17f5-54a2-98da-8e040ba47e6a
+		summarizeBy: sum
+		sourceColumn: ton
+
+	partition fakta_bps_bulanan = m
+		mode: import
+		source =
+				let
+				    Sumber = Csv.Document(File.Contents(FolderData & "fakta_bps_bulanan.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Header = Table.PromoteHeaders(Sumber, [PromoteAllScalars = true]),
+				    Tipe = Table.TransformColumnTypes(Header, {{"bulan", type text}, {"ton", type number}}, "en-US")
+				in
+				    Tipe
+

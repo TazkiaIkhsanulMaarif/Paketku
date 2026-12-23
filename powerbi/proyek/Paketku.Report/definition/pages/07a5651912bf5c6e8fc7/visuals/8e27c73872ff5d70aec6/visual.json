@@ -1,0 +1,61 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "8e27c73872ff5d70aec6",
+  "position": {
+    "x": 656,
+    "y": 102,
+    "z": 3,
+    "height": 96,
+    "width": 300,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "WAPE Lebaran uji 2026"
+                }
+              },
+              "queryRef": "_Ukuran.WAPE Lebaran uji 2026",
+              "nativeQueryRef": "WAPE Lebaran uji 2026",
+              "displayName": "Lebaran 2026"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Galat minggu Lebaran 2026'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

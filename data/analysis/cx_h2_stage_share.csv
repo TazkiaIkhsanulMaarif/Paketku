@@ -1,0 +1,12 @@
+class,share,lo95,hi95,unweighted,n,basis,label
+pickup,0.0671,0.0376,0.1009,0.0667,20,semua_ulasan_negatif,Pemesanan / pickup
+gudang,0.1459,0.1016,0.1946,0.12,36,semua_ulasan_negatif,Transit / gudang
+last_mile,0.229,0.1743,0.2851,0.2133,64,semua_ulasan_negatif,Last mile
+retur,0.0371,0.0145,0.0631,0.0333,10,semua_ulasan_negatif,Retur / klaim
+aplikasi_cs,0.1902,0.1402,0.2439,0.2233,67,semua_ulasan_negatif,Aplikasi / CS
+tidak_jelas,0.3306,0.2727,0.3888,0.3433,103,semua_ulasan_negatif,Tidak jelas
+pickup,0.1027,0.0599,0.1512,0.1015,20,tahap_teridentifikasi,Pemesanan / pickup
+gudang,0.2205,0.1561,0.2861,0.1827,36,tahap_teridentifikasi,Transit / gudang
+last_mile,0.3501,0.2759,0.4241,0.3249,64,tahap_teridentifikasi,Last mile
+retur,0.0554,0.0231,0.0942,0.0508,10,tahap_teridentifikasi,Retur / klaim
+aplikasi_cs,0.2713,0.2081,0.3377,0.3401,67,tahap_teridentifikasi,Aplikasi / CS

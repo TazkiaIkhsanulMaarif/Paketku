@@ -1,0 +1,34 @@
+table fakta_porsi_pencarian
+	lineageTag: d2a14ce5-0d14-5706-ac8c-95077e59531e
+
+	column minggu
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: ebe24ee5-b638-5dc4-a95c-f3dd9db2a79c
+		summarizeBy: none
+		sourceColumn: minggu
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column kode_kurir
+		dataType: string
+		lineageTag: e2d36044-71c4-55b4-b0d7-555949877b75
+		summarizeBy: none
+		sourceColumn: kode_kurir
+
+	column porsi
+		dataType: double
+		lineageTag: f9a87bce-7b4e-5848-ab03-95bfb1765c5a
+		summarizeBy: sum
+		sourceColumn: porsi
+
+	partition fakta_porsi_pencarian = m
+		mode: import
+		source =
+				let
+				    Sumber = Csv.Document(File.Contents(FolderData & "fakta_porsi_pencarian.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Header = Table.PromoteHeaders(Sumber, [PromoteAllScalars = true]),
+				    Tipe = Table.TransformColumnTypes(Header, {{"minggu", type date}, {"kode_kurir", type text}, {"porsi", type number}}, "en-US")
+				in
+				    Tipe
+

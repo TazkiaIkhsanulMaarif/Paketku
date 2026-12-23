@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "e4a2fcb29b4f5a6db3f4",
+  "position": {
+    "x": 24,
+    "y": 648,
+    "z": 5,
+    "height": 56,
+    "width": 1232,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Satuan: indeks minat Google Trends, bukan jumlah paket. Proyek portofolio pribadi; tidak berafiliasi dengan kurir mana pun.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#9c9c9c"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

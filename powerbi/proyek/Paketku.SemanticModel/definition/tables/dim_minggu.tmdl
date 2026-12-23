@@ -1,0 +1,77 @@
+table dim_minggu
+	lineageTag: 73f12735-de52-5926-882e-618a52defb19
+
+	column minggu
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 125d9546-e486-5280-b46f-ed577954d17b
+		summarizeBy: none
+		sourceColumn: minggu
+
+		variation Variation
+			isDefault
+			relationship: 5f0c2497-520e-43ed-84c3-39c5849fc9dd
+			defaultHierarchy: LocalDateTable_a717b504-c1e7-4ad2-b7dc-82da10c509a4.'Hierarki Tanggal'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column tahun
+		dataType: int64
+		lineageTag: 33efd21e-f8c1-5381-a96b-c70330e933f0
+		summarizeBy: sum
+		sourceColumn: tahun
+
+		annotation SummarizationSetBy = Automatic
+
+	column bulan
+		dataType: string
+		lineageTag: fb6fab9d-b88b-53a7-851d-53457e8f996e
+		summarizeBy: none
+		sourceColumn: bulan
+
+	column musim
+		dataType: string
+		lineageTag: 5e8032d2-ff9f-5691-8776-6cce2e4a7916
+		summarizeBy: none
+		sourceColumn: musim
+
+	column minggu_ke_lebaran
+		dataType: int64
+		lineageTag: 284b914a-6c22-5570-9911-ef8b09650868
+		summarizeBy: sum
+		sourceColumn: minggu_ke_lebaran
+
+		annotation SummarizationSetBy = Automatic
+
+	column jendela_lebaran
+		dataType: boolean
+		lineageTag: 2086233e-4971-5d4c-b235-763c2f571845
+		summarizeBy: none
+		sourceColumn: jendela_lebaran
+
+	column peak_days
+		dataType: int64
+		lineageTag: 7d7d1d67-69dc-555d-a613-7f8300248ed1
+		summarizeBy: sum
+		sourceColumn: peak_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column ramadan_days
+		dataType: int64
+		lineageTag: e2cc8de0-5ac0-51ee-84b2-725d71365505
+		summarizeBy: sum
+		sourceColumn: ramadan_days
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_minggu = m
+		mode: import
+		source =
+				let
+				    Sumber = Csv.Document(File.Contents(FolderData & "dim_minggu.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Header = Table.PromoteHeaders(Sumber, [PromoteAllScalars = true]),
+				    Tipe = Table.TransformColumnTypes(Header, {{"minggu", type date}, {"tahun", Int64.Type}, {"bulan", type text}, {"musim", type text}, {"minggu_ke_lebaran", Int64.Type}, {"jendela_lebaran", type logical}, {"peak_days", Int64.Type}, {"ramadan_days", Int64.Type}}, "en-US")
+				in
+				    Tipe
+

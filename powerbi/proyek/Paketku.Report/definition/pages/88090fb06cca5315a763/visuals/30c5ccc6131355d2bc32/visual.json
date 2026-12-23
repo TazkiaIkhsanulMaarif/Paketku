@@ -1,0 +1,61 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "30c5ccc6131355d2bc32",
+  "position": {
+    "x": 340,
+    "y": 102,
+    "z": 2,
+    "height": 96,
+    "width": 300,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "% Negatif puncak (H3)"
+                }
+              },
+              "queryRef": "_Ukuran.% Negatif puncak (H3)",
+              "nativeQueryRef": "% Negatif puncak (H3)",
+              "displayName": "Puncak"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'% negatif, musim puncak'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

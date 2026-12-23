@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "50512d5f022f5ed9a121",
+  "position": {
+    "x": 340,
+    "y": 102,
+    "z": 2,
+    "height": 96,
+    "width": 300,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Bulan ditandai"
+                }
+              },
+              "queryRef": "_Ukuran.Bulan ditandai",
+              "nativeQueryRef": "Bulan ditandai"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bulan rating janggal (Anteraja)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+ratio,model,buffer_dari_backtest,biaya_2026,minggu_kurang_2026,dari_minggu,biaya_terbaik_2026_jika_tahu,buffer_terbaik_2026
+1,naive_musiman,-0.3,101.8,41,45,66.8,-0.2
+2,naive_musiman,-0.25,133.3,36,45,96.9,-0.15
+3,naive_musiman,-0.25,189.1,36,45,114.4,-0.15
+5,naive_musiman,-0.2,190.0,22,45,144.2,-0.1
+10,naive_musiman,-0.2,344.0,22,45,184.4,-0.05
+1,regresi_hariraya,-0.1,74.6,40,45,46.7,-0.0
+2,regresi_hariraya,-0.0,74.0,24,45,68.6,0.05
+3,regresi_hariraya,-0.0,101.3,24,45,83.9,0.05
+5,regresi_hariraya,0.05,114.5,14,45,103.8,0.1
+10,regresi_hariraya,0.1,145.8,7,45,141.3,0.15
+1,regresi_level,-0.05,67.9,29,45,64.3,-0.0
+2,regresi_level,-0.0,102.1,16,45,102.0,0.05
+3,regresi_level,0.05,129.6,15,45,129.6,0.05
+5,regresi_level,0.05,184.8,15,45,170.9,0.1
+10,regresi_level,0.1,271.9,10,45,240.6,0.2

@@ -1,0 +1,7 @@
+stage_ai,pickup,gudang,last_mile,retur,aplikasi_cs,tidak_jelas
+pickup,8,0,0,0,0,0
+gudang,0,17,0,0,0,0
+last_mile,0,0,15,1,1,0
+retur,0,0,0,2,0,0
+aplikasi_cs,0,0,0,0,23,0
+tidak_jelas,0,0,0,0,0,33

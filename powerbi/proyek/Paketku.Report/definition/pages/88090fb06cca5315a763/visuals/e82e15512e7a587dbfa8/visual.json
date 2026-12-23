@@ -1,0 +1,61 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "e82e15512e7a587dbfa8",
+  "position": {
+    "x": 24,
+    "y": 102,
+    "z": 1,
+    "height": 96,
+    "width": 300,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "% Negatif normal (H3)"
+                }
+              },
+              "queryRef": "_Ukuran.% Negatif normal (H3)",
+              "nativeQueryRef": "% Negatif normal (H3)",
+              "displayName": "Normal"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'% negatif, minggu normal'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+kode,model,urutan
+naive_musiman,Naive musiman (t-52),1
+naive_lebaran,Naive selaras Lebaran,2
+regresi_level,Regresi level saja,3
+arimax_hariraya,ARIMAX + hari raya,4
+regresi_hariraya,Regresi level + hari raya,5

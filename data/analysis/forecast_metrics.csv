@@ -1,0 +1,31 @@
+split,model,model_label,horizon,n,MASE,WAPE,WAPE_lebaran,n_lebaran,bias_pct
+backtest_2024_2025,arimax_hariraya,ARIMAX + hari raya,1-4,104,0.412,0.1151,0.2011,14,0.0547
+backtest_2024_2025,arimax_hariraya,ARIMAX + hari raya,5-8,104,0.506,0.1451,0.2501,14,0.0885
+backtest_2024_2025,arimax_hariraya,ARIMAX + hari raya,1-8,208,0.459,0.1299,0.2256,28,0.0714
+backtest_2024_2025,naive_lebaran,Naive selaras Lebaran,1-4,104,0.513,0.1433,0.2361,14,0.041
+backtest_2024_2025,naive_lebaran,Naive selaras Lebaran,5-8,104,0.503,0.1445,0.2362,14,0.0454
+backtest_2024_2025,naive_lebaran,Naive selaras Lebaran,1-8,208,0.508,0.1439,0.2362,28,0.0432
+backtest_2024_2025,naive_musiman,Naive musiman (t-52),1-4,104,1.6,0.4468,0.485,14,0.4468
+backtest_2024_2025,naive_musiman,Naive musiman (t-52),5-8,104,1.575,0.4519,0.485,14,0.4519
+backtest_2024_2025,naive_musiman,Naive musiman (t-52),1-8,208,1.587,0.4493,0.485,28,0.4493
+backtest_2024_2025,regresi_hariraya,Regresi level + hari raya,1-4,104,0.459,0.1281,0.2293,14,0.0561
+backtest_2024_2025,regresi_hariraya,Regresi level + hari raya,5-8,104,0.474,0.136,0.2415,14,0.0861
+backtest_2024_2025,regresi_hariraya,Regresi level + hari raya,1-8,208,0.466,0.132,0.2354,28,0.0709
+backtest_2024_2025,regresi_level,Regresi level saja (tanpa hari raya),1-4,104,0.491,0.1372,0.2249,14,0.0415
+backtest_2024_2025,regresi_level,Regresi level saja (tanpa hari raya),5-8,104,0.506,0.1452,0.2141,14,0.0704
+backtest_2024_2025,regresi_level,Regresi level saja (tanpa hari raya),1-8,208,0.499,0.1411,0.2195,28,0.0557
+uji_2026,arimax_hariraya,ARIMAX + hari raya,1-4,49,0.169,0.0738,0.1259,7,0.0203
+uji_2026,arimax_hariraya,ARIMAX + hari raya,5-8,45,0.185,0.0811,0.1599,7,0.0328
+uji_2026,arimax_hariraya,ARIMAX + hari raya,1-8,94,0.177,0.0773,0.1429,14,0.0262
+uji_2026,naive_lebaran,Naive selaras Lebaran,1-4,49,0.331,0.1445,0.1828,7,-0.0739
+uji_2026,naive_lebaran,Naive selaras Lebaran,5-8,45,0.335,0.1467,0.1904,7,-0.0812
+uji_2026,naive_lebaran,Naive selaras Lebaran,1-8,94,0.333,0.1455,0.1866,14,-0.0774
+uji_2026,naive_musiman,Naive musiman (t-52),1-4,49,0.623,0.2721,0.3644,7,0.2632
+uji_2026,naive_musiman,Naive musiman (t-52),5-8,45,0.616,0.2701,0.3644,7,0.2605
+uji_2026,naive_musiman,Naive musiman (t-52),1-8,94,0.62,0.2711,0.3644,14,0.2619
+uji_2026,regresi_hariraya,Regresi level + hari raya,1-4,49,0.167,0.0728,0.0919,7,-0.0277
+uji_2026,regresi_hariraya,Regresi level + hari raya,5-8,45,0.171,0.0752,0.1067,7,-0.0128
+uji_2026,regresi_hariraya,Regresi level + hari raya,1-8,94,0.169,0.0739,0.0993,14,-0.0206
+uji_2026,regresi_level,Regresi level saja (tanpa hari raya),1-4,49,0.226,0.0985,0.2197,7,-0.0299
+uji_2026,regresi_level,Regresi level saja (tanpa hari raya),5-8,45,0.236,0.1034,0.2116,7,-0.0182
+uji_2026,regresi_level,Regresi level saja (tanpa hari raya),1-8,94,0.231,0.1009,0.2156,14,-0.0243

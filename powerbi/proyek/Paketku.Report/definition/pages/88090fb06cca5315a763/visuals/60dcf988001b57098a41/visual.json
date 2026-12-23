@@ -1,0 +1,61 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "60dcf988001b57098a41",
+  "position": {
+    "x": 656,
+    "y": 102,
+    "z": 3,
+    "height": 96,
+    "width": 300,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Selisih puncak (poin)"
+                }
+              },
+              "queryRef": "_Ukuran.Selisih puncak (poin)",
+              "nativeQueryRef": "Selisih puncak (poin)",
+              "displayName": "Selisih"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Selisih (poin)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

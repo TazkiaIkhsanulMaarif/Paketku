@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "4b631c6f711258b4ab4d",
+  "position": {
+    "x": 24,
+    "y": 12,
+    "z": 0,
+    "height": 84,
+    "width": 1232,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Cadangan +5% di atas ramalan memangkas biaya 40% dari naive",
+                    "textStyle": {
+                      "fontSize": "18pt",
+                      "fontWeight": "bold",
+                      "color": "#efefef"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Operations · biaya = rasio × kekurangan + menganggur, uji 2026 · atur cadangan dan rasio di kanan",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#9c9c9c"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

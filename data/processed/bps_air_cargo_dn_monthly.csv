@@ -1,0 +1,813 @@
+month,airport,flow,tonnes,source_url
+2022-01,Kualanamu-Medan,dibongkar,3257.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-02,Kualanamu-Medan,dibongkar,2772.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-03,Kualanamu-Medan,dibongkar,3037.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-04,Kualanamu-Medan,dibongkar,3342.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-05,Kualanamu-Medan,dibongkar,2371.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-06,Kualanamu-Medan,dibongkar,2658.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-07,Kualanamu-Medan,dibongkar,2689.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-08,Kualanamu-Medan,dibongkar,2564.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-09,Kualanamu-Medan,dibongkar,2580.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-10,Kualanamu-Medan,dibongkar,2588.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-11,Kualanamu-Medan,dibongkar,2776.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-12,Kualanamu-Medan,dibongkar,2984.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-01,Kualanamu-Medan,dimuat,1528.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-02,Kualanamu-Medan,dimuat,1221.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-03,Kualanamu-Medan,dimuat,1455.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-04,Kualanamu-Medan,dimuat,1414.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-05,Kualanamu-Medan,dimuat,1250.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-06,Kualanamu-Medan,dimuat,1375.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-07,Kualanamu-Medan,dimuat,1358.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-08,Kualanamu-Medan,dimuat,1382.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-09,Kualanamu-Medan,dimuat,1340.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-10,Kualanamu-Medan,dimuat,1181.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-11,Kualanamu-Medan,dimuat,1285.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-12,Kualanamu-Medan,dimuat,1492.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-01,Soekarno Hatta-Jakarta,dibongkar,10123.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-02,Soekarno Hatta-Jakarta,dibongkar,9141.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-03,Soekarno Hatta-Jakarta,dibongkar,12841.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-04,Soekarno Hatta-Jakarta,dibongkar,9921.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-05,Soekarno Hatta-Jakarta,dibongkar,8389.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-06,Soekarno Hatta-Jakarta,dibongkar,9684.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-07,Soekarno Hatta-Jakarta,dibongkar,9398.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-08,Soekarno Hatta-Jakarta,dibongkar,10290.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-09,Soekarno Hatta-Jakarta,dibongkar,8960.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-10,Soekarno Hatta-Jakarta,dibongkar,7964.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-11,Soekarno Hatta-Jakarta,dibongkar,8304.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-12,Soekarno Hatta-Jakarta,dibongkar,8087.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-01,Soekarno Hatta-Jakarta,dimuat,18824.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-02,Soekarno Hatta-Jakarta,dimuat,20508.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-03,Soekarno Hatta-Jakarta,dimuat,20693.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-04,Soekarno Hatta-Jakarta,dimuat,25539.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-05,Soekarno Hatta-Jakarta,dimuat,20798.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-06,Soekarno Hatta-Jakarta,dimuat,22138.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-07,Soekarno Hatta-Jakarta,dimuat,23682.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-08,Soekarno Hatta-Jakarta,dimuat,24270.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-09,Soekarno Hatta-Jakarta,dimuat,21992.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-10,Soekarno Hatta-Jakarta,dimuat,19261.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-11,Soekarno Hatta-Jakarta,dimuat,18701.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-12,Soekarno Hatta-Jakarta,dimuat,15748.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-01,Juanda-Surabaya,dibongkar,1370.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-02,Juanda-Surabaya,dibongkar,1152.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-03,Juanda-Surabaya,dibongkar,1366.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-04,Juanda-Surabaya,dibongkar,1461.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-05,Juanda-Surabaya,dibongkar,1217.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-06,Juanda-Surabaya,dibongkar,1428.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-07,Juanda-Surabaya,dibongkar,1409.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-08,Juanda-Surabaya,dibongkar,1333.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-09,Juanda-Surabaya,dibongkar,1234.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-10,Juanda-Surabaya,dibongkar,1150.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-11,Juanda-Surabaya,dibongkar,1109.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-12,Juanda-Surabaya,dibongkar,1187.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-01,Juanda-Surabaya,dimuat,3450.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-02,Juanda-Surabaya,dimuat,3148.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-03,Juanda-Surabaya,dimuat,3510.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-04,Juanda-Surabaya,dimuat,4078.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-05,Juanda-Surabaya,dimuat,3170.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-06,Juanda-Surabaya,dimuat,3599.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-07,Juanda-Surabaya,dimuat,3700.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-08,Juanda-Surabaya,dimuat,3533.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-09,Juanda-Surabaya,dimuat,3656.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-10,Juanda-Surabaya,dimuat,3358.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-11,Juanda-Surabaya,dimuat,3399.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-12,Juanda-Surabaya,dimuat,3852.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-01,Hasanudin-Makassar,dibongkar,4591.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-02,Hasanudin-Makassar,dibongkar,3851.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-03,Hasanudin-Makassar,dibongkar,4220.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-04,Hasanudin-Makassar,dibongkar,4901.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-05,Hasanudin-Makassar,dibongkar,3452.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-06,Hasanudin-Makassar,dibongkar,4160.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-07,Hasanudin-Makassar,dibongkar,4173.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-08,Hasanudin-Makassar,dibongkar,4193.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-09,Hasanudin-Makassar,dibongkar,4293.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-10,Hasanudin-Makassar,dibongkar,4356.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-11,Hasanudin-Makassar,dibongkar,4542.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-12,Hasanudin-Makassar,dibongkar,5014.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-01,Hasanudin-Makassar,dimuat,2552.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-02,Hasanudin-Makassar,dimuat,2090.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-03,Hasanudin-Makassar,dimuat,2426.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-04,Hasanudin-Makassar,dimuat,2625.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-05,Hasanudin-Makassar,dimuat,2240.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-06,Hasanudin-Makassar,dimuat,2763.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-07,Hasanudin-Makassar,dimuat,2776.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-08,Hasanudin-Makassar,dimuat,2665.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-09,Hasanudin-Makassar,dimuat,2508.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-10,Hasanudin-Makassar,dimuat,2673.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-11,Hasanudin-Makassar,dimuat,2487.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-12,Hasanudin-Makassar,dimuat,2628.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-01,Ngurah Rai-Bali,dibongkar,675.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-02,Ngurah Rai-Bali,dibongkar,605.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-03,Ngurah Rai-Bali,dibongkar,783.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-04,Ngurah Rai-Bali,dibongkar,815.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-05,Ngurah Rai-Bali,dibongkar,643.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-06,Ngurah Rai-Bali,dibongkar,796.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-07,Ngurah Rai-Bali,dibongkar,906.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-08,Ngurah Rai-Bali,dibongkar,1031.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-09,Ngurah Rai-Bali,dibongkar,1136.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-10,Ngurah Rai-Bali,dibongkar,1027.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-11,Ngurah Rai-Bali,dibongkar,1029.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-12,Ngurah Rai-Bali,dibongkar,1164.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-01,Ngurah Rai-Bali,dimuat,1404.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-02,Ngurah Rai-Bali,dimuat,1270.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-03,Ngurah Rai-Bali,dimuat,1402.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-04,Ngurah Rai-Bali,dimuat,1239.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-05,Ngurah Rai-Bali,dimuat,989.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-06,Ngurah Rai-Bali,dimuat,933.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-07,Ngurah Rai-Bali,dimuat,900.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-08,Ngurah Rai-Bali,dimuat,901.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-09,Ngurah Rai-Bali,dimuat,796.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-10,Ngurah Rai-Bali,dimuat,797.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-11,Ngurah Rai-Bali,dimuat,838.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-12,Ngurah Rai-Bali,dimuat,919.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-01,Bandara Lainnya,dibongkar,33120.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-02,Bandara Lainnya,dibongkar,31133.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-03,Bandara Lainnya,dibongkar,32917.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-04,Bandara Lainnya,dibongkar,32603.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-05,Bandara Lainnya,dibongkar,29265.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-06,Bandara Lainnya,dibongkar,31687.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-07,Bandara Lainnya,dibongkar,33098.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-08,Bandara Lainnya,dibongkar,32404.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-09,Bandara Lainnya,dibongkar,33890.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-10,Bandara Lainnya,dibongkar,34805.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-11,Bandara Lainnya,dibongkar,34003.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-12,Bandara Lainnya,dibongkar,28806.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-01,Bandara Lainnya,dimuat,23540.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-02,Bandara Lainnya,dimuat,18373.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-03,Bandara Lainnya,dimuat,21072.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-04,Bandara Lainnya,dimuat,19066.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-05,Bandara Lainnya,dimuat,15506.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-06,Bandara Lainnya,dimuat,17053.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-07,Bandara Lainnya,dimuat,18272.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-08,Bandara Lainnya,dimuat,20946.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-09,Bandara Lainnya,dimuat,23969.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-10,Bandara Lainnya,dimuat,26890.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-11,Bandara Lainnya,dimuat,24953.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-12,Bandara Lainnya,dimuat,25995.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-01,TOTAL,dibongkar,53136.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-02,TOTAL,dibongkar,48654.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-03,TOTAL,dibongkar,55164.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-04,TOTAL,dibongkar,53043.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-05,TOTAL,dibongkar,45337.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-06,TOTAL,dibongkar,50413.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-07,TOTAL,dibongkar,51673.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-08,TOTAL,dibongkar,51815.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-09,TOTAL,dibongkar,52093.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-10,TOTAL,dibongkar,51890.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-11,TOTAL,dibongkar,51763.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-12,TOTAL,dibongkar,47242.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-01,TOTAL,dimuat,51298.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-02,TOTAL,dimuat,46610.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-03,TOTAL,dimuat,50558.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-04,TOTAL,dimuat,53961.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-05,TOTAL,dimuat,43953.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-06,TOTAL,dimuat,47861.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-07,TOTAL,dimuat,50688.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-08,TOTAL,dimuat,53697.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-09,TOTAL,dimuat,54261.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-10,TOTAL,dimuat,54160.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-11,TOTAL,dimuat,51663.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2022-12,TOTAL,dimuat,50634.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-01,Kualanamu-Medan,dibongkar,2651.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-02,Kualanamu-Medan,dibongkar,2158.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-03,Kualanamu-Medan,dibongkar,2585.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-04,Kualanamu-Medan,dibongkar,2531.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-05,Kualanamu-Medan,dibongkar,2367.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-06,Kualanamu-Medan,dibongkar,2405.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-07,Kualanamu-Medan,dibongkar,2679.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-08,Kualanamu-Medan,dibongkar,2737.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-09,Kualanamu-Medan,dibongkar,2741.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-10,Kualanamu-Medan,dibongkar,2226.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-11,Kualanamu-Medan,dibongkar,1940.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-12,Kualanamu-Medan,dibongkar,2656.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-01,Kualanamu-Medan,dimuat,1440.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-02,Kualanamu-Medan,dimuat,1311.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-03,Kualanamu-Medan,dimuat,1457.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-04,Kualanamu-Medan,dimuat,1197.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-05,Kualanamu-Medan,dimuat,1172.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-06,Kualanamu-Medan,dimuat,1229.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-07,Kualanamu-Medan,dimuat,1344.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-08,Kualanamu-Medan,dimuat,1290.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-09,Kualanamu-Medan,dimuat,1337.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-10,Kualanamu-Medan,dimuat,1215.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-11,Kualanamu-Medan,dimuat,1331.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-12,Kualanamu-Medan,dimuat,1918.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-01,Soekarno Hatta-Jakarta,dibongkar,8321.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-02,Soekarno Hatta-Jakarta,dibongkar,7665.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-03,Soekarno Hatta-Jakarta,dibongkar,9705.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-04,Soekarno Hatta-Jakarta,dibongkar,8407.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-05,Soekarno Hatta-Jakarta,dibongkar,8146.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-06,Soekarno Hatta-Jakarta,dibongkar,7528.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-07,Soekarno Hatta-Jakarta,dibongkar,8322.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-08,Soekarno Hatta-Jakarta,dibongkar,8317.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-09,Soekarno Hatta-Jakarta,dibongkar,8423.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-10,Soekarno Hatta-Jakarta,dibongkar,8101.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-11,Soekarno Hatta-Jakarta,dibongkar,7884.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-12,Soekarno Hatta-Jakarta,dibongkar,9383.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-01,Soekarno Hatta-Jakarta,dimuat,17889.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-02,Soekarno Hatta-Jakarta,dimuat,15700.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-03,Soekarno Hatta-Jakarta,dimuat,19538.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-04,Soekarno Hatta-Jakarta,dimuat,15602.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-05,Soekarno Hatta-Jakarta,dimuat,15331.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-06,Soekarno Hatta-Jakarta,dimuat,15649.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-07,Soekarno Hatta-Jakarta,dimuat,17016.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-08,Soekarno Hatta-Jakarta,dimuat,17458.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-09,Soekarno Hatta-Jakarta,dimuat,17323.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-10,Soekarno Hatta-Jakarta,dimuat,15384.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-11,Soekarno Hatta-Jakarta,dimuat,15672.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-12,Soekarno Hatta-Jakarta,dimuat,16157.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-01,Juanda-Surabaya,dibongkar,1012.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-02,Juanda-Surabaya,dibongkar,984.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-03,Juanda-Surabaya,dibongkar,1228.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-04,Juanda-Surabaya,dibongkar,1190.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-05,Juanda-Surabaya,dibongkar,1216.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-06,Juanda-Surabaya,dibongkar,1068.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-07,Juanda-Surabaya,dibongkar,1167.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-08,Juanda-Surabaya,dibongkar,1125.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-09,Juanda-Surabaya,dibongkar,1148.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-10,Juanda-Surabaya,dibongkar,1158.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-11,Juanda-Surabaya,dibongkar,1259.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-12,Juanda-Surabaya,dibongkar,1326.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-01,Juanda-Surabaya,dimuat,3424.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-02,Juanda-Surabaya,dimuat,3130.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-03,Juanda-Surabaya,dimuat,3679.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-04,Juanda-Surabaya,dimuat,3612.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-05,Juanda-Surabaya,dimuat,3492.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-06,Juanda-Surabaya,dimuat,3369.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-07,Juanda-Surabaya,dimuat,3850.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-08,Juanda-Surabaya,dimuat,3583.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-09,Juanda-Surabaya,dimuat,3465.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-10,Juanda-Surabaya,dimuat,2988.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-11,Juanda-Surabaya,dimuat,2867.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-12,Juanda-Surabaya,dimuat,3346.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-01,Hasanudin-Makassar,dibongkar,4278.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-02,Hasanudin-Makassar,dibongkar,3589.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-03,Hasanudin-Makassar,dibongkar,4215.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-04,Hasanudin-Makassar,dibongkar,4196.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-05,Hasanudin-Makassar,dibongkar,4072.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-06,Hasanudin-Makassar,dibongkar,4111.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-07,Hasanudin-Makassar,dibongkar,4150.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-08,Hasanudin-Makassar,dibongkar,4088.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-09,Hasanudin-Makassar,dibongkar,3960.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-10,Hasanudin-Makassar,dibongkar,3424.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-11,Hasanudin-Makassar,dibongkar,3463.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-12,Hasanudin-Makassar,dibongkar,4462.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-01,Hasanudin-Makassar,dimuat,2286.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-02,Hasanudin-Makassar,dimuat,2151.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-03,Hasanudin-Makassar,dimuat,2781.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-04,Hasanudin-Makassar,dimuat,2412.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-05,Hasanudin-Makassar,dimuat,2740.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-06,Hasanudin-Makassar,dimuat,2515.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-07,Hasanudin-Makassar,dimuat,2638.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-08,Hasanudin-Makassar,dimuat,2588.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-09,Hasanudin-Makassar,dimuat,2456.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-10,Hasanudin-Makassar,dimuat,2368.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-11,Hasanudin-Makassar,dimuat,2463.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-12,Hasanudin-Makassar,dimuat,2932.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-01,Ngurah Rai-Bali,dibongkar,998.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-02,Ngurah Rai-Bali,dibongkar,1008.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-03,Ngurah Rai-Bali,dibongkar,1209.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-04,Ngurah Rai-Bali,dibongkar,1104.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-05,Ngurah Rai-Bali,dibongkar,1159.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-06,Ngurah Rai-Bali,dibongkar,1220.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-07,Ngurah Rai-Bali,dibongkar,1500.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-08,Ngurah Rai-Bali,dibongkar,1415.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-09,Ngurah Rai-Bali,dibongkar,1349.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-10,Ngurah Rai-Bali,dibongkar,1064.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-11,Ngurah Rai-Bali,dibongkar,1000.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-12,Ngurah Rai-Bali,dibongkar,1085.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-01,Ngurah Rai-Bali,dimuat,810.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-02,Ngurah Rai-Bali,dimuat,649.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-03,Ngurah Rai-Bali,dimuat,715.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-04,Ngurah Rai-Bali,dimuat,863.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-05,Ngurah Rai-Bali,dimuat,818.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-06,Ngurah Rai-Bali,dimuat,799.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-07,Ngurah Rai-Bali,dimuat,916.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-08,Ngurah Rai-Bali,dimuat,953.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-09,Ngurah Rai-Bali,dimuat,889.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-10,Ngurah Rai-Bali,dimuat,739.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-11,Ngurah Rai-Bali,dimuat,734.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-12,Ngurah Rai-Bali,dimuat,764.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-01,Bandara Lainnya,dibongkar,30361.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-02,Bandara Lainnya,dibongkar,27800.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-03,Bandara Lainnya,dibongkar,30788.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-04,Bandara Lainnya,dibongkar,29031.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-05,Bandara Lainnya,dibongkar,31213.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-06,Bandara Lainnya,dibongkar,30984.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-07,Bandara Lainnya,dibongkar,33154.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-08,Bandara Lainnya,dibongkar,34778.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-09,Bandara Lainnya,dibongkar,35357.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-10,Bandara Lainnya,dibongkar,35076.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-11,Bandara Lainnya,dibongkar,33502.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-12,Bandara Lainnya,dibongkar,36364.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-01,Bandara Lainnya,dimuat,25166.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-02,Bandara Lainnya,dimuat,23099.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-03,Bandara Lainnya,dimuat,23863.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-04,Bandara Lainnya,dimuat,22553.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-05,Bandara Lainnya,dimuat,24707.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-06,Bandara Lainnya,dimuat,24148.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-07,Bandara Lainnya,dimuat,25903.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-08,Bandara Lainnya,dimuat,26948.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-09,Bandara Lainnya,dimuat,31946.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-10,Bandara Lainnya,dimuat,30041.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-11,Bandara Lainnya,dimuat,27660.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-12,Bandara Lainnya,dimuat,29123.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-01,TOTAL,dibongkar,47621.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-02,TOTAL,dibongkar,43204.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-03,TOTAL,dibongkar,49730.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-04,TOTAL,dibongkar,46459.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-05,TOTAL,dibongkar,48173.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-06,TOTAL,dibongkar,47316.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-07,TOTAL,dibongkar,50972.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-08,TOTAL,dibongkar,52460.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-09,TOTAL,dibongkar,52978.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-10,TOTAL,dibongkar,51049.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-11,TOTAL,dibongkar,49048.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-12,TOTAL,dibongkar,55276.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-01,TOTAL,dimuat,51015.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-02,TOTAL,dimuat,46040.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-03,TOTAL,dimuat,52033.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-04,TOTAL,dimuat,46239.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-05,TOTAL,dimuat,48260.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-06,TOTAL,dimuat,47709.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-07,TOTAL,dimuat,51667.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-08,TOTAL,dimuat,52820.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-09,TOTAL,dimuat,57416.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-10,TOTAL,dimuat,52735.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-11,TOTAL,dimuat,50727.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2023-12,TOTAL,dimuat,54240.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-01,Kualanamu-Medan,dibongkar,2615.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-02,Kualanamu-Medan,dibongkar,2660.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-03,Kualanamu-Medan,dibongkar,3507.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-04,Kualanamu-Medan,dibongkar,2748.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-05,Kualanamu-Medan,dibongkar,3171.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-06,Kualanamu-Medan,dibongkar,3026.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-07,Kualanamu-Medan,dibongkar,3346.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-08,Kualanamu-Medan,dibongkar,3224.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-09,Kualanamu-Medan,dibongkar,3170.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-10,Kualanamu-Medan,dibongkar,3256.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-11,Kualanamu-Medan,dibongkar,3548.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-12,Kualanamu-Medan,dibongkar,4067.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-01,Kualanamu-Medan,dimuat,2122.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-02,Kualanamu-Medan,dimuat,1401.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-03,Kualanamu-Medan,dimuat,1490.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-04,Kualanamu-Medan,dimuat,1259.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-05,Kualanamu-Medan,dimuat,1409.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-06,Kualanamu-Medan,dimuat,1282.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-07,Kualanamu-Medan,dimuat,1452.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-08,Kualanamu-Medan,dimuat,1360.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-09,Kualanamu-Medan,dimuat,1452.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-10,Kualanamu-Medan,dimuat,1347.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-11,Kualanamu-Medan,dimuat,1433.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-12,Kualanamu-Medan,dimuat,1750.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-01,Soekarno Hatta-Jakarta,dibongkar,10201.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-02,Soekarno Hatta-Jakarta,dibongkar,9936.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-03,Soekarno Hatta-Jakarta,dibongkar,10974.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-04,Soekarno Hatta-Jakarta,dibongkar,9211.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-05,Soekarno Hatta-Jakarta,dibongkar,9755.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-06,Soekarno Hatta-Jakarta,dibongkar,9085.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-07,Soekarno Hatta-Jakarta,dibongkar,9341.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-08,Soekarno Hatta-Jakarta,dibongkar,9494.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-09,Soekarno Hatta-Jakarta,dibongkar,9439.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-10,Soekarno Hatta-Jakarta,dibongkar,9570.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-11,Soekarno Hatta-Jakarta,dibongkar,9472.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-12,Soekarno Hatta-Jakarta,dibongkar,10398.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-01,Soekarno Hatta-Jakarta,dimuat,17925.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-02,Soekarno Hatta-Jakarta,dimuat,17533.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-03,Soekarno Hatta-Jakarta,dimuat,21426.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-04,Soekarno Hatta-Jakarta,dimuat,17519.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-05,Soekarno Hatta-Jakarta,dimuat,20051.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-06,Soekarno Hatta-Jakarta,dimuat,18729.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-07,Soekarno Hatta-Jakarta,dimuat,19423.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-08,Soekarno Hatta-Jakarta,dimuat,20065.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-09,Soekarno Hatta-Jakarta,dimuat,19060.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-10,Soekarno Hatta-Jakarta,dimuat,20259.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-11,Soekarno Hatta-Jakarta,dimuat,20773.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-12,Soekarno Hatta-Jakarta,dimuat,22744.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-01,Juanda-Surabaya,dibongkar,1225.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-02,Juanda-Surabaya,dibongkar,1234.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-03,Juanda-Surabaya,dibongkar,1539.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-04,Juanda-Surabaya,dibongkar,1131.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-05,Juanda-Surabaya,dibongkar,1320.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-06,Juanda-Surabaya,dibongkar,1176.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-07,Juanda-Surabaya,dibongkar,1313.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-08,Juanda-Surabaya,dibongkar,1488.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-09,Juanda-Surabaya,dibongkar,1398.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-10,Juanda-Surabaya,dibongkar,1324.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-11,Juanda-Surabaya,dibongkar,1502.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-12,Juanda-Surabaya,dibongkar,1785.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-01,Juanda-Surabaya,dimuat,3423.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-02,Juanda-Surabaya,dimuat,3465.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-03,Juanda-Surabaya,dimuat,4365.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-04,Juanda-Surabaya,dimuat,3549.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-05,Juanda-Surabaya,dimuat,3797.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-06,Juanda-Surabaya,dimuat,3581.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-07,Juanda-Surabaya,dimuat,3839.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-08,Juanda-Surabaya,dimuat,4070.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-09,Juanda-Surabaya,dimuat,3825.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-10,Juanda-Surabaya,dimuat,4120.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-11,Juanda-Surabaya,dimuat,4426.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-12,Juanda-Surabaya,dimuat,4909.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-01,Hasanudin-Makassar,dibongkar,4440.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-02,Hasanudin-Makassar,dibongkar,4179.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-03,Hasanudin-Makassar,dibongkar,5240.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-04,Hasanudin-Makassar,dibongkar,4630.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-05,Hasanudin-Makassar,dibongkar,4820.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-06,Hasanudin-Makassar,dibongkar,4738.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-07,Hasanudin-Makassar,dibongkar,4827.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-08,Hasanudin-Makassar,dibongkar,4801.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-09,Hasanudin-Makassar,dibongkar,4688.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-10,Hasanudin-Makassar,dibongkar,4968.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-11,Hasanudin-Makassar,dibongkar,5143.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-12,Hasanudin-Makassar,dibongkar,5807.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-01,Hasanudin-Makassar,dimuat,3048.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-02,Hasanudin-Makassar,dimuat,3236.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-03,Hasanudin-Makassar,dimuat,3211.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-04,Hasanudin-Makassar,dimuat,2892.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-05,Hasanudin-Makassar,dimuat,2990.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-06,Hasanudin-Makassar,dimuat,2705.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-07,Hasanudin-Makassar,dimuat,3042.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-08,Hasanudin-Makassar,dimuat,3141.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-09,Hasanudin-Makassar,dimuat,3200.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-10,Hasanudin-Makassar,dimuat,3285.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-11,Hasanudin-Makassar,dimuat,3231.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-12,Hasanudin-Makassar,dimuat,3356.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-01,Ngurah Rai-Bali,dibongkar,1304.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-02,Ngurah Rai-Bali,dibongkar,1442.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-03,Ngurah Rai-Bali,dibongkar,1626.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-04,Ngurah Rai-Bali,dibongkar,1396.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-05,Ngurah Rai-Bali,dibongkar,1715.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-06,Ngurah Rai-Bali,dibongkar,1583.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-07,Ngurah Rai-Bali,dibongkar,1754.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-08,Ngurah Rai-Bali,dibongkar,1528.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-09,Ngurah Rai-Bali,dibongkar,1381.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-10,Ngurah Rai-Bali,dibongkar,1391.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-11,Ngurah Rai-Bali,dibongkar,1444.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-12,Ngurah Rai-Bali,dibongkar,1700.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-01,Ngurah Rai-Bali,dimuat,646.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-02,Ngurah Rai-Bali,dimuat,599.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-03,Ngurah Rai-Bali,dimuat,686.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-04,Ngurah Rai-Bali,dimuat,614.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-05,Ngurah Rai-Bali,dimuat,621.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-06,Ngurah Rai-Bali,dimuat,644.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-07,Ngurah Rai-Bali,dimuat,694.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-08,Ngurah Rai-Bali,dimuat,654.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-09,Ngurah Rai-Bali,dimuat,571.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-10,Ngurah Rai-Bali,dimuat,693.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-11,Ngurah Rai-Bali,dimuat,661.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-12,Ngurah Rai-Bali,dimuat,736.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-01,Bandara Lainnya,dibongkar,36430.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-02,Bandara Lainnya,dibongkar,35574.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-03,Bandara Lainnya,dibongkar,40255.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-04,Bandara Lainnya,dibongkar,32560.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-05,Bandara Lainnya,dibongkar,35291.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-06,Bandara Lainnya,dibongkar,34361.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-07,Bandara Lainnya,dibongkar,35178.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-08,Bandara Lainnya,dibongkar,35519.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-09,Bandara Lainnya,dibongkar,33973.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-10,Bandara Lainnya,dibongkar,37427.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-11,Bandara Lainnya,dibongkar,37763.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-12,Bandara Lainnya,dibongkar,42054.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-01,Bandara Lainnya,dimuat,29872.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-02,Bandara Lainnya,dimuat,26905.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-03,Bandara Lainnya,dimuat,29495.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-04,Bandara Lainnya,dimuat,24558.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-05,Bandara Lainnya,dimuat,24775.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-06,Bandara Lainnya,dimuat,23873.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-07,Bandara Lainnya,dimuat,26363.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-08,Bandara Lainnya,dimuat,27683.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-09,Bandara Lainnya,dimuat,25717.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-10,Bandara Lainnya,dimuat,28447.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-11,Bandara Lainnya,dimuat,27381.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-12,Bandara Lainnya,dimuat,30151.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-01,TOTAL,dibongkar,56215.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-02,TOTAL,dibongkar,55025.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-03,TOTAL,dibongkar,63141.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-04,TOTAL,dibongkar,51676.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-05,TOTAL,dibongkar,56072.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-06,TOTAL,dibongkar,53969.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-07,TOTAL,dibongkar,55759.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-08,TOTAL,dibongkar,56054.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-09,TOTAL,dibongkar,54049.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-10,TOTAL,dibongkar,57936.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-11,TOTAL,dibongkar,58872.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-12,TOTAL,dibongkar,65811.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-01,TOTAL,dimuat,57036.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-02,TOTAL,dimuat,53139.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-03,TOTAL,dimuat,60673.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-04,TOTAL,dimuat,50391.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-05,TOTAL,dimuat,53643.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-06,TOTAL,dimuat,50814.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-07,TOTAL,dimuat,54813.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-08,TOTAL,dimuat,56973.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-09,TOTAL,dimuat,53825.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-10,TOTAL,dimuat,58151.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-11,TOTAL,dimuat,57905.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2024-12,TOTAL,dimuat,63646.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-01,Kualanamu-Medan,dibongkar,3635.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-02,Kualanamu-Medan,dibongkar,3408.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-03,Kualanamu-Medan,dibongkar,4509.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-04,Kualanamu-Medan,dibongkar,3281.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-05,Kualanamu-Medan,dibongkar,3815.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-06,Kualanamu-Medan,dibongkar,3441.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-07,Kualanamu-Medan,dibongkar,3366.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-08,Kualanamu-Medan,dibongkar,2739.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-09,Kualanamu-Medan,dibongkar,2671.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-10,Kualanamu-Medan,dibongkar,1909.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-11,Kualanamu-Medan,dibongkar,1683.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-12,Kualanamu-Medan,dibongkar,3081.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-01,Kualanamu-Medan,dimuat,1961.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-02,Kualanamu-Medan,dimuat,1384.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-03,Kualanamu-Medan,dimuat,1881.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-04,Kualanamu-Medan,dimuat,1512.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-05,Kualanamu-Medan,dimuat,1622.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-06,Kualanamu-Medan,dimuat,1692.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-07,Kualanamu-Medan,dimuat,1496.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-08,Kualanamu-Medan,dimuat,1299.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-09,Kualanamu-Medan,dimuat,1405.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-10,Kualanamu-Medan,dimuat,999.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-11,Kualanamu-Medan,dimuat,1025.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-12,Kualanamu-Medan,dimuat,1541.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-01,Soekarno Hatta-Jakarta,dibongkar,11923.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-02,Soekarno Hatta-Jakarta,dibongkar,9253.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-03,Soekarno Hatta-Jakarta,dibongkar,11150.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-04,Soekarno Hatta-Jakarta,dibongkar,10224.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-05,Soekarno Hatta-Jakarta,dibongkar,10696.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-06,Soekarno Hatta-Jakarta,dibongkar,7541.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-07,Soekarno Hatta-Jakarta,dibongkar,5630.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-08,Soekarno Hatta-Jakarta,dibongkar,7477.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-09,Soekarno Hatta-Jakarta,dibongkar,9840.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-10,Soekarno Hatta-Jakarta,dibongkar,10219.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-11,Soekarno Hatta-Jakarta,dibongkar,9505.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-12,Soekarno Hatta-Jakarta,dibongkar,10791.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-01,Soekarno Hatta-Jakarta,dimuat,20907.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-02,Soekarno Hatta-Jakarta,dimuat,18985.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-03,Soekarno Hatta-Jakarta,dimuat,22808.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-04,Soekarno Hatta-Jakarta,dimuat,19760.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-05,Soekarno Hatta-Jakarta,dimuat,19945.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-06,Soekarno Hatta-Jakarta,dimuat,20466.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-07,Soekarno Hatta-Jakarta,dimuat,19016.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-08,Soekarno Hatta-Jakarta,dimuat,19389.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-09,Soekarno Hatta-Jakarta,dimuat,18638.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-10,Soekarno Hatta-Jakarta,dimuat,19409.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-11,Soekarno Hatta-Jakarta,dimuat,18651.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-12,Soekarno Hatta-Jakarta,dimuat,18241.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-01,Juanda-Surabaya,dibongkar,1524.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-02,Juanda-Surabaya,dibongkar,1312.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-03,Juanda-Surabaya,dibongkar,1665.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-04,Juanda-Surabaya,dibongkar,1221.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-05,Juanda-Surabaya,dibongkar,1565.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-06,Juanda-Surabaya,dibongkar,1562.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-07,Juanda-Surabaya,dibongkar,1540.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-08,Juanda-Surabaya,dibongkar,1194.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-09,Juanda-Surabaya,dibongkar,1149.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-10,Juanda-Surabaya,dibongkar,1341.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-11,Juanda-Surabaya,dibongkar,1231.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-12,Juanda-Surabaya,dibongkar,1548.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-01,Juanda-Surabaya,dimuat,4501.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-02,Juanda-Surabaya,dimuat,4137.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-03,Juanda-Surabaya,dimuat,5272.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-04,Juanda-Surabaya,dimuat,4093.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-05,Juanda-Surabaya,dimuat,4536.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-06,Juanda-Surabaya,dimuat,4972.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-07,Juanda-Surabaya,dimuat,4619.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-08,Juanda-Surabaya,dimuat,3898.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-09,Juanda-Surabaya,dimuat,3476.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-10,Juanda-Surabaya,dimuat,3860.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-11,Juanda-Surabaya,dimuat,3310.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-12,Juanda-Surabaya,dimuat,3705.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-01,Hasanudin-Makassar,dibongkar,5066.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-02,Hasanudin-Makassar,dibongkar,4426.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-03,Hasanudin-Makassar,dibongkar,6598.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-04,Hasanudin-Makassar,dibongkar,5255.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-05,Hasanudin-Makassar,dibongkar,5938.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-06,Hasanudin-Makassar,dibongkar,6030.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-07,Hasanudin-Makassar,dibongkar,5641.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-08,Hasanudin-Makassar,dibongkar,4649.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-09,Hasanudin-Makassar,dibongkar,4297.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-10,Hasanudin-Makassar,dibongkar,4963.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-11,Hasanudin-Makassar,dibongkar,4870.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-12,Hasanudin-Makassar,dibongkar,5047.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-01,Hasanudin-Makassar,dimuat,3557.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-02,Hasanudin-Makassar,dimuat,2738.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-03,Hasanudin-Makassar,dimuat,3209.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-04,Hasanudin-Makassar,dimuat,2980.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-05,Hasanudin-Makassar,dimuat,3369.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-06,Hasanudin-Makassar,dimuat,3705.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-07,Hasanudin-Makassar,dimuat,3616.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-08,Hasanudin-Makassar,dimuat,2991.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-09,Hasanudin-Makassar,dimuat,2935.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-10,Hasanudin-Makassar,dimuat,3429.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-11,Hasanudin-Makassar,dimuat,3408.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-12,Hasanudin-Makassar,dimuat,3932.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-01,Ngurah Rai-Bali,dibongkar,1456.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-02,Ngurah Rai-Bali,dibongkar,1403.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-03,Ngurah Rai-Bali,dibongkar,1473.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-04,Ngurah Rai-Bali,dibongkar,1363.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-05,Ngurah Rai-Bali,dibongkar,1687.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-06,Ngurah Rai-Bali,dibongkar,1783.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-07,Ngurah Rai-Bali,dibongkar,1536.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-08,Ngurah Rai-Bali,dibongkar,1342.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-09,Ngurah Rai-Bali,dibongkar,1109.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-10,Ngurah Rai-Bali,dibongkar,1126.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-11,Ngurah Rai-Bali,dibongkar,1212.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-12,Ngurah Rai-Bali,dibongkar,1144.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-01,Ngurah Rai-Bali,dimuat,674.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-02,Ngurah Rai-Bali,dimuat,679.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-03,Ngurah Rai-Bali,dimuat,764.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-04,Ngurah Rai-Bali,dimuat,654.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-05,Ngurah Rai-Bali,dimuat,559.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-06,Ngurah Rai-Bali,dimuat,689.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-07,Ngurah Rai-Bali,dimuat,596.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-08,Ngurah Rai-Bali,dimuat,610.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-09,Ngurah Rai-Bali,dimuat,542.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-10,Ngurah Rai-Bali,dimuat,629.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-11,Ngurah Rai-Bali,dimuat,647.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-12,Ngurah Rai-Bali,dimuat,892.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-01,Bandara Lainnya,dibongkar,37332.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-02,Bandara Lainnya,dibongkar,32545.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-03,Bandara Lainnya,dibongkar,41318.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-04,Bandara Lainnya,dibongkar,30828.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-05,Bandara Lainnya,dibongkar,35796.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-06,Bandara Lainnya,dibongkar,35518.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-07,Bandara Lainnya,dibongkar,37819.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-08,Bandara Lainnya,dibongkar,34158.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-09,Bandara Lainnya,dibongkar,32218.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-10,Bandara Lainnya,dibongkar,35698.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-11,Bandara Lainnya,dibongkar,35250.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-12,Bandara Lainnya,dibongkar,38257.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-01,Bandara Lainnya,dimuat,29046.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-02,Bandara Lainnya,dimuat,24065.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-03,Bandara Lainnya,dimuat,28959.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-04,Bandara Lainnya,dimuat,24357.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-05,Bandara Lainnya,dimuat,27775.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-06,Bandara Lainnya,dimuat,25444.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-07,Bandara Lainnya,dimuat,26308.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-08,Bandara Lainnya,dimuat,25248.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-09,Bandara Lainnya,dimuat,24456.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-10,Bandara Lainnya,dimuat,27124.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-11,Bandara Lainnya,dimuat,27269.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-12,Bandara Lainnya,dimuat,28657.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-01,TOTAL,dibongkar,60937.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-02,TOTAL,dibongkar,52347.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-03,TOTAL,dibongkar,66713.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-04,TOTAL,dibongkar,52173.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-05,TOTAL,dibongkar,59498.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-06,TOTAL,dibongkar,55875.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-07,TOTAL,dibongkar,55532.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-08,TOTAL,dibongkar,51560.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-09,TOTAL,dibongkar,51284.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-10,TOTAL,dibongkar,55255.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-11,TOTAL,dibongkar,53751.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-12,TOTAL,dibongkar,59868.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-01,TOTAL,dimuat,60647.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-02,TOTAL,dimuat,51987.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-03,TOTAL,dimuat,62894.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-04,TOTAL,dimuat,53355.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-05,TOTAL,dimuat,57807.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-06,TOTAL,dimuat,56968.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-07,TOTAL,dimuat,55650.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-08,TOTAL,dimuat,53435.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-09,TOTAL,dimuat,51453.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-10,TOTAL,dimuat,55450.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-11,TOTAL,dimuat,54310.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2025-12,TOTAL,dimuat,56968.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-01,Kualanamu-Medan,dibongkar,2295.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-02,Kualanamu-Medan,dibongkar,2834.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-03,Kualanamu-Medan,dibongkar,2841.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-04,Kualanamu-Medan,dibongkar,2665.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-05,Kualanamu-Medan,dibongkar,2464.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-06,Kualanamu-Medan,dibongkar,2171.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-07,Kualanamu-Medan,dibongkar,2198.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-08,Kualanamu-Medan,dibongkar,2430.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-09,Kualanamu-Medan,dibongkar,2098.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-10,Kualanamu-Medan,dibongkar,2323.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-01,Kualanamu-Medan,dimuat,1640.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-02,Kualanamu-Medan,dimuat,1457.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-03,Kualanamu-Medan,dimuat,1734.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-04,Kualanamu-Medan,dimuat,1569.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-05,Kualanamu-Medan,dimuat,1481.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-06,Kualanamu-Medan,dimuat,1510.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-07,Kualanamu-Medan,dimuat,1606.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-08,Kualanamu-Medan,dimuat,1597.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-09,Kualanamu-Medan,dimuat,1443.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-10,Kualanamu-Medan,dimuat,1482.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-01,Soekarno Hatta-Jakarta,dibongkar,10196.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-02,Soekarno Hatta-Jakarta,dibongkar,10207.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-03,Soekarno Hatta-Jakarta,dibongkar,12174.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-04,Soekarno Hatta-Jakarta,dibongkar,9912.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-05,Soekarno Hatta-Jakarta,dibongkar,10233.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-06,Soekarno Hatta-Jakarta,dibongkar,9612.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-07,Soekarno Hatta-Jakarta,dibongkar,10633.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-08,Soekarno Hatta-Jakarta,dibongkar,10765.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-09,Soekarno Hatta-Jakarta,dibongkar,9574.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-10,Soekarno Hatta-Jakarta,dibongkar,10309.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-01,Soekarno Hatta-Jakarta,dimuat,15998.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-02,Soekarno Hatta-Jakarta,dimuat,14966.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-03,Soekarno Hatta-Jakarta,dimuat,15993.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-04,Soekarno Hatta-Jakarta,dimuat,16325.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-05,Soekarno Hatta-Jakarta,dimuat,16419.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-06,Soekarno Hatta-Jakarta,dimuat,14855.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-07,Soekarno Hatta-Jakarta,dimuat,15496.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-08,Soekarno Hatta-Jakarta,dimuat,16353.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-09,Soekarno Hatta-Jakarta,dimuat,14678.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-10,Soekarno Hatta-Jakarta,dimuat,16088.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-01,Juanda-Surabaya,dibongkar,1469.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-02,Juanda-Surabaya,dibongkar,1552.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-03,Juanda-Surabaya,dibongkar,1641.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-04,Juanda-Surabaya,dibongkar,1611.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-05,Juanda-Surabaya,dibongkar,1608.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-06,Juanda-Surabaya,dibongkar,1435.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-07,Juanda-Surabaya,dibongkar,1455.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-08,Juanda-Surabaya,dibongkar,1562.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-09,Juanda-Surabaya,dibongkar,1463.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-10,Juanda-Surabaya,dibongkar,1591.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-01,Juanda-Surabaya,dimuat,3478.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-02,Juanda-Surabaya,dimuat,3470.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-03,Juanda-Surabaya,dimuat,4041.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-04,Juanda-Surabaya,dimuat,3711.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-05,Juanda-Surabaya,dimuat,3529.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-06,Juanda-Surabaya,dimuat,3108.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-07,Juanda-Surabaya,dimuat,3083.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-08,Juanda-Surabaya,dimuat,3148.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-09,Juanda-Surabaya,dimuat,3262.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-10,Juanda-Surabaya,dimuat,3481.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-01,Hasanudin-Makassar,dibongkar,4592.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-02,Hasanudin-Makassar,dibongkar,4275.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-03,Hasanudin-Makassar,dibongkar,5191.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-04,Hasanudin-Makassar,dibongkar,4520.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-05,Hasanudin-Makassar,dibongkar,4187.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-06,Hasanudin-Makassar,dibongkar,3732.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-07,Hasanudin-Makassar,dibongkar,4227.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-08,Hasanudin-Makassar,dibongkar,4169.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-09,Hasanudin-Makassar,dibongkar,3968.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-10,Hasanudin-Makassar,dibongkar,4369.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-01,Hasanudin-Makassar,dimuat,3408.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-02,Hasanudin-Makassar,dimuat,3296.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-03,Hasanudin-Makassar,dimuat,3335.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-04,Hasanudin-Makassar,dimuat,3486.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-05,Hasanudin-Makassar,dimuat,3774.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-06,Hasanudin-Makassar,dimuat,3211.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-07,Hasanudin-Makassar,dimuat,3322.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-08,Hasanudin-Makassar,dimuat,3186.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-09,Hasanudin-Makassar,dimuat,3051.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-10,Hasanudin-Makassar,dimuat,3217.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-01,Ngurah Rai-Bali,dibongkar,1079.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-02,Ngurah Rai-Bali,dibongkar,1242.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-03,Ngurah Rai-Bali,dibongkar,1353.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-04,Ngurah Rai-Bali,dibongkar,1586.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-05,Ngurah Rai-Bali,dibongkar,1644.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-06,Ngurah Rai-Bali,dibongkar,1498.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-07,Ngurah Rai-Bali,dibongkar,1521.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-08,Ngurah Rai-Bali,dibongkar,1774.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-09,Ngurah Rai-Bali,dibongkar,1555.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-10,Ngurah Rai-Bali,dibongkar,1759.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-01,Ngurah Rai-Bali,dimuat,1038.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-02,Ngurah Rai-Bali,dimuat,1153.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-03,Ngurah Rai-Bali,dimuat,1216.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-04,Ngurah Rai-Bali,dimuat,974.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-05,Ngurah Rai-Bali,dimuat,848.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-06,Ngurah Rai-Bali,dimuat,899.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-07,Ngurah Rai-Bali,dimuat,874.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-08,Ngurah Rai-Bali,dimuat,1093.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-09,Ngurah Rai-Bali,dimuat,1031.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-10,Ngurah Rai-Bali,dimuat,1170.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-01,Bandara Lainnya,dibongkar,31747.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-02,Bandara Lainnya,dibongkar,30372.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-03,Bandara Lainnya,dibongkar,34170.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-04,Bandara Lainnya,dibongkar,29822.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-05,Bandara Lainnya,dibongkar,28861.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-06,Bandara Lainnya,dibongkar,27084.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-07,Bandara Lainnya,dibongkar,29030.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-08,Bandara Lainnya,dibongkar,29070.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-09,Bandara Lainnya,dibongkar,28558.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-10,Bandara Lainnya,dibongkar,25186.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-01,Bandara Lainnya,dimuat,25576.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-02,Bandara Lainnya,dimuat,25062.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-03,Bandara Lainnya,dimuat,26726.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-04,Bandara Lainnya,dimuat,23881.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-05,Bandara Lainnya,dimuat,23629.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-06,Bandara Lainnya,dimuat,21310.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-07,Bandara Lainnya,dimuat,24176.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-08,Bandara Lainnya,dimuat,24141.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-09,Bandara Lainnya,dimuat,23820.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-10,Bandara Lainnya,dimuat,19917.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-01,TOTAL,dibongkar,51377.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-02,TOTAL,dibongkar,50484.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-03,TOTAL,dibongkar,57370.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-04,TOTAL,dibongkar,50116.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-05,TOTAL,dibongkar,48998.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-06,TOTAL,dibongkar,45533.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-07,TOTAL,dibongkar,49064.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-08,TOTAL,dibongkar,49770.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-09,TOTAL,dibongkar,47216.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-10,TOTAL,dibongkar,45537.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-01,TOTAL,dimuat,51139.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-02,TOTAL,dimuat,49405.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-03,TOTAL,dimuat,53045.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-04,TOTAL,dimuat,49946.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-05,TOTAL,dimuat,49681.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-06,TOTAL,dimuat,44893.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-07,TOTAL,dimuat,48557.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-08,TOTAL,dimuat,49519.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-09,TOTAL,dimuat,47284.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html
+2026-10,TOTAL,dimuat,45356.0,https://www.bps.go.id/id/statistics-table/2/MjM1MSMy/bongkar-muat-barang-angkutan-udara-dalam-negeri-di-5-bandara-utama--ton-.html

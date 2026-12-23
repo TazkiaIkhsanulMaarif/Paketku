@@ -1,0 +1,34 @@
+table fakta_minat
+	lineageTag: 92805999-73a0-5e49-b98f-1c6d49de8f6b
+
+	column minggu
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 700ddc95-0b83-54eb-a753-8d192f70157a
+		summarizeBy: none
+		sourceColumn: minggu
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column indeks
+		dataType: double
+		lineageTag: 3356b6ce-05e5-5411-85e5-d26e7f569d97
+		summarizeBy: sum
+		sourceColumn: indeks
+
+	column rasio_ke_tren
+		dataType: double
+		lineageTag: 467dbd72-9a39-556b-b0a4-f08b4e88e230
+		summarizeBy: sum
+		sourceColumn: rasio_ke_tren
+
+	partition fakta_minat = m
+		mode: import
+		source =
+				let
+				    Sumber = Csv.Document(File.Contents(FolderData & "fakta_minat.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Header = Table.PromoteHeaders(Sumber, [PromoteAllScalars = true]),
+				    Tipe = Table.TransformColumnTypes(Header, {{"minggu", type date}, {"indeks", type number}, {"rasio_ke_tren", type number}}, "en-US")
+				in
+				    Tipe
+

@@ -1,0 +1,308 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1033.8073100403619,
+            "y": 737.79845985796567
+          },
+          "nodeIndex": "_Ukuran",
+          "nodeLineageTag": "5e30330d-6b2b-5b45-9d6e-d89cfaa6c001",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 490.22806278430596,
+            "y": -50
+          },
+          "nodeIndex": "anomaly_monthly",
+          "nodeLineageTag": "28eb630d-145f-57ef-8d91-7e757256444f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1317.8073100403619,
+            "y": 787.79845985796567
+          },
+          "nodeIndex": "Cadangan",
+          "nodeLineageTag": "90013f08-7946-5e24-a547-492c7e8cb0af",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 218.20627448476193,
+            "y": 341.60484652068
+          },
+          "nodeIndex": "dim_kurir",
+          "nodeLineageTag": "1b9b3589-1791-51d0-9420-b4dfa5f32e60",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 507.51181858834821,
+            "y": 508.55079467121391
+          },
+          "nodeIndex": "dim_minggu",
+          "nodeLineageTag": "73f12735-de52-5926-882e-618a52defb19",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 799.27263551974545,
+            "y": 1272.3194839538512
+          },
+          "nodeIndex": "dim_model",
+          "nodeLineageTag": "922e55fa-7672-5a5a-bbd9-d34a1a123b82",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 506.38406184566958,
+            "y": 302.39681218161672
+          },
+          "nodeIndex": "dim_tahap",
+          "nodeLineageTag": "c1a1aa7c-7ec9-5275-9587-eaf7ba2996df",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1601.8073100403619,
+            "y": 823.79845985796567
+          },
+          "nodeIndex": "fakta_bps_bulanan",
+          "nodeLineageTag": "39735368-0ed1-5191-aeca-df29839a1740",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1885.8073100403619,
+            "y": 799.79845985796567
+          },
+          "nodeIndex": "fakta_jnt_tahunan",
+          "nodeLineageTag": "1839989a-cb13-5bb0-b8f4-a36c54050b54",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 799.80731004036193,
+            "y": 1477.5969197159313
+          },
+          "nodeIndex": "fakta_kapasitas",
+          "nodeLineageTag": "3941c885-7eed-5640-86dd-b25fb213cff4",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 797.43718873468663,
+            "y": 368.69973310681371
+          },
+          "nodeIndex": "fakta_minat",
+          "nodeLineageTag": "92805999-73a0-5e49-b98f-1c6d49de8f6b",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 509.34484457982046,
+            "y": 1036.8776989198168
+          },
+          "nodeIndex": "fakta_misi",
+          "nodeLineageTag": "d1b5c077-056e-587f-9222-04767260074e",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 504.5464626140452,
+            "y": 833.27839448651866
+          },
+          "nodeIndex": "fakta_porsi_pencarian",
+          "nodeLineageTag": "d2a14ce5-0d14-5706-ac8c-95077e59531e",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 799.17756155345273,
+            "y": 814.59156845280188
+          },
+          "nodeIndex": "fakta_ramalan",
+          "nodeLineageTag": "81c6bf8d-3873-5649-90b4-635ae99d2c65",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50.621552701659539,
+            "y": 826.62179275021208
+          },
+          "nodeIndex": "fakta_ulasan",
+          "nodeLineageTag": "e6aacc47-b01c-59ff-b083-4cc2f52fd48f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2169.8073100403617,
+            "y": 787.79845985796567
+          },
+          "nodeIndex": "h1_peak_lift",
+          "nodeLineageTag": "7b189920-874a-5ad0-be65-8e35829f6590",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2453.8073100403617,
+            "y": 737.79845985796567
+          },
+          "nodeIndex": "h3_chi2",
+          "nodeLineageTag": "72afce78-be91-5ab5-bd75-5e738565efc5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2737.8073100403617,
+            "y": 775.79845985796567
+          },
+          "nodeIndex": "intel_hypotheses",
+          "nodeLineageTag": "6d503fe3-68ea-517f-a957-dc475ef8178f",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3021.8073100403617,
+            "y": 763.79845985796567
+          },
+          "nodeIndex": "intel_sources",
+          "nodeLineageTag": "6276e1c2-7c85-5482-832f-21779ef91043",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3305.8073100403617,
+            "y": 763.79845985796567
+          },
+          "nodeIndex": "intel_trends_vs_bps",
+          "nodeLineageTag": "b2f1b55f-1d3a-5f54-b950-38a77a11c766",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 546.57499916940185
+          },
+          "nodeIndex": "porsi_tahap",
+          "nodeLineageTag": "ac93b149-ac98-5067-990f-628bacea52c7",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3589.8073100403617,
+            "y": 787.79845985796567
+          },
+          "nodeIndex": "Rasio Biaya",
+          "nodeLineageTag": "3414cc78-234c-5dda-8272-46a3580b4835",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

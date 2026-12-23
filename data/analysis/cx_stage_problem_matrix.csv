@@ -1,0 +1,7 @@
+stage,terlambat,hilang,rusak,perilaku_kurir,status_tidak_akurat,error_aplikasi,biaya,lainnya
+pickup,16,0,0,0,1,0,0,3
+gudang,35,0,0,0,0,0,0,1
+last_mile,33,4,2,11,11,0,0,3
+retur,1,4,0,1,1,0,0,3
+aplikasi_cs,0,0,0,0,10,43,0,14
+tidak_jelas,74,6,2,0,4,0,0,17

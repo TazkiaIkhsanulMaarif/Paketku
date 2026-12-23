@@ -1,0 +1,7 @@
+kode,tahap,urutan
+pickup,Pemesanan / pickup,1
+gudang,Transit / gudang,2
+last_mile,Last mile,3
+retur,Retur / klaim,4
+aplikasi_cs,Aplikasi / CS,5
+tidak_jelas,Tidak jelas,6

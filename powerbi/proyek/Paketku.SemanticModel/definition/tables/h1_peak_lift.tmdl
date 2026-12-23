@@ -1,0 +1,43 @@
+table h1_peak_lift
+	lineageTag: 7b189920-874a-5ad0-be65-8e35829f6590
+
+	column year
+		dataType: int64
+		lineageTag: d226262c-f894-5303-baa1-1da1e5977b90
+		summarizeBy: none
+		sourceColumn: year
+
+	column lift_lebaran
+		dataType: double
+		lineageTag: 3eb3a14a-751f-531b-850c-9462c6bb5661
+		summarizeBy: sum
+		sourceColumn: lift_lebaran
+
+	column lift_1111
+		dataType: double
+		lineageTag: 3075224f-72d6-5b3f-829e-64f8ba076ad1
+		summarizeBy: sum
+		sourceColumn: lift_1111
+
+	column lift_1212
+		dataType: double
+		lineageTag: aa9d124c-08dd-5bd9-83c9-2933d2a045a7
+		summarizeBy: sum
+		sourceColumn: lift_1212
+
+	column terbesar
+		dataType: string
+		lineageTag: 68a486dc-a75d-55b4-8398-b2d834205589
+		summarizeBy: none
+		sourceColumn: terbesar
+
+	partition h1_peak_lift = m
+		mode: import
+		source =
+				let
+				    Sumber = Csv.Document(File.Contents(FolderData & "h1_peak_lift.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Header = Table.PromoteHeaders(Sumber, [PromoteAllScalars = true]),
+				    Tipe = Table.TransformColumnTypes(Header, {{"year", Int64.Type}, {"lift_lebaran", type number}, {"lift_1111", type number}, {"lift_1212", type number}, {"terbesar", type text}}, "en-US")
+				in
+				    Tipe
+

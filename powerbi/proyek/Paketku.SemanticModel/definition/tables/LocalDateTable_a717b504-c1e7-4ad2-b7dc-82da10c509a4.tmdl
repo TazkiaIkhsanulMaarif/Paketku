@@ -1,0 +1,116 @@
+table LocalDateTable_a717b504-c1e7-4ad2-b7dc-82da10c509a4
+	isHidden
+	showAsVariationsOnly
+	lineageTag: 798df102-4576-4c17-89ff-98e19a208c3a
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 1478a51e-fe01-44d6-980a-0e63d8e60351
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Tahun = YEAR([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8fc5bcf6-391c-43fd-a560-4ecfd6fef444
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column MonthNo = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5d24910c-3882-472a-a090-c5cf0e40456d
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = MonthNumber
+
+	column Bulan = FORMAT([Date], "MMMM")
+		dataType: string
+		isHidden
+		lineageTag: aa379eea-5358-4dba-ab7f-c36ff454054e
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Month
+
+	column QuarterNo = INT(([MonthNo] + 2) / 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7697bff3-5d89-42fe-8305-48958f77156e
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = QuarterNumber
+
+	column Kuartal = "Qtr " & [QuarterNo]
+		dataType: string
+		isHidden
+		lineageTag: 2f460019-965f-499b-bded-bdc773c06035
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: QuarterNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Quarter
+
+	column Hari = DAY([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 011f952c-b8c7-4f78-bb0f-e57b32b829ca
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Hierarki Tanggal'
+		lineageTag: 61b27f61-a154-4581-8c2e-f4555621a1a8
+
+		level Tahun
+			lineageTag: 50fb51b1-3f65-4f96-89e5-60ec960b9234
+			column: Tahun
+
+		level Kuartal
+			lineageTag: 8529f2ea-f3c3-4885-bf93-2d487e8980d5
+			column: Kuartal
+
+		level Bulan
+			lineageTag: 0cf5dba6-637f-4b03-998a-86c37c594e22
+			column: Bulan
+
+		level Hari
+			lineageTag: da2d185b-0e27-4ae1-b78e-8e2dd34042a3
+			column: Hari
+
+		annotation TemplateId = DateHierarchy
+
+	partition LocalDateTable_a717b504-c1e7-4ad2-b7dc-82da10c509a4 = calculated
+		mode: import
+		source = Calendar(Date(Year(MIN('dim_minggu'[minggu])), 1, 1), Date(Year(MAX('dim_minggu'[minggu])), 12, 31))
+
+	annotation __PBI_LocalDateTable = true
+

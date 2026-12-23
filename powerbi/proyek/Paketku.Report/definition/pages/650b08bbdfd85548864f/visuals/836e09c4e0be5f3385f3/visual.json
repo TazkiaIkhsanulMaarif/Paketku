@@ -1,0 +1,61 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "836e09c4e0be5f3385f3",
+  "position": {
+    "x": 24,
+    "y": 102,
+    "z": 1,
+    "height": 96,
+    "width": 300,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "WAPE uji 2026"
+                }
+              },
+              "queryRef": "_Ukuran.WAPE uji 2026",
+              "nativeQueryRef": "WAPE uji 2026",
+              "displayName": "Uji 2026"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Galat ramalan 2026 (5–8 minggu)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

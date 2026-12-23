@@ -1,0 +1,55 @@
+table intel_sources
+	lineageTag: 6276e1c2-7c85-5482-832f-21779ef91043
+
+	column sumber
+		dataType: string
+		lineageTag: 4320c9a1-129d-573e-9656-5806b40d8070
+		summarizeBy: none
+		sourceColumn: sumber
+
+	column isi
+		dataType: string
+		lineageTag: f0753b83-4807-5763-a3d5-da328ebecf5a
+		summarizeBy: none
+		sourceColumn: isi
+
+	column cakupan
+		dataType: string
+		lineageTag: 7b278bcc-ed43-5ddd-bf59-760ca551cb25
+		summarizeBy: none
+		sourceColumn: cakupan
+
+	column n
+		dataType: string
+		lineageTag: f5d80ecc-fd96-5849-ab5e-ad7fd8decddb
+		summarizeBy: none
+		sourceColumn: n
+
+	column dipakai
+		dataType: string
+		lineageTag: 8f18d513-6c4d-5800-87de-6a2affc14688
+		summarizeBy: none
+		sourceColumn: dipakai
+
+	column batasan
+		dataType: string
+		lineageTag: c6a32aca-8d36-5bf7-995b-4d68b0a03201
+		summarizeBy: none
+		sourceColumn: batasan
+
+	column kepercayaan
+		dataType: string
+		lineageTag: 3fac0908-f967-5f37-a810-97673d951711
+		summarizeBy: none
+		sourceColumn: kepercayaan
+
+	partition intel_sources = m
+		mode: import
+		source =
+				let
+				    Sumber = Csv.Document(File.Contents(FolderData & "intel_sources.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Header = Table.PromoteHeaders(Sumber, [PromoteAllScalars = true]),
+				    Tipe = Table.TransformColumnTypes(Header, {{"sumber", type text}, {"isi", type text}, {"cakupan", type text}, {"n", type text}, {"dipakai", type text}, {"batasan", type text}, {"kepercayaan", type text}}, "en-US")
+				in
+				    Tipe
+

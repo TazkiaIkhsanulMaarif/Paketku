@@ -1,0 +1,9 @@
+class,share,lo95,hi95,unweighted,n,label
+terlambat,0.5328,0.468,0.5976,0.53,159,Terlambat
+hilang,0.0475,0.0221,0.0762,0.0467,14,Hilang
+rusak,0.0106,0.0025,0.0216,0.0133,4,Rusak
+perilaku_kurir,0.0578,0.0275,0.0914,0.04,12,Perilaku kurir
+status_tidak_akurat,0.086,0.0509,0.1244,0.09,27,Status tidak akurat
+error_aplikasi,0.1289,0.0874,0.177,0.1433,43,Error aplikasi
+biaya,0.0,0.0,0.0,0.0,0,Biaya
+lainnya,0.1365,0.0935,0.1823,0.1367,41,Lainnya

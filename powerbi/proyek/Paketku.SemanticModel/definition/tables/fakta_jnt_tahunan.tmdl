@@ -1,0 +1,37 @@
+table fakta_jnt_tahunan
+	lineageTag: 1839989a-cb13-5bb0-b8f4-a36c54050b54
+
+	column tahun
+		dataType: int64
+		lineageTag: c633e373-1eb0-5c8e-8fb7-2675fce36d03
+		summarizeBy: none
+		sourceColumn: tahun
+
+	column paket_juta
+		dataType: double
+		lineageTag: b95cc5d4-7741-5063-bc6f-ca7d558af6f5
+		summarizeBy: sum
+		sourceColumn: paket_juta
+
+	column source_doc
+		dataType: string
+		lineageTag: cc549163-e037-5a9d-b019-f8ada455ba0c
+		summarizeBy: none
+		sourceColumn: source_doc
+
+	column pages
+		dataType: string
+		lineageTag: 0f913e1c-0029-5392-84cf-37662416d48a
+		summarizeBy: none
+		sourceColumn: pages
+
+	partition fakta_jnt_tahunan = m
+		mode: import
+		source =
+				let
+				    Sumber = Csv.Document(File.Contents(FolderData & "fakta_jnt_tahunan.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Header = Table.PromoteHeaders(Sumber, [PromoteAllScalars = true]),
+				    Tipe = Table.TransformColumnTypes(Header, {{"tahun", Int64.Type}, {"paket_juta", type number}, {"source_doc", type text}, {"pages", type text}}, "en-US")
+				in
+				    Tipe
+

@@ -1,0 +1,98 @@
+table fakta_ulasan
+	lineageTag: e6aacc47-b01c-59ff-b083-4cc2f52fd48f
+
+	column review_key
+		dataType: string
+		lineageTag: 9749672d-66a3-5b01-8801-53b2fc4aeb3b
+		summarizeBy: none
+		sourceColumn: review_key
+
+	column kode_kurir
+		dataType: string
+		lineageTag: 664782a4-ef3b-5428-843a-9324e57ab77f
+		summarizeBy: none
+		sourceColumn: kode_kurir
+
+	column tanggal
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 12d39663-96d8-520c-a31c-12cd890a0518
+		summarizeBy: none
+		sourceColumn: tanggal
+
+		variation Variation
+			isDefault
+			relationship: 2dd13ce7-a7e3-4761-ac69-905cf6262769
+			defaultHierarchy: LocalDateTable_fec5eefb-cbc6-4679-8e66-9a9396dd638c.'Hierarki Tanggal'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column minggu
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 0a8c2861-a7c6-55f7-a459-d49ef02be65d
+		summarizeBy: none
+		sourceColumn: minggu
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column periode
+		dataType: string
+		lineageTag: cf239bab-3716-53dc-9489-d3fd105aa963
+		summarizeBy: none
+		sourceColumn: periode
+
+	column musim
+		dataType: string
+		lineageTag: 230da06e-0e27-553c-966a-af7db4cb3dc5
+		summarizeBy: none
+		sourceColumn: musim
+
+	column puncak
+		dataType: boolean
+		lineageTag: 9d5b309a-1313-5fa1-bf22-b617e1c3d55e
+		summarizeBy: none
+		sourceColumn: puncak
+
+	column bintang
+		dataType: int64
+		lineageTag: 34492ef7-4e40-5fdb-8800-bd5fc1f46ee8
+		summarizeBy: sum
+		sourceColumn: bintang
+
+		annotation SummarizationSetBy = Automatic
+
+	column sentimen
+		dataType: string
+		lineageTag: 6570509c-0aa6-50cd-95f9-c96fe4ac2c91
+		summarizeBy: none
+		sourceColumn: sentimen
+
+	column tahap_model_aturan
+		dataType: string
+		lineageTag: 6ea4403e-5b72-5fa5-8788-ab02061515e6
+		summarizeBy: none
+		sourceColumn: tahap_model_aturan
+
+	column masalah_model_aturan
+		dataType: string
+		lineageTag: 09605fbd-5726-527c-8fd3-c512c2c676c0
+		summarizeBy: none
+		sourceColumn: masalah_model_aturan
+
+	column dibalas
+		dataType: boolean
+		lineageTag: 51ad105a-40ab-5853-8364-9c38b4cf33f0
+		summarizeBy: none
+		sourceColumn: dibalas
+
+	partition fakta_ulasan = m
+		mode: import
+		source =
+				let
+				    Sumber = Csv.Document(File.Contents(FolderData & "fakta_ulasan.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Header = Table.PromoteHeaders(Sumber, [PromoteAllScalars = true]),
+				    Tipe = Table.TransformColumnTypes(Header, {{"review_key", type text}, {"kode_kurir", type text}, {"tanggal", type date}, {"minggu", type date}, {"periode", type text}, {"musim", type text}, {"puncak", type logical}, {"bintang", Int64.Type}, {"sentimen", type text}, {"tahap_model_aturan", type text}, {"masalah_model_aturan", type text}, {"dibalas", type logical}}, "en-US")
+				in
+				    Tipe
+

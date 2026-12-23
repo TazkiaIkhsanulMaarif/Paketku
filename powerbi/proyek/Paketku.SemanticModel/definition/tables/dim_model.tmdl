@@ -1,0 +1,31 @@
+table dim_model
+	lineageTag: 922e55fa-7672-5a5a-bbd9-d34a1a123b82
+
+	column kode
+		dataType: string
+		lineageTag: 901b09f1-a5b8-5e27-ad9a-489f825eb334
+		summarizeBy: none
+		sourceColumn: kode
+
+	column model
+		dataType: string
+		lineageTag: 19d9efa0-d5fc-597f-89d8-46db47938901
+		summarizeBy: none
+		sourceColumn: model
+
+	column urutan
+		dataType: int64
+		lineageTag: 11d54972-7f25-500b-ad0f-a276d06b1270
+		summarizeBy: none
+		sourceColumn: urutan
+
+	partition dim_model = m
+		mode: import
+		source =
+				let
+				    Sumber = Csv.Document(File.Contents(FolderData & "dim_model.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Header = Table.PromoteHeaders(Sumber, [PromoteAllScalars = true]),
+				    Tipe = Table.TransformColumnTypes(Header, {{"kode", type text}, {"model", type text}, {"urutan", Int64.Type}}, "en-US")
+				in
+				    Tipe
+

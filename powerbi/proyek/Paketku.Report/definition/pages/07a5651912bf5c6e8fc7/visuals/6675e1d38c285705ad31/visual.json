@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "6675e1d38c285705ad31",
+  "position": {
+    "x": 24,
+    "y": 648,
+    "z": 7,
+    "height": 56,
+    "width": 1232,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Di minggu Lebaran backtest, model hari raya belum lebih tepat dari model level saja (24,2% vs 21,4%). Satu Lebaran uji = satu kejadian.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#9c9c9c"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

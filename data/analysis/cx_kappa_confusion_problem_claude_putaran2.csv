@@ -1,0 +1,9 @@
+problem_ai,terlambat,hilang,rusak,perilaku_kurir,status_tidak_akurat,error_aplikasi,biaya,lainnya
+terlambat,53,0,0,0,0,0,0,0
+hilang,0,4,0,0,0,0,0,0
+rusak,0,0,1,0,0,0,0,0
+perilaku_kurir,0,0,0,2,0,0,0,0
+status_tidak_akurat,0,0,0,0,7,0,0,0
+error_aplikasi,0,0,0,0,0,17,0,0
+biaya,0,0,0,0,0,0,0,0
+lainnya,0,0,0,0,1,0,0,15

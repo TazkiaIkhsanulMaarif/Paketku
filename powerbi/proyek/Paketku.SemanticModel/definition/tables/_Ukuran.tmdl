@@ -1,0 +1,320 @@
+table _Ukuran
+	lineageTag: 5e30330d-6b2b-5b45-9d6e-d89cfaa6c001
+
+	measure WAPE =
+			DIVIDE (
+			    SUMX ( fakta_ramalan, ABS ( fakta_ramalan[y] - fakta_ramalan[yhat] ) ),
+			    SUM ( fakta_ramalan[y] )
+			)
+		formatString: 0.0%
+		displayFolder: Radar
+		lineageTag: 60306773-311e-53d1-9199-98c65a31bf3c
+
+	measure 'WAPE minggu Lebaran' = CALCULATE ( [WAPE], fakta_ramalan[musim] = "lebaran" )
+		formatString: 0.0%
+		displayFolder: Radar
+		lineageTag: 164940bf-247f-573c-ad0c-e4fa47b35619
+
+	measure 'WAPE backtest' =
+			VAR m = SELECTEDVALUE ( dim_model[kode], "regresi_hariraya" )
+			RETURN
+			    CALCULATE ( [WAPE], fakta_ramalan[horizon] = "5-8", fakta_ramalan[split] = "backtest_2024_2025", fakta_ramalan[kode_model] = m )
+		formatString: 0.0%
+		displayFolder: Radar
+		lineageTag: 31cbf312-5f53-5607-ac58-073b83a787ba
+
+	measure 'WAPE uji 2026' =
+			VAR m = SELECTEDVALUE ( dim_model[kode], "regresi_hariraya" )
+			RETURN
+			    CALCULATE ( [WAPE], fakta_ramalan[horizon] = "5-8", fakta_ramalan[split] = "uji_2026", fakta_ramalan[kode_model] = m )
+		formatString: 0.0%
+		displayFolder: Radar
+		lineageTag: 02ca9b58-65ee-5cf6-ad5d-f61eae104a50
+
+	measure 'WAPE Lebaran uji 2026' = CALCULATE ( [WAPE uji 2026], fakta_ramalan[musim] = "lebaran" )
+		formatString: 0.0%
+		displayFolder: Radar
+		lineageTag: cf9fdbc9-be91-5ae8-89c8-1dafc9b8a483
+
+	measure 'Aktual (ramalan 18 Jan 2026)' =
+			VAR m = SELECTEDVALUE ( dim_model[kode], "regresi_hariraya" )
+			RETURN
+			    CALCULATE ( SUM ( fakta_misi[y] ), fakta_misi[kode_model] = m )
+		formatString: 0.0
+		displayFolder: Radar
+		lineageTag: f43eb5bb-ee83-5508-950c-756cbe213e0d
+
+	measure 'Ramalan (dari 18 Jan 2026)' =
+			VAR m = SELECTEDVALUE ( dim_model[kode], "regresi_hariraya" )
+			RETURN
+			    CALCULATE ( SUM ( fakta_misi[yhat] ), fakta_misi[kode_model] = m )
+		formatString: 0.0
+		displayFolder: Radar
+		lineageTag: 2b91208d-664a-5577-abcb-bb375a4fdd65
+
+	measure 'Minat cek resi (× tren)' = AVERAGE ( fakta_minat[rasio_ke_tren] )
+		formatString: 0.00
+		displayFolder: Radar
+		lineageTag: f9297e14-1ce7-5bb1-b207-38c183677812
+
+	measure 'Cadangan dipilih' = SELECTEDVALUE ( Cadangan[Value], 0.05 )
+		formatString: +0%;-0%;0%
+		displayFolder: Logistik
+		lineageTag: 0a33c7b4-24f4-5f96-9fe6-bd25990d4a72
+
+	measure 'Split kapasitas' = SELECTEDVALUE ( fakta_kapasitas[split], "uji_2026" )
+		displayFolder: Logistik
+		lineageTag: eea104f2-06de-54ba-bdfb-e7ca47fb36a7
+
+	measure 'Model dipilih' = SELECTEDVALUE ( dim_model[kode], "regresi_hariraya" )
+		displayFolder: Logistik
+		lineageTag: 966757db-0ef2-5158-8b00-475b826f9a9f
+
+	measure 'Rasio dipilih' = SELECTEDVALUE ( 'Rasio Biaya'[Rasio], 5 )
+		formatString: 0
+		displayFolder: Logistik
+		lineageTag: a3bc89e8-79ec-57de-8fa4-44875a100bd4
+
+	measure Kekurangan =
+			VAR c = ROUND ( [Cadangan dipilih], 2 )
+			VAR sp = [Split kapasitas]
+			VAR m = [Model dipilih]
+			RETURN
+			    CALCULATE (
+			        SUM ( fakta_kapasitas[kekurangan] ),
+			        FILTER ( VALUES ( fakta_kapasitas[cadangan] ), ROUND ( fakta_kapasitas[cadangan], 2 ) = c ),
+			        fakta_kapasitas[split] = sp,
+			        fakta_kapasitas[kode_model] = m
+			    )
+		formatString: 0.0
+		displayFolder: Logistik
+		lineageTag: 64b44e95-9e23-5b93-9ebc-8e25d4f93882
+
+	measure Menganggur =
+			VAR c = ROUND ( [Cadangan dipilih], 2 )
+			VAR sp = [Split kapasitas]
+			VAR m = [Model dipilih]
+			RETURN
+			    CALCULATE (
+			        SUM ( fakta_kapasitas[menganggur] ),
+			        FILTER ( VALUES ( fakta_kapasitas[cadangan] ), ROUND ( fakta_kapasitas[cadangan], 2 ) = c ),
+			        fakta_kapasitas[split] = sp,
+			        fakta_kapasitas[kode_model] = m
+			    )
+		formatString: 0.0
+		displayFolder: Logistik
+		lineageTag: fca55760-6e99-5e85-a001-0ab17c6e8f54
+
+	measure 'Minggu kurang' =
+			VAR c = ROUND ( [Cadangan dipilih], 2 )
+			VAR sp = [Split kapasitas]
+			VAR m = [Model dipilih]
+			RETURN
+			    CALCULATE (
+			        SUM ( fakta_kapasitas[minggu_kurang] ),
+			        FILTER ( VALUES ( fakta_kapasitas[cadangan] ), ROUND ( fakta_kapasitas[cadangan], 2 ) = c ),
+			        fakta_kapasitas[split] = sp,
+			        fakta_kapasitas[kode_model] = m
+			    )
+		formatString: 0
+		displayFolder: Logistik
+		lineageTag: 6fb1b1b1-3ece-569f-a274-54eb87f9b0d6
+
+	measure Biaya = [Rasio dipilih] * [Kekurangan] + [Menganggur]
+		formatString: 0.0
+		displayFolder: Logistik
+		lineageTag: 872884f0-5646-5ddf-b59d-626c097823c9
+
+	measure 'Biaya per cadangan' =
+			VAR r = [Rasio dipilih]
+			VAR sp = [Split kapasitas]
+			RETURN
+			    CALCULATE ( r * SUM ( fakta_kapasitas[kekurangan] ) + SUM ( fakta_kapasitas[menganggur] ), fakta_kapasitas[split] = sp )
+		formatString: 0.0
+		displayFolder: Logistik
+		lineageTag: 6bf9ff27-8871-5f37-94e9-7fcbd56e6869
+
+	measure 'Biaya terendah' =
+			VAR r = [Rasio dipilih]
+			VAR sp = [Split kapasitas]
+			VAR m = [Model dipilih]
+			RETURN
+			    MINX (
+			        VALUES ( fakta_kapasitas[cadangan] ),
+			        CALCULATE (
+			            r * SUM ( fakta_kapasitas[kekurangan] ) + SUM ( fakta_kapasitas[menganggur] ),
+			            fakta_kapasitas[split] = sp,
+			            fakta_kapasitas[kode_model] = m
+			        )
+			    )
+		formatString: 0.0
+		displayFolder: Logistik
+		lineageTag: 974e239a-14da-5835-ad14-1ef7a0f3f7fe
+
+	measure Ulasan = COUNTROWS ( fakta_ulasan )
+		formatString: #,0
+		displayFolder: Suara
+		lineageTag: 34b5c147-62a1-5770-937f-2783cb807fe1
+
+	measure '% Negatif' = DIVIDE ( CALCULATE ( [Ulasan], fakta_ulasan[sentimen] = "negatif" ), [Ulasan] )
+		formatString: 0.0%
+		displayFolder: Suara
+		lineageTag: 80df03a5-1eb3-5108-9892-bd9e5442ecb3
+
+	measure '% Negatif (dasar uji H3)' =
+			CALCULATE (
+			    [% Negatif],
+			    fakta_ulasan[periode] = "analisis_2024_2025",
+			    fakta_ulasan[musim] <> "pasca_lebaran"
+			)
+		formatString: 0.0%
+		displayFolder: Suara
+		lineageTag: b66086b5-0c3e-5cdf-9678-0993e0600f27
+
+	measure '% Negatif normal (H3)' = CALCULATE ( [% Negatif (dasar uji H3)], fakta_ulasan[puncak] = FALSE () )
+		formatString: 0.0%
+		displayFolder: Suara
+		lineageTag: 23935b97-1583-5a7c-8785-68e4017ed892
+
+	measure '% Negatif puncak (H3)' = CALCULATE ( [% Negatif (dasar uji H3)], fakta_ulasan[puncak] = TRUE () )
+		formatString: 0.0%
+		displayFolder: Suara
+		lineageTag: 0974bc56-ea82-5c58-b413-94986e21536d
+
+	measure 'Selisih puncak (poin)' =
+			100 * (
+			    CALCULATE ( [% Negatif (dasar uji H3)], fakta_ulasan[puncak] = TRUE () )
+			        - CALCULATE ( [% Negatif (dasar uji H3)], fakta_ulasan[puncak] = FALSE () )
+			)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Suara
+		lineageTag: 9bcba302-426b-57f3-844d-c1858b6b1568
+
+	measure 'Porsi tahap' = CALCULATE ( SUM ( porsi_tahap[porsi] ), porsi_tahap[dasar] = "tahap_teridentifikasi" )
+		formatString: 0.0%
+		displayFolder: Suara
+		lineageTag: 8d11785c-4123-590f-9823-36bc959e204e
+
+	measure 'Porsi tahap CI bawah' = CALCULATE ( SUM ( porsi_tahap[lo95] ), porsi_tahap[dasar] = "tahap_teridentifikasi" )
+		formatString: 0.0%
+		displayFolder: Suara
+		lineageTag: 8dae8913-b368-52ca-b162-ed2171a3da51
+
+	measure 'Porsi tahap CI atas' = CALCULATE ( SUM ( porsi_tahap[hi95] ), porsi_tahap[dasar] = "tahap_teridentifikasi" )
+		formatString: 0.0%
+		displayFolder: Suara
+		lineageTag: 538f6824-4f83-5862-bfaa-8f101b12a13b
+
+	measure 'Porsi pencarian' = AVERAGE ( fakta_porsi_pencarian[porsi] )
+		formatString: 0.0%
+		displayFolder: Pengaruh
+		lineageTag: 52821053-6d16-5f45-a1ad-6cb890678e8d
+
+	measure 'Porsi pencarian tanpa Pos' =
+			VAR bukanPos = NOT ( SELECTEDVALUE ( dim_kurir[kode] ) = "pos" )
+			RETURN
+			    IF (
+			        bukanPos,
+			        DIVIDE (
+			            SUM ( fakta_porsi_pencarian[porsi] ),
+			            CALCULATE ( SUM ( fakta_porsi_pencarian[porsi] ), REMOVEFILTERS ( dim_kurir ), dim_kurir[kode] <> "pos" )
+			        )
+			    )
+		formatString: 0.0%
+		displayFolder: Pengaruh
+		lineageTag: 2a92f0fd-06d8-5998-8dd1-88de6565b163
+
+	measure 'Porsi pencarian 2022' = CALCULATE ( [Porsi pencarian], dim_minggu[tahun] = 2022 )
+		formatString: 0.0%
+		displayFolder: Pengaruh
+		lineageTag: ec6fbd26-aa32-56ae-80bd-7226b7ff0312
+
+	measure 'Porsi pencarian 2026' = CALCULATE ( [Porsi pencarian], dim_minggu[tahun] = 2026 )
+		formatString: 0.0%
+		displayFolder: Pengaruh
+		lineageTag: afa55e50-a947-5ae3-a93c-23e352d620b6
+
+	measure 'Tanpa Pos 2026' = CALCULATE ( [Porsi pencarian tanpa Pos], dim_minggu[tahun] = 2026 )
+		formatString: 0.0%
+		displayFolder: Pengaruh
+		lineageTag: 804aa269-e7ea-5a28-9c87-a7689d1c2def
+
+	measure 'Indeks volume J&T (2022 = 1)' =
+			DIVIDE (
+			    SUM ( fakta_jnt_tahunan[paket_juta] ),
+			    CALCULATE ( SUM ( fakta_jnt_tahunan[paket_juta] ), REMOVEFILTERS ( fakta_jnt_tahunan ), fakta_jnt_tahunan[tahun] = 2022 )
+			)
+		formatString: 0.00
+		displayFolder: Pengaruh
+		lineageTag: 1b3dba0e-2bad-59e7-ac68-eaa2fd7c76e0
+
+	measure 'Indeks porsi pencarian J&T (2022 = 1)' =
+			VAR thn = SELECTEDVALUE ( fakta_jnt_tahunan[tahun] )
+			RETURN
+			    DIVIDE (
+			        CALCULATE ( [Porsi pencarian], REMOVEFILTERS ( fakta_jnt_tahunan ), dim_kurir[kode] = "jnt", dim_minggu[tahun] = thn ),
+			        CALCULATE ( [Porsi pencarian], REMOVEFILTERS ( fakta_jnt_tahunan ), dim_kurir[kode] = "jnt", dim_minggu[tahun] = 2022 )
+			    )
+		formatString: 0.00
+		displayFolder: Pengaruh
+		lineageTag: ac71ce13-65cd-5396-971b-0a09f8eeb92e
+
+	measure 'Hipotesis lolos' = COUNTROWS ( FILTER ( intel_hypotheses, intel_hypotheses[status] = "didukung" ) )
+		formatString: 0
+		displayFolder: Intel
+		lineageTag: be5c6cbe-10ec-595c-b8ec-f88ced10abaf
+
+	measure 'Hipotesis total' = COUNTROWS ( intel_hypotheses )
+		formatString: 0
+		displayFolder: Intel
+		lineageTag: 302cfab3-d8de-588b-a94e-afb84e8a0ad1
+
+	measure 'Hipotesis lolos (teks)' = [Hipotesis lolos] & " dari " & [Hipotesis total]
+		displayFolder: Intel
+		lineageTag: bb11aab0-9afc-55dc-b864-1a6b03ce5cbe
+
+	measure 'Bulan ditandai' = COUNTROWS ( FILTER ( anomaly_monthly, anomaly_monthly[flag] = TRUE () ) )
+		formatString: 0
+		displayFolder: Intel
+		lineageTag: fa725844-127f-5ad9-b294-749f0e255aba
+
+	measure 'Porsi positif' = AVERAGE ( anomaly_monthly[pos] )
+		formatString: 0%
+		displayFolder: Intel
+		lineageTag: df9177ba-8346-5884-931b-1d574237412d
+
+	measure 'Lonjakan Trends' = SUM ( intel_trends_vs_bps[trends_lebaran] )
+		formatString: 0.00
+		displayFolder: Intel
+		lineageTag: 6c33b01c-657a-5458-8d0f-a19a6d2ed44f
+
+	measure 'Lonjakan BPS' = SUM ( intel_trends_vs_bps[bps_pra_lebaran] )
+		formatString: 0.00
+		displayFolder: Intel
+		lineageTag: bab1db14-5ca9-5bef-8866-6bda34971ff1
+
+	measure 'Ikon status' =
+			SWITCH (
+			    SELECTEDVALUE ( intel_hypotheses[status] ),
+			    "didukung", "✓ Didukung",
+			    "tidak_terbukti", "○ Tidak terbukti",
+			    "tidak_didukung", "✕ Tidak didukung"
+			)
+		displayFolder: Intel
+		lineageTag: 45b8b927-d46a-5452-a421-3487c0d66530
+
+	column Kosong
+		dataType: string
+		isHidden
+		lineageTag: 5fb07044-f87c-51a1-b431-a13d82f348ac
+		summarizeBy: none
+		sourceColumn: Kosong
+
+	partition _Ukuran = m
+		mode: import
+		source =
+				let
+				    Sumber = #table(type table [Kosong = text], {})
+				in
+				    Sumber
+

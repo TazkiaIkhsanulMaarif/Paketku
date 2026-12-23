@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "20a8579f8b565e3bbdca",
+  "position": {
+    "x": 24,
+    "y": 210,
+    "z": 4,
+    "height": 426,
+    "width": 740,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fakta_kapasitas"
+                    }
+                  },
+                  "Property": "cadangan"
+                }
+              },
+              "queryRef": "fakta_kapasitas.cadangan",
+              "nativeQueryRef": "cadangan",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Biaya per cadangan"
+                }
+              },
+              "queryRef": "_Ukuran.Biaya per cadangan",
+              "nativeQueryRef": "Biaya per cadangan"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_model"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "dim_model.model",
+              "nativeQueryRef": "model",
+              "displayName": "Model"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Biaya menurut cadangan, per model'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

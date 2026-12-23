@@ -1,0 +1,11 @@
+review_key,courier,stage,problem,kutipan
+3fbee62b958f8052,sicepat,pickup,terlambat,jasa pengiriman paling lemot.setelah 3 hari paket baru dipickup
+ced53f2d26d191bf,jnt,pickup,terlambat,"paket saya tidak di ambil oleh kurir 2 hari, … harus banyak di benahi, saya sangat kecewa berat"
+c135f012dddb67fb,anteraja,gudang,terlambat,paket ngestuck selama 4 hari di jakarta ga ada pergerakan sama sekali. … bahkan di pelacakan bisa 1 hari paket ga di sentuh di gudangnya.
+b0dd144208cae326,anteraja,gudang,terlambat,"percuma ada lokasi sortir klo paket malah dikirim ke jauh, … malah dikirim ke surabaya kan ga jelas"
+43fac25b5cc326df,pos,last_mile,status_tidak_akurat,padahal aku dari tadi di rumah loh tapi dibilang rumah kosong. aku tungguin dari pagi karna itu barang cepet basi.
+0e0baa3c0ba4d6e8,anteraja,last_mile,status_tidak_akurat,"Kurirnya gak jujur, paketan saya gak dianter kealamat rumah saya,tapi statusnya sudah diterima."
+28f90b830afc0660,anteraja,retur,lainnya,barang belum diantar ke alamat udah di retur
+8c9546f243a8f180,sicepat,retur,hilang,"pesanan hilang, proses pengembalian dana juga ribet"
+1e7c6af3ab9ece13,pos,aplikasi_cs,error_aplikasi,"mau daftar kode tidak valid terus, pdahal kode itu yg dikirim ke WhatsApp."
+bbb04fddec09ff28,jnt,aplikasi_cs,status_tidak_akurat,SETELAH DI UPGRADE MALAH GAK BISA CEK RESI PENGIRIMAN

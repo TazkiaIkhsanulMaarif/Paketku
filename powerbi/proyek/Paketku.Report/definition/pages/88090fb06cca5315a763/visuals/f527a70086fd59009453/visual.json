@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "f527a70086fd59009453",
+  "position": {
+    "x": 24,
+    "y": 412,
+    "z": 5,
+    "height": 224,
+    "width": 740,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_tahap"
+                    }
+                  },
+                  "Property": "tahap"
+                }
+              },
+              "queryRef": "dim_tahap.tahap",
+              "nativeQueryRef": "tahap",
+              "displayName": "Tahap"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Porsi tahap"
+                }
+              },
+              "queryRef": "_Ukuran.Porsi tahap",
+              "nativeQueryRef": "Porsi tahap",
+              "displayName": "Porsi"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Porsi tahap CI bawah"
+                }
+              },
+              "queryRef": "_Ukuran.Porsi tahap CI bawah",
+              "nativeQueryRef": "Porsi tahap CI bawah",
+              "displayName": "CI bawah"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Porsi tahap CI atas"
+                }
+              },
+              "queryRef": "_Ukuran.Porsi tahap CI atas",
+              "nativeQueryRef": "Porsi tahap CI atas",
+              "displayName": "CI atas"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Selang kepercayaan 95%'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

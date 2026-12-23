@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "ac529e8da4c75e4589d8",
+  "position": {
+    "x": 24,
+    "y": 438,
+    "z": 4,
+    "height": 198,
+    "width": 740,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomaly_monthly"
+                    }
+                  },
+                  "Property": "month"
+                }
+              },
+              "queryRef": "anomaly_monthly.month",
+              "nativeQueryRef": "month",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Porsi positif"
+                }
+              },
+              "queryRef": "_Ukuran.Porsi positif",
+              "nativeQueryRef": "Porsi positif"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_kurir"
+                    }
+                  },
+                  "Property": "kurir"
+                }
+              },
+              "queryRef": "dim_kurir.kurir",
+              "nativeQueryRef": "kurir",
+              "displayName": "Kurir"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Porsi ulasan positif per bulan'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,73 @@
+table anomaly_monthly
+	lineageTag: 28eb630d-145f-57ef-8d91-7e757256444f
+
+	column courier
+		dataType: string
+		lineageTag: f9a05255-f5cf-5851-abf7-0696ca750eaa
+		summarizeBy: none
+		sourceColumn: courier
+
+	column month
+		dataType: string
+		lineageTag: 852578ba-d905-55d6-a38e-36135268385f
+		summarizeBy: none
+		sourceColumn: month
+
+	column n
+		dataType: int64
+		lineageTag: 57f82276-8515-539d-a68d-5c19163131d0
+		summarizeBy: none
+		sourceColumn: n
+
+	column pos
+		dataType: double
+		lineageTag: 8df4c16b-e12a-5e31-be40-efa2a6012772
+		summarizeBy: sum
+		sourceColumn: pos
+
+	column neg
+		dataType: double
+		lineageTag: 843d590f-468c-518b-b503-cccb742cf638
+		summarizeBy: sum
+		sourceColumn: neg
+
+	column short
+		dataType: double
+		lineageTag: 90d90914-4e59-5a65-9463-f212b8eddd62
+		summarizeBy: sum
+		sourceColumn: short
+
+	column dup
+		dataType: double
+		lineageTag: 79669bb7-fa97-515b-8ba6-09ccc2e5274b
+		summarizeBy: sum
+		sourceColumn: dup
+
+	column mean_score
+		dataType: double
+		lineageTag: 6389eabe-27d7-5510-bc84-1c5782bf20c4
+		summarizeBy: sum
+		sourceColumn: mean_score
+
+	column courier_median_pos
+		dataType: double
+		lineageTag: 22489ed5-3b54-5fde-80be-7a04e9321cfb
+		summarizeBy: sum
+		sourceColumn: courier_median_pos
+
+	column flag
+		dataType: boolean
+		lineageTag: a6dad696-19c4-5520-8b30-d7c7310bfedf
+		summarizeBy: none
+		sourceColumn: flag
+
+	partition anomaly_monthly = m
+		mode: import
+		source =
+				let
+				    Sumber = Csv.Document(File.Contents(FolderData & "anomaly_monthly.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Header = Table.PromoteHeaders(Sumber, [PromoteAllScalars = true]),
+				    Tipe = Table.TransformColumnTypes(Header, {{"courier", type text}, {"month", type text}, {"n", Int64.Type}, {"pos", type number}, {"neg", type number}, {"short", type number}, {"dup", type number}, {"mean_score", type number}, {"courier_median_pos", type number}, {"flag", type logical}}, "en-US")
+				in
+				    Tipe
+

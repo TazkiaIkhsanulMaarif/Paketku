@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "429d8bacb592549b87a9",
+  "position": {
+    "x": 24,
+    "y": 210,
+    "z": 4,
+    "height": 426,
+    "width": 740,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_minggu"
+                    }
+                  },
+                  "Property": "minggu"
+                }
+              },
+              "queryRef": "dim_minggu.minggu",
+              "nativeQueryRef": "minggu",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Aktual (ramalan 18 Jan 2026)"
+                }
+              },
+              "queryRef": "_Ukuran.Aktual (ramalan 18 Jan 2026)",
+              "nativeQueryRef": "Aktual (ramalan 18 Jan 2026)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Ramalan (dari 18 Jan 2026)"
+                }
+              },
+              "queryRef": "_Ukuran.Ramalan (dari 18 Jan 2026)",
+              "nativeQueryRef": "Ramalan (dari 18 Jan 2026)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Diramal dari 18 Jan 2026 vs yang terjadi'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

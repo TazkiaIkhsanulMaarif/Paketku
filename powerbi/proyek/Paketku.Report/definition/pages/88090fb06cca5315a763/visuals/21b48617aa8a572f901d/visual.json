@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "21b48617aa8a572f901d",
+  "position": {
+    "x": 24,
+    "y": 648,
+    "z": 7,
+    "height": 56,
+    "width": 1232,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "H2 tidak terbukti (CI last mile dan aplikasi/CS tumpang tindih). H3 tidak didukung: hanya J&T lolos uji. Label dari AI; verifikasi manusia belum ada.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#9c9c9c"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

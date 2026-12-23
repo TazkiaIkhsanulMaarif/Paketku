@@ -1,0 +1,55 @@
+table fakta_kapasitas
+	lineageTag: 3941c885-7eed-5640-86dd-b25fb213cff4
+
+	column split
+		dataType: string
+		lineageTag: df39351e-c04f-5c88-b49f-de17becf06d3
+		summarizeBy: none
+		sourceColumn: split
+
+	column kode_model
+		dataType: string
+		lineageTag: f3aaa749-54ae-5845-8e5c-87a43e327b16
+		summarizeBy: none
+		sourceColumn: kode_model
+
+	column cadangan
+		dataType: double
+		lineageTag: 6c766c13-8522-501f-b34e-c11d14b17b02
+		summarizeBy: sum
+		sourceColumn: cadangan
+
+	column minggu
+		dataType: int64
+		lineageTag: 08bd0f08-cd10-5af7-b5bc-8bcf1890fd2c
+		summarizeBy: none
+		sourceColumn: minggu
+
+	column minggu_kurang
+		dataType: int64
+		lineageTag: 8b9efaed-a972-5b49-927b-0734a3ac9ac3
+		summarizeBy: none
+		sourceColumn: minggu_kurang
+
+	column kekurangan
+		dataType: double
+		lineageTag: a98485e4-756b-5b24-9163-3f1d304952fe
+		summarizeBy: sum
+		sourceColumn: kekurangan
+
+	column menganggur
+		dataType: double
+		lineageTag: e1bf94bf-e377-5ff1-ac88-3b8eeedb8cf6
+		summarizeBy: sum
+		sourceColumn: menganggur
+
+	partition fakta_kapasitas = m
+		mode: import
+		source =
+				let
+				    Sumber = Csv.Document(File.Contents(FolderData & "fakta_kapasitas.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Header = Table.PromoteHeaders(Sumber, [PromoteAllScalars = true]),
+				    Tipe = Table.TransformColumnTypes(Header, {{"split", type text}, {"kode_model", type text}, {"cadangan", type number}, {"minggu", Int64.Type}, {"minggu_kurang", Int64.Type}, {"kekurangan", type number}, {"menganggur", type number}}, "en-US")
+				in
+				    Tipe
+

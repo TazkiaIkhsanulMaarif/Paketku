@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "1193208e744e59369200",
+  "position": {
+    "x": 780,
+    "y": 104,
+    "z": 2,
+    "height": 250,
+    "width": 476,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_kurir"
+                    }
+                  },
+                  "Property": "kurir"
+                }
+              },
+              "queryRef": "dim_kurir.kurir",
+              "nativeQueryRef": "kurir",
+              "displayName": "Kurir"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Porsi pencarian 2022"
+                }
+              },
+              "queryRef": "_Ukuran.Porsi pencarian 2022",
+              "nativeQueryRef": "Porsi pencarian 2022",
+              "displayName": "2022"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Porsi pencarian 2026"
+                }
+              },
+              "queryRef": "_Ukuran.Porsi pencarian 2026",
+              "nativeQueryRef": "Porsi pencarian 2026",
+              "displayName": "2026"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ukuran"
+                    }
+                  },
+                  "Property": "Tanpa Pos 2026"
+                }
+              },
+              "queryRef": "_Ukuran.Tanpa Pos 2026",
+              "nativeQueryRef": "Tanpa Pos 2026",
+              "displayName": "2026 tanpa Pos"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Porsi pencarian per tahun'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

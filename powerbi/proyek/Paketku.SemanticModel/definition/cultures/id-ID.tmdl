@@ -1,0 +1,410 @@
+cultureInfo id-ID
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "table_ukuran.wape_uji_2026": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Ukuran",
+			          "ConceptualProperty": "WAPE uji 2026"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Uji 2026": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_ukuran.wape_backtest": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Ukuran",
+			          "ConceptualProperty": "WAPE backtest"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Backtest": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_ukuran.wape_lebaran_uji_2026": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Ukuran",
+			          "ConceptualProperty": "WAPE Lebaran uji 2026"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Lebaran 2026": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_ukuran.minggu_kurang": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Ukuran",
+			          "ConceptualProperty": "Minggu kurang"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mgg kurang": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_ukuran.negatif_puncak_h3": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Ukuran",
+			          "ConceptualProperty": "% Negatif puncak (H3)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Puncak": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_ukuran.selisih_puncak_poin": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Ukuran",
+			          "ConceptualProperty": "Selisih puncak (poin)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Selisih": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_ukuran.negatif_normal_h3": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Ukuran",
+			          "ConceptualProperty": "% Negatif normal (H3)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Normal": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_ukuran.porsi_tahap": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Ukuran",
+			          "ConceptualProperty": "Porsi tahap"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Porsi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_ukuran.porsi_tahap_ci_bawah": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Ukuran",
+			          "ConceptualProperty": "Porsi tahap CI bawah"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "CI bawah": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_ukuran.porsi_tahap_ci_atas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Ukuran",
+			          "ConceptualProperty": "Porsi tahap CI atas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "CI atas": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_ukuran.porsi_pencarian_2022": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Ukuran",
+			          "ConceptualProperty": "Porsi pencarian 2022"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "2022": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_ukuran.porsi_pencarian_2026": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Ukuran",
+			          "ConceptualProperty": "Porsi pencarian 2026"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "2026": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_ukuran.tanpa_pos_2026": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Ukuran",
+			          "ConceptualProperty": "Tanpa Pos 2026"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "2026 tanpa Pos": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_ukuran.ikon_status": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Ukuran",
+			          "ConceptualProperty": "Ikon status"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Status": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_model.model": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_model",
+			          "ConceptualProperty": "model"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Model": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_kurir.kurir": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_kurir",
+			          "ConceptualProperty": "kurir"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kurir": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_tahap.tahap": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_tahap",
+			          "ConceptualProperty": "tahap"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tahap": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "intel_hypotheses.hipotesis": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "intel_hypotheses",
+			          "ConceptualProperty": "hipotesis"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hipotesis": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "intel_hypotheses.hasil": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "intel_hypotheses",
+			          "ConceptualProperty": "hasil"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hasil": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

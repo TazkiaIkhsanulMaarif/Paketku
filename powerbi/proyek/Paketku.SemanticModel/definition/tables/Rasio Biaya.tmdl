@@ -1,0 +1,15 @@
+table 'Rasio Biaya'
+	lineageTag: 3414cc78-234c-5dda-8272-46a3580b4835
+
+	column Rasio
+		dataType: int64
+		formatString: 0
+		lineageTag: a3bd44e5-395b-594b-9beb-eb7de4ce93f5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Rasio]
+
+	partition 'Rasio Biaya' = calculated
+		mode: import
+		source = DATATABLE ( "Rasio", INTEGER, { { 1 }, { 2 }, { 3 }, { 5 }, { 10 } } )
+

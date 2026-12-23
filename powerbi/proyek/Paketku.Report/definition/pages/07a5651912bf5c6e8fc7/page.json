@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "07a5651912bf5c6e8fc7",
+  "displayName": "Radar",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

@@ -1,0 +1,80 @@
+table fakta_ramalan
+	lineageTag: 81c6bf8d-3873-5649-90b4-635ae99d2c65
+
+	column split
+		dataType: string
+		lineageTag: da7fde3b-c79d-5a6f-af8a-008c67ef223f
+		summarizeBy: none
+		sourceColumn: split
+
+	column titik_ramal
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 1f2dcb4c-3196-5c76-a26e-c679dda4e10a
+		summarizeBy: none
+		sourceColumn: titik_ramal
+
+		variation Variation
+			isDefault
+			relationship: 8410a7d6-a351-4aeb-85ba-fa35dc81d164
+			defaultHierarchy: LocalDateTable_11e9204d-bbef-48ed-85fe-546e670cbab6.'Hierarki Tanggal'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column kode_model
+		dataType: string
+		lineageTag: d7c7dc6a-eb33-5209-8990-3d9fe9214da0
+		summarizeBy: none
+		sourceColumn: kode_model
+
+	column h
+		dataType: int64
+		lineageTag: 04545e3b-3aee-5c89-8cc7-d130c380d998
+		summarizeBy: sum
+		sourceColumn: h
+
+		annotation SummarizationSetBy = Automatic
+
+	column horizon
+		dataType: string
+		lineageTag: c957e002-24b2-5ad0-b27a-bbaa19e7e778
+		summarizeBy: none
+		sourceColumn: horizon
+
+	column minggu
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 98a5f028-c727-5005-b559-86270d0043f7
+		summarizeBy: none
+		sourceColumn: minggu
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column musim
+		dataType: string
+		lineageTag: c2c7bda9-a5ce-5ca3-bca0-2d6829eb628f
+		summarizeBy: none
+		sourceColumn: musim
+
+	column y
+		dataType: double
+		lineageTag: d9060dde-4126-550f-9fcb-6d756cf45c15
+		summarizeBy: sum
+		sourceColumn: y
+
+	column yhat
+		dataType: double
+		lineageTag: 58f2b9e0-0bd6-59a4-8bcd-f0225bfe2296
+		summarizeBy: sum
+		sourceColumn: yhat
+
+	partition fakta_ramalan = m
+		mode: import
+		source =
+				let
+				    Sumber = Csv.Document(File.Contents(FolderData & "fakta_ramalan.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Header = Table.PromoteHeaders(Sumber, [PromoteAllScalars = true]),
+				    Tipe = Table.TransformColumnTypes(Header, {{"split", type text}, {"titik_ramal", type date}, {"kode_model", type text}, {"h", Int64.Type}, {"horizon", type text}, {"minggu", type date}, {"musim", type text}, {"y", type number}, {"yhat", type number}}, "en-US")
+				in
+				    Tipe
+
