@@ -2,8 +2,17 @@
   "nama": "Moh. Tazkia Ikhsanul Ma'arif",
   "peran": "Data Analyst",
   "tautan": [
-    { "label": "Dashboard", "url": "" },
-    { "label": "GitHub", "url": "https://github.com/TazkiaIkhsanulMaarif" },
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/mohtazkiaikshanulmaarif/" }
+    {
+      "label": "Dashboard",
+      "url": "https://paketku-delta.vercel.app/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/TazkiaIkhsanulMaarif/Paketku"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/mohtazkiaikshanulmaarif/"
+    }
   ]
 }

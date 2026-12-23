@@ -4,6 +4,8 @@
 
 ![Dunia 3D dashboard Paketku di Mana?: gudang sortir, loket, pangkalan truk, dan permukiman penerima](web/src/app/opengraph-image.png)
 
+**Dashboard:** [paketku-delta.vercel.app](https://paketku-delta.vercel.app/) · [versi Power BI](https://paketku-delta.vercel.app/powerbi)
+
 **Penulis:** Moh. Tazkia Ikhsanul Ma'arif · [LinkedIn](https://www.linkedin.com/in/mohtazkiaikshanulmaarif/) · [GitHub](https://github.com/TazkiaIkhsanulMaarif)
 
 > **Disclaimer.** Proyek portofolio pribadi. Tidak berafiliasi dengan, disponsori, atau mewakili J&T Express, JNE, SiCepat, Anteraja, Pos Indonesia, maupun perusahaan terkait. Semua data berasal dari sumber publik. Temuan dan rekomendasi adalah interpretasi pribadi penulis.
