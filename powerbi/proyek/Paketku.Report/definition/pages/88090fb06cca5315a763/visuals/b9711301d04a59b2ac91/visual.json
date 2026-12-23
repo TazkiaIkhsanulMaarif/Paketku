@@ -5,8 +5,8 @@
     "x": 24,
     "y": 210,
     "z": 4,
-    "height": 196,
-    "width": 740,
+    "height": 426,
+    "width": 440,
     "tabOrder": 4
   },
   "visual": {
@@ -87,7 +87,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Porsi keluhan per tahap (tahap jelas)'"
+                  "Value": "'Porsi keluhan per tahap (tahap teridentifikasi)'"
                 }
               }
             }

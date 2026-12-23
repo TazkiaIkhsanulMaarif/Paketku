@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "H2 tidak terbukti (CI last mile dan aplikasi/CS tumpang tindih). H3 tidak didukung: hanya J&T lolos uji. Label dari AI; verifikasi manusia belum ada.",
+                    "value": "H2 tidak terbukti: selang kepercayaan last mile dan aplikasi/CS tumpang tindih. H3 tidak didukung: hanya J&T yang signifikan. Label hasil anotasi LLM (kappa uji-ulang 0,97), belum divalidasi anotator manusia.",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#9c9c9c"

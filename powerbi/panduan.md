@@ -71,47 +71,47 @@ Tata letak setiap halaman:
 
 ### Halaman 1 · Ringkasan
 
-- **Judul:** "Lima peran, satu pertanyaan: kapan puncak datang dan apa yang dibenahi"
+- **Judul:** "Perencanaan kapasitas musim puncak dan pengalaman pelanggan jasa kurir"
 - **Kartu:** WAPE uji 2026 · Biaya cadangan +5% · Hipotesis lolos (teks)
 - **Visual:** grafik garis `dim_minggu[minggu]` × `[Minat cek resi (× tren)]`. Tambahkan latar jendela Lebaran dengan kolom `jendela_lebaran` di *Legend*, atau pakai garis konstan di 1×.
 - **Tombol navigasi** ke lima halaman lain (*Insert → Buttons → Navigator → Page navigator*).
 
 ### Halaman 2 · Radar (Demand Planning)
 
-- **Judul:** "Puncak Lebaran 2026 terbaca 8 minggu sebelumnya"
+- **Judul:** "Puncak Lebaran 2026 terdeteksi 8 minggu sebelumnya"
 - **Filter halaman:** `fakta_ramalan[horizon] = "5-8"`
 - **Slicer:** `fakta_ramalan[split]` (tombol: backtest_2024_2025 / uji_2026)
 - **Tabel:** `dim_model[model]`, `[WAPE]`, `[WAPE minggu Lebaran]`, diurutkan dari WAPE terkecil.
 - **Grafik garis:** `fakta_ramalan[minggu]` × `SUM(y)` dan `SUM(yhat)`, dengan filter visual `titik_ramal = 2026-01-18` dan satu model terpilih lewat slicer `dim_model[model]`.
-- **Catatan:** "Di minggu Lebaran backtest, model hari raya belum lebih tepat dari model level saja. Satu Lebaran uji = satu kejadian."
+- **Catatan:** "Pada minggu Lebaran di periode backtest, galat model hari raya lebih tinggi daripada model level saja. Uji Lebaran 2026 hanya mencakup satu kejadian."
 
 ### Halaman 3 · Logistik (Operations)
 
-- **Judul:** "Cadangan +5% di atas ramalan memangkas biaya 40% dari naive"
+- **Judul:** "Cadangan +5% di atas ramalan menurunkan biaya 40% dibandingkan naive"
 - **Slicer:** `Cadangan[Value]` (geser), `Rasio Biaya[Rasio]` (tombol), `fakta_kapasitas[split]`, `dim_model[model]`
 - **Kartu:** `[Biaya]` · `[Minggu kurang]` · `[Biaya terendah]`
 - **Grafik garis:** `fakta_kapasitas[cadangan]` × `[Biaya per cadangan]`, satu garis per `dim_model[model]`. Tandai cadangan terpilih dengan garis X konstan dari `[Cadangan dipilih]` (*Analytics → X-axis constant line → fx*).
-- **Catatan:** "Rasio biaya adalah asumsi. Satuan poin indeks minat, bukan paket. Cadangan +5% dipilih dari backtest, bukan hindsight."
+- **Catatan:** "Rasio biaya merupakan asumsi. Satuan: poin indeks minat, bukan jumlah paket. Cadangan +5% dipilih dari backtest 2024–25, bukan dari hasil uji. Penurunan 40% dihitung terhadap naive pada cadangan pilihan backtest-nya (−20%, biaya 190,0)."
 
 ### Halaman 4 · Suara Pelanggan (CX)
 
-- **Judul:** "Keluhan terbanyak di last mile, tapi belum terbukti paling besar"
+- **Judul:** "Porsi keluhan tertinggi di last mile, tetapi belum signifikan"
 - **Grafik batang horizontal:** `dim_tahap[tahap]` × `[Porsi tahap]`, dengan *Error bars* dari `[Porsi tahap CI bawah]` dan `[Porsi tahap CI atas]` (*Analytics → Error bars*). Kecualikan "Tidak jelas".
 - **Grafik batang berkelompok:** `dim_kurir[kurir]` × `[% Negatif (dasar uji H3)]`, legend `fakta_ulasan[puncak]`
 - **Tabel:** `h3_chi2`, kolom courier, neg_normal, neg_puncak, selisih_pp, didukung, dengan filter `data = 2024_2025`
-- **Catatan:** "Label 300 ulasan dari AI; verifikasi manusia belum ada. Rating Anteraja tidak dipakai sejak Okt 2025."
+- **Catatan:** "Label 300 ulasan hasil anotasi LLM, belum divalidasi anotator manusia. Rating Anteraja tidak digunakan sejak Okt 2025."
 
 ### Halaman 5 · Pengaruh (Marketing)
 
-- **Judul:** "Paling dicari belum tentu paling dipakai"
+- **Judul:** "Share of search J&T turun saat volume paketnya naik"
 - **Grafik area bertumpuk 100%:** `dim_minggu[minggu]` × `[Porsi pencarian]`, legend `dim_kurir[kurir]`
 - **Grafik garis kecil:** `fakta_jnt_tahunan[tahun]` × `[Indeks volume J&T (2022 = 1)]` dan `[Indeks porsi pencarian J&T (2022 = 1)]`. Satu sumbu, keduanya indeks 2022 = 1.
 - **Tombol bookmark** "5 merek / Tanpa Pos" untuk menukar `[Porsi pencarian]` dengan `[Porsi pencarian tanpa Pos]`
-- **Catatan:** "Volume J&T = total Asia Tenggara. Data merek Google Trends baru diambil satu kali."
+- **Catatan:** "Volume J&T mencakup total Asia Tenggara. Data merek Google Trends diambil satu kali."
 
 ### Halaman 6 · Intel (Data)
 
-- **Judul:** "Sinyal yang ramai belum tentu sinyal yang benar"
+- **Judul:** "Hasil uji hipotesis dan keandalan sumber data"
 - **Tabel:** `intel_hypotheses`, kolom id, hipotesis, kriteria, hasil, `[Ikon status]`, catatan
 - **Grafik garis:** `anomaly_monthly[month]` × `AVERAGE(pos)`, legend `dim_kurir[kurir]`. Beri penanda pada `flag = True`, atau tambahkan visual kartu `[Bulan ditandai]`.
 - **Grafik batang berkelompok:** `intel_trends_vs_bps[year]` × `trends_lebaran` dan `bps_pra_lebaran`, dengan garis konstan di 1.

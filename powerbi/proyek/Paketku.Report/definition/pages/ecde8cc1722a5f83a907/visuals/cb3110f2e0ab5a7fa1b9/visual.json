@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Pakai Trends untuk kapan puncak datang, data volume untuk seberapa besar. Rating Anteraja tidak dipakai sejak bulan bertanda.",
+                    "value": "Google Trends digunakan untuk menentukan waktu puncak, data volume untuk besarannya. Rating Anteraja tidak digunakan sejak bulan anomali pertama.",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#9c9c9c"

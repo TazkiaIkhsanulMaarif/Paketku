@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Sinyal yang ramai belum tentu sinyal yang benar",
+                    "value": "Hasil uji hipotesis dan keandalan sumber data",
                     "textStyle": {
                       "fontSize": "18pt",
                       "fontWeight": "bold",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Data · hipotesis dikunci sebelum analisis; yang gagal tetap ditampilkan",
+                    "value": "Data Analyst · hipotesis ditetapkan sebelum analisis; hipotesis yang tidak terbukti tetap ditampilkan",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#9c9c9c"

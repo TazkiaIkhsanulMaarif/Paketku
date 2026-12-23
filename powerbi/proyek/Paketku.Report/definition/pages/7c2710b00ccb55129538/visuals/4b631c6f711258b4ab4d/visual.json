@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Cadangan +5% di atas ramalan memangkas biaya 40% dari naive",
+                    "value": "Cadangan +5% di atas ramalan menurunkan biaya 40% dibandingkan naive",
                     "textStyle": {
                       "fontSize": "18pt",
                       "fontWeight": "bold",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Operations · biaya = rasio × kekurangan + menganggur, uji 2026 · atur cadangan dan rasio di kanan",
+                    "value": "Operations · biaya = rasio × kekurangan + menganggur · data uji 2026",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#9c9c9c"

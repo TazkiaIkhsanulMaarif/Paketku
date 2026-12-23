@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Paling dicari belum tentu paling dipakai",
+                    "value": "Share of search J&T turun saat volume paketnya naik",
                     "textStyle": {
                       "fontSize": "18pt",
                       "fontWeight": "bold",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Marketing · share of search lima merek (Google Trends) vs volume paket J&T",
+                    "value": "Marketing · share of search lima merek (Google Trends) dan volume paket J&T",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#9c9c9c"

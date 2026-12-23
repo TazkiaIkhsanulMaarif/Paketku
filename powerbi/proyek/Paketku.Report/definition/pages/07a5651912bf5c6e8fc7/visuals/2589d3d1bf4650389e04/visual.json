@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Puncak Lebaran 2026 terbaca 8 minggu sebelumnya",
+                    "value": "Puncak Lebaran 2026 terdeteksi 8 minggu sebelumnya",
                     "textStyle": {
                       "fontSize": "18pt",
                       "fontWeight": "bold",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Demand Planning · galat ramalan 5–8 minggu ke depan (WAPE); pilih model di kanan",
+                    "value": "Demand Planning · galat ramalan 5–8 minggu ke depan (WAPE)",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#9c9c9c"

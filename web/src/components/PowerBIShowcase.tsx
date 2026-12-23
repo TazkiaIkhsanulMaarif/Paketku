@@ -49,7 +49,7 @@ const PAGES: Page[] = [
   {
     id: "intel", name: "Intel", role: "Data Analyst",
     question: "Sinyal mana yang bisa dipercaya?",
-    stats: [{ v: "2 dari 4", l: "hipotesis lolos" }, { v: "11", l: "bulan rating janggal" }, { v: "≤ 1,17×", l: "lonjakan BPS" }],
+    stats: [{ v: "2 dari 4", l: "hipotesis lolos" }, { v: "11", l: "bulan anomali rating" }, { v: "≤ 1,17×", l: "lonjakan BPS" }],
     read: "2 dari 4 hipotesis tidak terbukti dan tetap ditampilkan.",
     craft: ["Hipotesis pra-registrasi"],
   },

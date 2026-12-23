@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Rasio biaya adalah asumsi. Satuan poin indeks minat, bukan paket. Cadangan +5% dipilih dari backtest, bukan hindsight.",
+                    "value": "Rasio biaya merupakan asumsi. Satuan: poin indeks minat, bukan jumlah paket. Cadangan +5% dipilih dari backtest 2024–25, bukan dari hasil uji. Penurunan 40% dihitung terhadap naive pada cadangan pilihan backtest-nya (−20%, biaya 190,0); tabel di kanan memakai cadangan yang sama untuk semua model.",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#9c9c9c"

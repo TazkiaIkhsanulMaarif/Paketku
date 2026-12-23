@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Biaya terendah (hindsight)'"
+                  "Value": "'Biaya minimum (hindsight)'"
                 }
               }
             }
