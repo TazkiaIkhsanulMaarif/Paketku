@@ -9,6 +9,7 @@ import {
   BIKE_JOB, HOUSES, KIOSK_CAGE, KIOSK_COUNTER, PICKUP_CAGE, PICKUP_COUNTER, VAN_BAY, WINDOW, bikeStop, doorOf, gateOf, sim, stepSim, windowZ,
 } from "./layout";
 import { DESKS } from "./buildings";
+import { UnitHit } from "./units";
 
 const Y = 0.09; // tinggi permukaan jalan/lantai tempat kendaraan berpijak
 
@@ -139,6 +140,7 @@ export function Trucks() {
       {[0, 1, 2].map((k) => (
         <group key={k} ref={(el) => { g.current[k] = el; }}>
           <TruckModel doors={doors[k]} k={k} />
+          <UnitHit id={`truk:${k}`} p={[0, 0.5, 0]} s={[2.3, 1.1, 0.9]} />
         </group>
       ))}
     </>
@@ -181,6 +183,7 @@ export function Van() {
   return (
     <>
       <group ref={g}>
+        <UnitHit id="van" p={[0, 0.4, 0]} s={[1.5, 0.9, 0.8]} />
         <BlobShadow s={[1.45, 0.75]} />
         {[0.42, -0.42].map((x) => [0.26, -0.26].map((z) => <Part key={`${x}${z}`} g={G.wheel} p={[x, 0.1, z]} s={[0.1, 0.1, 0.07]} c="#141618" />))}
         <Part p={[-0.12, 0.42, 0]} s={[1.05, 0.56, 0.58]} c={C.van} />
@@ -333,6 +336,7 @@ export function Bikes() {
         <group key={k}>
           <group ref={(el) => { g.current[k] = el; }}>
             <BikeModel boxRef={(el) => { extra.current[k] = el; }} />
+            <UnitHit id={`motor:${k}`} p={[0, 0.3, 0]} s={[0.75, 0.7, 0.5]} />
           </group>
           <Person rig={rigs[k]} shirt={k % 2 ? C.jacket : "#4a5866"} helmet />
         </group>
@@ -418,6 +422,7 @@ export function Forklift() {
   });
   return (
     <group ref={g}>
+      <UnitHit id="forklift" p={[0.05, 0.3, 0]} s={[0.9, 0.7, 0.5]} />
       <BlobShadow s={[0.7, 0.4]} />
       {[0.12, -0.14].map((x) => [0.13, -0.13].map((z) => <Part key={`${x}${z}`} g={G.wheel} p={[x, 0.06, z]} s={[0.06, 0.06, 0.04]} c="#141618" />))}
       <Part p={[-0.04, 0.15, 0]} s={[0.34, 0.14, 0.26]} c="#8a8f73" />

@@ -6,10 +6,12 @@ import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState }
 import * as THREE from "three";
 import { STATIONS } from "@/lib/stations";
 import { PER_LAYER, YARD_COLS, YARD_ROWS, boxesFor, capacityFor, missionYhat, useGame } from "@/lib/store";
-import { C, G, Part, mat, noRay } from "./world/kit";
+import { C, G, Part, ease, mat, noRay, seg } from "./world/kit";
 import { APRON, AISLE, ROAD, SLOT_X, VAN_BAY, slotZ } from "./world/layout";
 import { inset } from "@/lib/viewport";
 import { BUILDING, StationGroup } from "./world/buildings";
+import { UnitRing, unitPose, unitText } from "./world/units";
+import { cam, play, reducedMotion } from "@/lib/fx";
 import { Bikes, Complaints, Forklift, Pedestrians, Trucks, Van } from "./world/agents";
 
 /* Diorama senja. Aturan warna: oranye (#e76624) dan putih kapasitas HANYA untuk makna data
@@ -36,10 +38,17 @@ const base = { zoom: ZOOM };
  */
 const _v = new THREE.Vector3();
 function ClampPan() {
-  const controls = useThree((s) => s.controls) as unknown as { target: THREE.Vector3; minZoom: number } | null;
+  const controls = useThree((s) => s.controls) as unknown as (THREE.EventDispatcher<{ start: object }> & { target: THREE.Vector3; minZoom: number }) | null;
   const camera = useThree((s) => s.camera) as THREE.OrthographicCamera;
   const view = useRef({ x: 0, y: 0, w: 0, h: 0 });
   const refit = useRef(0);
+  // geser, cubit, atau roda tetikus mengambil alih gerakan kamera otomatis
+  useEffect(() => {
+    if (!controls) return;
+    const stop = () => { cam.goal = null; };
+    controls.addEventListener("start", stop);
+    return () => controls.removeEventListener("start", stop);
+  }, [controls]);
   useFrame((state, dt) => {
     // Geser proyeksi (bukan kamera) agar pusat dunia jatuh di tengah area yang tidak tertutup panel.
     const { width: w, height: h } = state.size;
@@ -65,15 +74,28 @@ function ClampPan() {
       camera.updateProjectionMatrix();
     }
     if (!controls) return;
+    const tg = controls.target;
+    _v.subVectors(tg, camera.position).normalize();
+    // geser layar menggerakkan target juga ke atas/bawah; ambil titik tanah yang terlihat di tengah layar
+    const k = -tg.y / _v.y;
+    let gx = tg.x + _v.x * k, gz = tg.z + _v.z * k;
+    if (cam.goal) {
+      const q = cam.goal === "home" ? { x: TARGET[0], z: TARGET[2], zoom: base.zoom } : cam.goal;
+      const e = reducedMotion() ? 1 : 1 - Math.exp(-Math.min(dt, 0.1) * 5);
+      const z = Math.max(base.zoom, q.zoom);
+      camera.zoom += (z - camera.zoom) * e;
+      const mx = (q.x - gx) * e, mz = (q.z - gz) * e;
+      tg.x += mx; tg.z += mz; camera.position.x += mx; camera.position.z += mz;
+      gx += mx; gz += mz;
+      if (Math.abs(z - camera.zoom) < 0.05 && Math.hypot(q.x - gx, q.z - gz) < 0.03) { camera.zoom = z; cam.goal = null; }
+      camera.updateProjectionMatrix();
+    }
+    const moved = camera.zoom > base.zoom * 1.04 || Math.hypot(gx - TARGET[0], gz - TARGET[2]) > 1;
+    if (moved !== useGame.getState().moved) useGame.getState().setMoved(moved);
     const u = Math.min(1, Math.max(0, (camera.zoom - base.zoom) / (MAX_ZOOM - base.zoom)));
     const lim = (c: number, a: number, b: number) => [c - SLACK + (a - c + SLACK) * u, c + SLACK + (b - c - SLACK) * u];
     const [x0, x1] = lim(TARGET[0], WORLD.x0, WORLD.x1);
     const [z0, z1] = lim(TARGET[2], WORLD.z0, WORLD.z1);
-    // geser layar menggerakkan target juga ke atas/bawah; ambil titik tanah yang terlihat di tengah layar
-    const tg = controls.target;
-    _v.subVectors(tg, camera.position).normalize();
-    const k = -tg.y / _v.y;
-    const gx = tg.x + _v.x * k, gz = tg.z + _v.z * k;
     const dx = Math.min(x1, Math.max(x0, gx)) - gx;
     const dz = Math.min(z1, Math.max(z0, gz)) - gz;
     if (dx || dz) { tg.x += dx; tg.z += dz; camera.position.x += dx; camera.position.z += dz; }
@@ -90,9 +112,11 @@ const YARD_Z = -7.3;
 const YARD_W = YARD_COLS * PITCH;
 const YARD_D = YARD_ROWS * PITCH;
 const YARD_ZC = YARD_Z + ((YARD_ROWS - 1) * PITCH) / 2;
+/** Tinggi bingkai kapasitas yang sedang tampil; bergerak halus menuju nilai minggu berjalan. */
+const yard = { capH: UNIT_H, target: UNIT_H, shadow: 0 };
 
 /** Titik jangkar label dalam koordinat dunia. Label sendiri dirender sebagai DOM di luar Canvas. */
-export function labelAnchors(buffer: number): Record<string, [number, number, number]> {
+export function labelAnchors(): Record<string, [number, number, number]> {
   const a: Record<string, [number, number, number]> = {};
   for (const s of STATIONS) {
     // label menara diletakkan di muka depan setengah tinggi agar tidak bertumpuk dengan label Loket Pickup di belakangnya
@@ -100,11 +124,7 @@ export function labelAnchors(buffer: number): Record<string, [number, number, nu
     const h = s.id === "permukiman" ? 2.2 : s.size[1];
     a[s.id] = [s.pos[0], h + 0.9, s.pos[2]];
   }
-  const g = useGame.getState();
-  const w = g.weeks[g.idx];
-  const b = g.mission === "off" ? buffer : g.missionBuffer;
-  const capH = (capacityFor(w, b, missionYhat(g, w)) / PER_LAYER) * UNIT_H;
-  a.capacity = [YARD_X - YARD_W / 2 - 0.3, 0.1 + capH, YARD_ZC];
+  a.capacity = [YARD_X - YARD_W / 2 - 0.3, 0.1 + yard.capH, YARD_ZC]; // ikut naik-turun bersama bingkainya
   return a;
 }
 
@@ -115,16 +135,23 @@ function LabelProjector() {
   const { camera, size } = useThree();
   const v = useMemo(() => new THREE.Vector3(), []);
   useFrame(() => {
-    const { buffer, selected } = useGame.getState();
-    const anchors = labelAnchors(buffer);
+    const { selected, hoverStation, hoverUnit, unit } = useGame.getState();
+    const anchors = labelAnchors();
+    const uid = hoverUnit ?? unit;
+    if (uid) { const p = unitPose(uid); anchors.unit = [p.x, uid.startsWith("truk") ? 1.5 : 1.1, p.z]; }
+    const rank = (id: string) => (id === "unit" ? 3 : id === hoverStation ? 2 : id === selected ? 1 : 0);
     const els = [...document.querySelectorAll<HTMLElement>("[data-anchor]")]
+      .map((el) => {
+        if (el.dataset.anchor === "unit" && uid) { const s = unitText(uid); if (el.textContent !== s) el.textContent = s; }
+        return el;
+      })
       .map((el) => ({ el, id: el.dataset.anchor!, w: el.offsetWidth, h: el.offsetHeight }))
-      // urutan prioritas: bangunan terpilih, lalu urutan DOM (label kapasitas paling akhir)
-      .sort((a, b) => Number(b.id === selected) - Number(a.id === selected));
+      // urutan prioritas: kendaraan, bangunan yang ditunjuk, bangunan terpilih, lalu urutan DOM (label kapasitas paling akhir)
+      .sort((a, b) => rank(b.id) - rank(a.id));
     const placed: [number, number, number, number][] = [];
     for (const { el, id, w, h } of els) {
       const p = anchors[id];
-      if (!p) continue;
+      if (!p) { el.style.visibility = "hidden"; continue; }
       v.set(p[0], p[1], p[2]).project(camera);
       let x = (v.x * 0.5 + 0.5) * size.width;
       // bangunan masih terlihat di dekat tepi: label ditahan di dalam area bebas agar tidak terpotong
@@ -153,8 +180,11 @@ function ShadowOnDemand() {
   const key = useGame((g) => `${g.idx}|${g.buffer}|${g.missionBuffer}|${g.mission}|${g.weeks.length}|${g.mode}`);
   const left = useRef(30);
   useEffect(() => { gl.shadowMap.autoUpdate = false; }, [gl]);
-  useEffect(() => { left.current = Math.max(left.current, 4); }, [key]);
-  useFrame(() => { if (left.current > 0) { gl.shadowMap.needsUpdate = true; left.current--; } });
+  useEffect(() => { left.current = Math.max(left.current, 1); }, [key]);
+  useFrame(() => {
+    if (yard.shadow > 0) { left.current = Math.max(left.current, yard.shadow); yard.shadow = 0; }
+    if (left.current > 0) { gl.shadowMap.needsUpdate = true; left.current--; }
+  });
   return null;
 }
 
@@ -280,6 +310,21 @@ const _m = new THREE.Matrix4();
 const _c = new THREE.Color();
 const _d = new THREE.Color(C.parcelDark);
 
+const DROP_S = 0.32; // lama satu palet jatuh
+/** Satu palet dengan empat karton (dua ukuran) di slot ke-k. dy = ketinggian di atas slot, sc = skala. */
+function placeUnit(b: THREE.InstancedMesh, x: THREE.InstancedMesh, x0: number, k: number, dy: number, sc: number) {
+  const layer = Math.floor(k / PER_LAYER), i = k % PER_LAYER;
+  const px = x0 + (i % YARD_COLS) * PITCH, pz = YARD_Z + Math.floor(i / YARD_COLS) * PITCH;
+  const y0 = 0.09 + layer * UNIT_H + dy;
+  _m.makeScale(UNIT * sc, 0.05 * sc, UNIT * sc).setPosition(px, y0 + 0.025, pz);
+  b.setMatrixAt(k, _m);
+  for (let j = 0; j < 4; j++) {
+    const dx = (j % 2 ? 0.12 : -0.12) * sc, dz = (j < 2 ? 0.12 : -0.12) * sc, hh = j === 3 ? 0.26 : 0.34;
+    _m.makeScale(0.22 * sc, hh * sc, 0.22 * sc).setPosition(px + dx, y0 + 0.05 + (hh * sc) / 2, pz + dz);
+    x.setMatrixAt(k * 4 + j, _m);
+  }
+}
+
 /**
  * Palet di halaman staging = rasio minat minggu ini × 24 (boxesFor). Palet di atas kapasitas
  * berwarna oranye; bingkai putih = kapasitas (cadangan di atas ramalan).
@@ -294,34 +339,51 @@ function ParcelYard() {
   const bases = useRef<THREE.InstancedMesh>(null);
   const boxes = useRef<THREE.InstancedMesh>(null);
   const x0 = YARD_X - ((YARD_COLS - 1) * PITCH) / 2;
+  const frame = useRef<THREE.Mesh>(null);
+  /** Perpindahan yang sedang berjalan: palet from..to jatuh ke tempatnya, atau menyusut bila berkurang. */
+  const move = useRef({ from: 0, to: 0, t: 9 });
 
   useLayoutEffect(() => {
     const b = bases.current, x = boxes.current;
     if (!b || !x) return;
-    for (let k = 0; k < n; k++) {
-      const layer = Math.floor(k / PER_LAYER), i = k % PER_LAYER;
-      const px = x0 + (i % YARD_COLS) * PITCH, pz = YARD_Z + Math.floor(i / YARD_COLS) * PITCH;
-      const y0 = 0.09 + layer * UNIT_H;
-      _m.makeScale(UNIT, 0.05, UNIT).setPosition(px, y0 + 0.025, pz);
-      b.setMatrixAt(k, _m);
-      // empat karton per palet, dua ukuran
+    const from = Math.min(MAX_UNITS, move.current.to), total = Math.max(n, from);
+    const still = reducedMotion() || from === n;
+    move.current = { from, to: n, t: still ? 9 : 0 };
+    for (let k = 0; k < total; k++) {
+      placeUnit(b, x, x0, k, 0, !still && k >= from ? 0 : 1);
+      if (k >= n) continue; // palet yang sedang pergi mempertahankan warna minggu sebelumnya
       _c.set(k >= cap ? C.overflow : C.parcel);
-      for (let j = 0; j < 4; j++) {
-        const dx = j % 2 ? 0.12 : -0.12, dz = j < 2 ? 0.12 : -0.12;
-        const hh = j === 3 ? 0.26 : 0.34;
-        _m.makeScale(0.22, hh, 0.22).setPosition(px + dx, y0 + 0.05 + hh / 2, pz + dz);
-        x.setMatrixAt(k * 4 + j, _m);
-        x.setColorAt(k * 4 + j, j === 1 && k < cap ? _d : _c);
-      }
+      for (let j = 0; j < 4; j++) x.setColorAt(k * 4 + j, j === 1 && k < cap ? _d : _c);
     }
-    b.count = n;
-    x.count = n * 4;
+    b.count = still ? n : total;
+    x.count = b.count * 4;
     b.instanceMatrix.needsUpdate = true;
     x.instanceMatrix.needsUpdate = true;
     if (x.instanceColor) x.instanceColor.needsUpdate = true;
   }, [n, cap, x0]);
 
-  const capH = (cap / PER_LAYER) * UNIT_H;
+  yard.target = (cap / PER_LAYER) * UNIT_H;
+  useFrame((_, dt) => {
+    // bingkai kapasitas
+    const gap = yard.target - yard.capH;
+    yard.capH = Math.abs(gap) < 0.002 || reducedMotion() ? yard.target : yard.capH + gap * (1 - Math.exp(-dt * 9));
+    if (frame.current) { frame.current.scale.y = Math.max(0.01, yard.capH); frame.current.position.y = 0.1 + yard.capH / 2; }
+    // palet datang dan pergi
+    const m = move.current, b = bases.current, x = boxes.current;
+    if (m.t > 5 || !b || !x) return;
+    m.t += Math.min(dt, 0.05);
+    const add = m.to > m.from, lo = Math.min(m.from, m.to), hi = Math.max(m.from, m.to);
+    const gapT = Math.min(0.035, 0.45 / (hi - lo));
+    for (let k = lo; k < hi; k++) {
+      const u = seg(m.t, (add ? k - lo : hi - 1 - k) * gapT, (add ? k - lo : hi - 1 - k) * gapT + DROP_S);
+      if (add) placeUnit(b, x, x0, k, (1 - u * u) * 1.1, u > 0 ? 1 : 0);
+      else placeUnit(b, x, x0, k, ease(u) * 0.5, 1 - ease(u));
+    }
+    b.instanceMatrix.needsUpdate = true;
+    x.instanceMatrix.needsUpdate = true;
+    if (m.t >= (hi - lo) * gapT + DROP_S) { m.t = 9; b.count = m.to; x.count = m.to * 4; yard.shadow = 1; }
+  });
+
   const fx0 = YARD_X - YARD_W / 2 - 0.3, fx1 = YARD_X + YARD_W / 2 + 0.3;
   const fz0 = YARD_Z - 0.6, fz1 = fz0 + YARD_D + 0.9;
   const fence = mat("#9aa1a7", 0, 0.25);
@@ -336,13 +398,23 @@ function ParcelYard() {
       <instancedMesh ref={boxes} args={[G.box, undefined, MAX_UNITS * 4]} castShadow raycast={noRay}>
         <meshStandardMaterial roughness={0.8} />
       </instancedMesh>
+      {/* halaman staging adalah data mode Logistik: klik membuka panelnya */}
+      <mesh geometry={G.box} position={[YARD_X, 0.5, YARD_ZC]} scale={[YARD_W + 0.6, 1, YARD_D + 0.6]} visible={false}
+            onPointerOver={(e) => { e.stopPropagation(); if (useGame.getState().mission === "off") document.body.style.cursor = "pointer"; }}
+            onPointerOut={() => { document.body.style.cursor = "auto"; }}
+            onClick={(e) => {
+              if (e.delta > 4) return;
+              e.stopPropagation();
+              const g = useGame.getState();
+              if (g.mission === "off") { g.setMode("logistik"); play("select"); }
+            }} />
       {/* pagar kawat tiga sisi, sisi selatan terbuka untuk forklift */}
       <Part p={[YARD_X, 0.35, fz0]} s={[fx1 - fx0, 0.5, 0.02]} m={fence} />
       <Part p={[fx0, 0.35, YARD_ZC]} s={[0.02, 0.5, fz1 - fz0]} m={fence} />
       <Part p={[fx1, 0.35, YARD_ZC]} s={[0.02, 0.5, fz1 - fz0]} m={fence} />
       {[fx0, fx1].map((x) => [fz0, YARD_ZC, fz1].map((z) => <Part key={`${x}${z}`} p={[x, 0.35, z]} s={[0.04, 0.52, 0.04]} c={C.steel} />))}
-      <mesh position={[YARD_X, 0.1 + capH / 2, YARD_ZC]} raycast={noRay}>
-        <boxGeometry args={[YARD_W + 0.2, capH, YARD_D + 0.2]} />
+      <mesh ref={frame} position={[YARD_X, 0.1, YARD_ZC]} raycast={noRay}>
+        <boxGeometry args={[YARD_W + 0.2, 1, YARD_D + 0.2]} />
         <meshBasicMaterial transparent opacity={0} depthWrite={false} />
         <Edges color={C.capacity} />
       </mesh>
@@ -393,6 +465,7 @@ export default function Scene() {
     <AdaptiveCanvas onPointerMissed={() => {
       // Klik di tanah kosong (bukan geser peta): tutup kartu info dan panel kiri. Selama misi panel tetap terbuka.
       select(null);
+      useGame.getState().setUnit(null);
       if (useGame.getState().mission === "off") useGame.getState().setPanelOpen(false);
     }}>
       <color attach="background" args={["#101214"]} />
@@ -426,6 +499,7 @@ export default function Scene() {
       <Pedestrians />
       <Forklift />
       <Complaints />
+      <UnitRing />
       <LabelProjector />
       <ShadowOnDemand />
     </AdaptiveCanvas>

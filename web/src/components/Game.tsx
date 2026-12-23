@@ -14,6 +14,9 @@ import IntelPanel from "./IntelPanel";
 import { COURIER_LABEL, PROBLEM_LABEL, STATION_STAGE, stageShares } from "@/lib/cx";
 import RadarPanel from "./RadarPanel";
 import SceneGate from "./SceneGate";
+import Hud from "./Hud";
+import { play } from "@/lib/fx";
+import { focusStation } from "@/lib/stations";
 
 const MODES = [
   { id: "radar", name: "Radar", role: "Demand Planning" },
@@ -42,13 +45,6 @@ export default function Game() {
   const missionPanel = mission === "decide" || mission === "run";
   const showPanel = panelOpen || missionPanel;
   const modeName = MODES.find((m) => m.id === mode)?.name ?? "";
-
-  // Esc juga menutup panel (aksesibilitas papan ketik)
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && !inMission) setPanelOpen(false); };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [inMission, setPanelOpen]);
 
   useEffect(() => {
     fetch("/data/weeks.json").then((r) => r.json()).then((d: { weeks: Week[] }) => setWeeks(d.weeks));
@@ -110,7 +106,7 @@ export default function Game() {
           </div>
           <button
             disabled={!analysis || !weeks.length}
-            onClick={() => (inMission ? setMission("off") : startMission())}
+            onClick={() => (inMission ? setMission("off") : (startMission(), play("start")))}
             className="panel pointer-events-auto order-2 whitespace-nowrap px-3 text-xs font-semibold sm:order-3"
             style={inMission ? undefined : { background: "var(--series-2)", borderColor: "var(--series-2)", color: "#000" }}
           >
@@ -123,7 +119,7 @@ export default function Game() {
                 disabled={!ready(m.id) || inMission}
                 aria-pressed={mode === m.id}
                 onClick={() => ready(m.id) && setMode(m.id)} // klik tab aktif juga membuka panel lagi
-                title={m.role}
+                title={`${m.role} · tombol ${MODES.indexOf(m) + 1}`}
                 className={`flex-1 whitespace-nowrap rounded-md px-2 py-1.5 text-xs disabled:opacity-40 sm:flex-none ${mode === m.id ? "bg-white font-medium text-black" : "hover:bg-white/10"}`}
               >
                 {m.name}
@@ -136,7 +132,15 @@ export default function Game() {
                 <button onClick={() => setAutoplay(!autoplay)} aria-label={autoplay ? "Jeda simulasi" : "Putar simulasi"}
                         className="grid h-8 w-8 place-items-center rounded-md border border-[var(--line)] hover:bg-white/10">{autoplay ? "❚❚" : "▶"}</button>
               )}
-              <Stat label="Waktu simulasi" value={sim.day} sub={`${sim.slot} · giliran ${half + 1}/14`} />
+              <div>
+                <Stat label="Waktu simulasi" value={sim.day} sub={`${sim.slot} · giliran ${half + 1}/14`} />
+                {/* satu ruas = satu giliran; penuh berarti minggu data berganti */}
+                <div className="mt-1 flex gap-px" aria-hidden>
+                  {Array.from({ length: 14 }, (_, k) => (
+                    <i key={k} className={`h-[3px] flex-1 rounded-sm transition-colors duration-300 ${k <= half ? "bg-[#8fb3d1]" : "bg-[var(--line)]"}`} />
+                  ))}
+                </div>
+              </div>
               <Stat className="hidden xl:block" label="Minggu data" value={fmtDate(cur.w)} sub={SEASON_LABEL[cur.s]} />
               <Stat
                 className="hidden xl:block"
@@ -159,7 +163,7 @@ export default function Game() {
           )}
           {showPanel && (
             <aside ref={sheetRef} key={mission === "off" ? "mode" : mission}
-                   className="panel pointer-events-auto absolute inset-x-0 bottom-0 flex max-h-[46dvh] flex-col text-xs lg:inset-x-auto lg:left-0 lg:top-0 lg:max-h-none lg:w-[420px]">
+                   className="panel fx-panel pointer-events-auto absolute inset-x-0 bottom-0 flex max-h-[46dvh] flex-col text-xs lg:inset-x-auto lg:left-0 lg:top-0 lg:max-h-none lg:w-[420px]">
               {!missionPanel && (
                 // kepala panel tidak ikut tergulung, sehingga isi memakai lebar penuh tanpa tertimpa tombol tutup
                 <div className="flex items-center justify-between gap-2 pl-3 pr-1.5 pt-1.5">
@@ -168,7 +172,7 @@ export default function Game() {
                           className="grid h-7 w-7 shrink-0 place-items-center rounded-md muted hover:bg-white/10 hover:text-white">✕</button>
                 </div>
               )}
-              <div className={`min-h-0 flex-1 overflow-y-auto px-3 pb-3 ${missionPanel ? "pt-3" : "pt-0.5"}`}>
+              <div key={mode} className={`fx-body min-h-0 flex-1 overflow-y-auto px-3 pb-3 ${missionPanel ? "pt-3" : "pt-0.5"}`}>
                 {missionPanel ? <MissionPanel />
                   : mode === "radar" ? <RadarPanel /> : mode === "suara" ? <SuaraPanel /> : mode === "pengaruh" ? <PengaruhPanel /> : mode === "intel" ? <IntelPanel /> : <LogistikPanel />}
                 {mode !== "pengaruh" && mode !== "intel" && (
@@ -180,6 +184,7 @@ export default function Game() {
               </div>
             </aside>
           )}
+          <Hud />
           <InfoCard />
         </div>
       </div>
@@ -192,6 +197,9 @@ export default function Game() {
 /** Label nama bangunan. Posisinya diperbarui tiap frame oleh LabelProjector di dalam Canvas. */
 function Labels() {
   const selected = useGame((g) => g.selected);
+  const select = useGame((g) => g.select);
+  const hover = useGame((g) => g.hoverStation);
+  const setHover = useGame((g) => g.setHoverStation);
   const mode = useGame((g) => g.mode);
   const analysis = useGame((g) => g.analysis);
   const cxCourier = useGame((g) => g.cxCourier);
@@ -201,18 +209,24 @@ function Labels() {
     return r ? ` · ${Math.round(r.share * 100)}%` : "";
   };
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+    <div className="pointer-events-none absolute inset-0 overflow-hidden">
       {STATIONS.map((s) => (
-        <div
+        <button
           key={s.id}
+          aria-pressed={selected === s.id}
+          onClick={(e) => { if (e.detail < 2) { select(selected === s.id ? null : s.id); play("select"); } }}
+          onDoubleClick={() => { select(s.id); focusStation(s); }}
+          onPointerEnter={() => setHover(s.id)}
+          onPointerLeave={() => setHover(null)}
           data-anchor={s.id}
           style={{ visibility: "hidden" }}
-          className={`absolute left-0 top-0 whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] ${selected === s.id ? "bg-white text-black" : "bg-black/60 text-white"}`}
+          className={`map-label pointer-events-auto absolute left-0 top-0 whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] ${selected === s.id ? "bg-white text-black" : hover === s.id ? "bg-black text-white ring-1 ring-[#8fb3d1]" : "bg-black/60 text-white"}`}
         >
           {s.name}{pct(s.id)}
-        </div>
+        </button>
       ))}
-      <div data-anchor="capacity" style={{ visibility: "hidden" }} className="absolute left-0 top-0 whitespace-nowrap pr-32 text-[10px]">
+      <div data-anchor="unit" aria-hidden style={{ visibility: "hidden" }} className="absolute left-0 top-0 z-[1] whitespace-nowrap rounded border border-[#8fb3d1]/60 bg-[#16202a] px-1.5 py-0.5 text-[11px] text-white" />
+      <div data-anchor="capacity" aria-hidden style={{ visibility: "hidden" }} className="absolute left-0 top-0 whitespace-nowrap pr-32 text-[10px]">
         <span className="rounded bg-black/70 px-1 py-0.5 text-white/90">batas kapasitas (simulasi)</span>
       </div>
     </div>
@@ -223,7 +237,7 @@ function Stat({ label, value, sub, className = "" }: { label: string; value: str
   return (
     <div className={className}>
       <div className="text-[11px] muted">{label}</div>
-      <div className="font-semibold">{value}</div>
+      <div key={value} className="fx-tick font-semibold">{value}</div>
       <div className="text-[11px] muted">{sub}</div>
     </div>
   );
@@ -247,7 +261,7 @@ function InfoCard() {
   const total = probs.reduce((t, [, v]) => t + v, 0);
   const quotes = analysis?.cx_kutipan.filter((q) => q.stage === stage) ?? [];
   return (
-    <aside className="panel pointer-events-auto absolute inset-x-0 bottom-0 z-10 max-h-[46dvh] shadow-2xl shadow-black/70 overflow-y-auto p-3 text-xs lg:inset-x-auto lg:bottom-auto lg:right-0 lg:top-0 lg:max-h-full lg:w-80" aria-live="polite">
+    <aside key={s.id} className="panel fx-card pointer-events-auto absolute inset-x-0 bottom-0 z-10 max-h-[46dvh] shadow-2xl shadow-black/70 overflow-y-auto p-3 text-xs lg:inset-x-auto lg:bottom-auto lg:right-0 lg:top-0 lg:max-h-full lg:w-80" aria-live="polite">
       <div className="flex items-start">
         <div>
           <div className="text-[11px] uppercase tracking-wide muted">Tahap pengiriman</div>
@@ -255,6 +269,7 @@ function InfoCard() {
         </div>
         <button onClick={() => select(null)} className="ml-auto muted hover:text-white" aria-label="Tutup">✕</button>
       </div>
+      <button onClick={() => focusStation(s)} className="mt-2 rounded-md border border-[var(--line)] px-2 py-1 hover:bg-white/10">Dekatkan kamera</button>
       <dl className="mt-2 space-y-1.5">
         <Row k="Tahap di klasifikasi keluhan" v={s.stage} />
         <Row k="Peran analis" v={s.role} />

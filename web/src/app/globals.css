@@ -21,3 +21,30 @@ body { font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif; ov
 /* Bilah gulir tipis dan senada panel; bilah bawaan Windows lebar dan terang. */
 * { scrollbar-width: thin; scrollbar-color: #4a4e52 transparent; }
 .muted { color: var(--text-secondary); }
+
+/* ---------------------------------------------------------------- umpan balik interaksi */
+button, a { transition: background-color .15s, border-color .15s, color .15s, scale .12s, opacity .15s; }
+button:not(:disabled) { cursor: pointer; }
+/* properti scale, bukan transform: label peta sudah memakai transform untuk posisinya */
+button:active:not(:disabled) { scale: .96; }
+:focus-visible { outline: 2px solid #8fb3d1; outline-offset: 2px; }
+.map-label { transition: background-color .15s, color .15s; }
+.kbd { display: inline-block; min-width: 1.5rem; padding: 0 .3rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; background: var(--surface-2); text-align: center; font: inherit; font-size: 11px; }
+.fx-panel { animation: fx-fade .18s ease-out; }
+.fx-body { animation: fx-slide .24s cubic-bezier(.2,.8,.3,1); }
+.fx-pop { animation: fx-pop .18s cubic-bezier(.2,.9,.3,1.2); }
+.fx-card { animation: fx-card .24s cubic-bezier(.2,.8,.3,1); }
+.fx-toast { animation: fx-toast 5s ease-out both; }
+.fx-tick { animation: fx-tick .5s ease-out; }
+.fx-row { animation: fx-rise .35s ease-out both; }
+[role="tabpanel"] { animation: fx-slide .2s ease-out; }
+@keyframes fx-fade { from { opacity: 0; } }
+@keyframes fx-slide { from { opacity: 0; transform: translateY(6px); } }
+@keyframes fx-pop { from { opacity: 0; scale: .94; } }
+@keyframes fx-card { from { opacity: 0; transform: translateX(12px); } }
+@keyframes fx-toast { 0% { opacity: 0; transform: translateY(8px); } 5%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes fx-tick { from { transform: translateY(-3px); opacity: .2; } }
+@keyframes fx-rise { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

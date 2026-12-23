@@ -4,6 +4,8 @@ export type Season = "lebaran" | "pasca_lebaran" | "1111" | "1212" | "normal";
 /** f = ramalan indeks yang disiapkan 5-8 minggu sebelumnya (hanya 2024-2026). */
 export type Week = { w: string; y: number; s: Season; wl: number; r: number; i: number; f?: number };
 export type StationId = "pickup" | "gudang" | "depot" | "permukiman" | "retur" | "cs";
+/** Kendaraan di dunia 3D (ilustrasi alur, bukan data). */
+export type UnitId = `truk:${number}` | `motor:${number}` | "van" | "forklift";
 export type Mode = "radar" | "logistik" | "suara" | "pengaruh" | "intel";
 export type Brand = "jnt" | "jne" | "sicepat" | "anteraja" | "pos";
 export type MissionPhase = "off" | "brief" | "decide" | "run" | "result";
@@ -70,6 +72,14 @@ type State = {
   setAutoplay: (a: boolean) => void;
   buffer: number; // cadangan kapasitas di atas ramalan (atau di atas minggu normal bila tak ada ramalan)
   selected: StationId | null;
+  hoverStation: StationId | null;
+  setHoverStation: (s: StationId | null) => void;
+  unit: UnitId | null;
+  setUnit: (u: UnitId | null) => void;
+  hoverUnit: UnitId | null;
+  setHoverUnit: (u: UnitId | null) => void;
+  moved: boolean; // kamera tidak lagi di tampilan awal
+  setMoved: (m: boolean) => void;
   mode: Mode;
   analysis: Analysis | null;
   costRatio: number; // asumsi biaya kekurangan : menganggur
@@ -106,6 +116,14 @@ export const useGame = create<State>((set, get) => ({
   setAutoplay: (autoplay) => set((s) => ({ autoplay, playing: autoplay && s.mission === "off" })),
   buffer: 0.05,
   selected: null,
+  hoverStation: null,
+  setHoverStation: (hoverStation) => set({ hoverStation }),
+  unit: null,
+  setUnit: (unit) => set({ unit }),
+  hoverUnit: null,
+  setHoverUnit: (hoverUnit) => set({ hoverUnit }),
+  moved: false,
+  setMoved: (moved) => set({ moved }),
   mode: "logistik",
   analysis: null,
   costRatio: 5,

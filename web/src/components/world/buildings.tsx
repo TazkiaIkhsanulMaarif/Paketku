@@ -1,12 +1,12 @@
 "use client";
 
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
-import { Edges } from "@react-three/drei";
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import * as THREE from "three";
-import type { Station } from "@/lib/stations";
+import { focusStation, type Station } from "@/lib/stations";
 import { STATION_STAGE, heatColor, stageShares } from "@/lib/cx";
 import { useGame, type StationId } from "@/lib/store";
+import { play, reducedMotion } from "@/lib/fx";
 import { C, G, Group, Part, clock, gableGeo, mat, noRay, seg, ease, weekRatio, isPlaying, type V3 } from "./kit";
 import { BAY, BIKE_JOB, DOCK_IN, DOCK_OUT, HOUSES, KIOSK_CAGE, PICKUP_CAGE, RACK_X, SLOT_X, WINDOW, doorOf, sim, slotZ, type House } from "./layout";
 
@@ -16,7 +16,17 @@ import { BAY, BIKE_JOB, DOCK_IN, DOCK_OUT, HOUSES, KIOSK_CAGE, PICKUP_CAGE, RACK
 export function StationGroup({ s, children }: { s: Station; children: (wall: string) => ReactNode }) {
   const selected = useGame((g) => g.selected === s.id);
   const select = useGame((g) => g.select);
-  const [hover, setHover] = useState(false);
+  const hover = useGame((g) => g.hoverStation === s.id);
+  const setHover = useGame((g) => g.setHoverStation);
+  const body = useRef<THREE.Group>(null);
+  const t = useRef(9);
+  useEffect(() => { if (selected && !reducedMotion()) t.current = 0; }, [selected]);
+  // pantulan kecil saat dipilih: bangunan memanjang lalu kembali ke tinggi semula
+  useFrame((_, dt) => {
+    if (t.current > 1 || !body.current) return;
+    t.current += dt;
+    body.current.scale.y = t.current > 1 ? 1 : 1 + 0.07 * Math.exp(-6 * t.current) * Math.sin(20 * t.current);
+  });
   const heat = useGame((g) => {
     if (g.mode !== "suara" || !g.analysis) return null;
     const { rows } = stageShares(g.analysis, g.cxCourier);
@@ -28,22 +38,45 @@ export function StationGroup({ s, children }: { s: Station; children: (wall: str
   return (
     <group
       position={[s.pos[0], 0, s.pos[2]]}
-      onClick={(e: ThreeEvent<MouseEvent>) => { e.stopPropagation(); select(selected ? null : s.id); }}
-      onPointerOver={(e: ThreeEvent<PointerEvent>) => { e.stopPropagation(); setHover(true); document.body.style.cursor = "pointer"; }}
-      onPointerOut={() => { setHover(false); document.body.style.cursor = "auto"; }}
+      onClick={(e: ThreeEvent<MouseEvent>) => {
+        e.stopPropagation();
+        if (e.delta > 4 || e.nativeEvent.detail > 1) return; // geser peta atau klik ganda, bukan pilihan
+        select(selected ? null : s.id);
+        play("select");
+      }}
+      onDoubleClick={(e: ThreeEvent<MouseEvent>) => { e.stopPropagation(); select(s.id); focusStation(s); }}
+      onPointerOver={(e: ThreeEvent<PointerEvent>) => { e.stopPropagation(); setHover(s.id); document.body.style.cursor = "pointer"; }}
+      onPointerOut={() => { if (useGame.getState().hoverStation === s.id) setHover(null); document.body.style.cursor = "auto"; }}
     >
       <mesh position={[0, 0.04, 0]} receiveShadow>
         <boxGeometry args={[w + 1, 0.08, d + 1]} />
         <meshStandardMaterial color={C.lot} roughness={1} />
       </mesh>
-      {selected && (
-        <mesh position={[0, 0.1, 0]} raycast={noRay}>
-          <boxGeometry args={[w + 1.2, 0.02, d + 1.2]} />
-          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
-          <Edges color={C.capacity} />
-        </mesh>
-      )}
-      {children(wall)}
+      {(selected || hover) && <Brackets w={w + 1.3} d={d + 1.3} strong={selected} />}
+      <group ref={body}>{children(wall)}</group>
+    </group>
+  );
+}
+
+/** Siku penanda di empat sudut kavling. Biru keabuan, karena putih dan oranye dipakai untuk data. */
+function Brackets({ w, d, strong }: { w: number; d: number; strong: boolean }) {
+  const g = useRef<THREE.Group>(null);
+  const t = useRef(0);
+  useFrame((_, dt) => {
+    if (!g.current) return;
+    t.current += dt;
+    const k = reducedMotion() ? 1 : 1 + 0.22 * Math.exp(-9 * t.current) + (strong ? 0.012 * Math.sin(t.current * 3.2) : 0);
+    g.current.scale.set(k, 1, k);
+  });
+  const L = Math.min(w, d) * 0.22, m = mat(strong ? "#8fb3d1" : "#66788a", strong ? 0.9 : 0.4);
+  return (
+    <group ref={g} position={[0, 0.115, 0]}>
+      {[-1, 1].map((sx) => [-1, 1].map((sz) => (
+        <group key={`${sx}${sz}`} position={[(sx * w) / 2, 0, (sz * d) / 2]}>
+          <Part p={[(-sx * L) / 2, 0, 0]} s={[L, 0.03, 0.09]} m={m} />
+          <Part p={[0, 0, (-sz * L) / 2]} s={[0.09, 0.03, L]} m={m} />
+        </group>
+      )))}
     </group>
   );
 }

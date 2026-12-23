@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { STAGES, STAGE_LABEL, stageShares, type Stage } from "@/lib/cx";
+import { play } from "@/lib/fx";
 import { fmtDate, fmtNum, fmtPct, useGame, type Analysis } from "@/lib/store";
 
 const RATIOS = [1, 2, 3, 5, 10];
@@ -21,9 +22,13 @@ export function useMissionClock() {
   const n = analysis?.mission_weeks.length ?? 11;
   useEffect(() => {
     if (mission !== "run") return;
+    // bunyi mengikuti hasil minggu yang baru terbuka: kurang atau cukup
+    const w = analysis?.mission_weeks[idx - o - 1];
+    if (w) play(w.y > w.yhat * (1 + useGame.getState().missionBuffer) ? "short" : "ok");
     const t = setTimeout(() => (idx >= o + n ? setMission("result") : setIdx(idx + 1)), idx === o ? 400 : 900);
     return () => clearTimeout(t);
-  }, [mission, idx, o, n, setIdx, setMission]);
+  }, [mission, idx, o, n, setIdx, setMission, analysis]);
+  useEffect(() => { if (mission === "result") play("result"); }, [mission]);
 }
 
 /* ------------------------------------------------------------------ brief & hasil (tengah layar) */
@@ -32,7 +37,7 @@ export function MissionOverlay() {
   if (mission !== "brief" && mission !== "result") return null;
   return (
     <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/55 p-4">
-      <div className="panel max-h-[90dvh] w-full max-w-[560px] overflow-y-auto p-4 text-sm sm:p-5" role="dialog" aria-modal="true"
+      <div key={mission} className="panel fx-pop max-h-[90dvh] w-full max-w-[560px] overflow-y-auto p-4 text-sm sm:p-5" role="dialog" aria-modal="true"
            aria-labelledby="mission-title">
         {mission === "brief" ? (
           <>
@@ -56,7 +61,7 @@ export function MissionOverlay() {
               dapat diukur dari data ini.
             </p>
             <div className="mt-4 flex gap-2">
-              <button className="rounded-md bg-white px-4 py-1.5 font-semibold text-black" onClick={() => setMission("decide")}>
+              <button autoFocus className="rounded-md bg-white px-4 py-1.5 font-semibold text-black" onClick={() => setMission("decide")}>
                 Mulai
               </button>
               <button className="rounded-md border border-[var(--line)] px-4 py-1.5" onClick={() => setMission("off")}>Batal</button>
@@ -118,8 +123,8 @@ function Result({ a, onReplay, onExit }: { a: Analysis; onReplay: () => void; on
           </tr>
         </thead>
         <tbody>
-          {plans.map((p) => (
-            <tr key={p.name} className={`border-t border-[var(--line)] ${p.name === "Rencana pemain" ? "bg-white/10" : ""}`}>
+          {plans.map((p, i) => (
+            <tr key={p.name} style={{ animationDelay: `${0.15 + (plans.length - 1 - i) * 0.35}s` }} className={`fx-row border-t border-[var(--line)] ${p.name === "Rencana pemain" ? "bg-white/10" : ""}`}>
               <td className="py-1.5">
                 <div className="font-medium">{p.name}{p.r && near(cost(p.r), best) ? " ★" : ""}</div>
                 <div className="muted">{p.desc}</div>
@@ -231,6 +236,7 @@ export function MissionPanel() {
   const shown = mw.slice(0, step);
   const runShort = shown.reduce((t, w) => t + Math.max(0, w.y - w.yhat * (1 + missionBuffer)), 0);
   const runIdle = shown.reduce((t, w) => t + Math.max(0, w.yhat * (1 + missionBuffer) - w.y), 0);
+  const isShort = (w: (typeof mw)[number]) => w.y > w.yhat * (1 + missionBuffer);
   const last = shown[shown.length - 1];
   return (
     <div className="space-y-3">
@@ -238,14 +244,21 @@ export function MissionPanel() {
         <div className="text-[11px] uppercase tracking-wide muted">Misi · waktu berjalan</div>
         <p className="mt-1">Minggu {step} dari {mw.length}{cur ? ` · ${fmtDate(cur.w)}` : ""}</p>
         <div className="mt-1 h-1.5 overflow-hidden rounded bg-[var(--surface-2)]">
-          <i className="block h-full bg-white transition-all" style={{ width: `${(step / mw.length) * 100}%` }} />
+          <i className="block h-full bg-white transition-all duration-700" style={{ width: `${(step / mw.length) * 100}%` }} />
+        </div>
+        {/* satu kotak per minggu: oranye = kekurangan kapasitas */}
+        <div className="mt-1.5 flex gap-1" role="img" aria-label={`${shown.filter(isShort).length} dari ${step} minggu kekurangan kapasitas`}>
+          {mw.map((w, i) => (
+            <i key={w.week_start} className={`h-3 flex-1 rounded-sm ${i < step ? "fx-pop" : ""}`}
+               style={{ background: i >= step ? "var(--surface-2)" : isShort(w) ? "var(--series-2)" : "#7d848a" }} />
+          ))}
         </div>
       </div>
       <MissionChart weeks={mw} revealed={step} buffer={missionBuffer} />
       {last && (
-        <div className="rounded-md bg-[var(--surface-2)] p-2">
+        <div key={last.week_start} className="fx-body rounded-md border-l-2 bg-[var(--surface-2)] p-2" style={{ borderColor: isShort(last) ? "var(--series-2)" : "#7d848a" }}>
           Aktual <b>{fmtNum(last.y, 0)}</b> vs kapasitas <b>{fmtNum(last.yhat * (1 + missionBuffer), 1)}</b> →{" "}
-          {last.y > last.yhat * (1 + missionBuffer) ? <b className="text-[var(--series-2)]">kurang</b> : "cukup"}
+          {isShort(last) ? <b className="text-[var(--series-2)]">kurang</b> : "cukup"}
           {last.weeks_to_lebaran === 0 && " · minggu Lebaran"}
         </div>
       )}
