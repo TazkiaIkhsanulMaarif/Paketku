@@ -1,14 +1,22 @@
-/** Tab temuan bernomor, sama di semua mode. Satu bagian tampil sekali waktu agar panel tidak perlu digulir jauh. */
+"use client";
+
+import { useRef } from "react";
+
+/** Tab temuan, sama di semua mode. Satu bagian tampil sekali waktu agar panel tidak perlu digulir jauh. Panah kiri/kanan berpindah tab. */
 export default function PanelTabs<T extends string>({ tabs, value, onChange, label }: {
   tabs: { id: T; label: string }[]; value: T; onChange: (t: T) => void; label: string;
 }) {
+  const box = useRef<HTMLDivElement>(null);
+  const move = (d: number) => {
+    const i = (tabs.findIndex((t) => t.id === value) + d + tabs.length) % tabs.length;
+    onChange(tabs[i].id);
+    (box.current?.children[i] as HTMLElement | undefined)?.focus();
+  };
   return (
-    <div className={`${tabs.length > 3 ? "grid grid-cols-2 gap-0.5 lg:flex" : "flex"} rounded-md border border-[var(--line)] p-0.5`} role="tablist" aria-label={label}>
-      {tabs.map((x, n) => (
-        <button key={x.id} role="tab" aria-selected={value === x.id} onClick={() => onChange(x.id)}
-                className={`flex-1 whitespace-nowrap rounded px-1.5 py-1 text-[11px] ${value === x.id ? "bg-white font-medium text-black" : "hover:bg-white/10"}`}>
-          <span className={value === x.id ? "" : "muted"}>{n + 1}</span> {x.label}
-        </button>
+    <div ref={box} className="tabs" role="tablist" aria-label={label}
+         onKeyDown={(e) => { if (e.key === "ArrowRight") move(1); if (e.key === "ArrowLeft") move(-1); }}>
+      {tabs.map((x) => (
+        <button key={x.id} role="tab" aria-selected={value === x.id} tabIndex={value === x.id ? 0 : -1} onClick={() => onChange(x.id)}>{x.label}</button>
       ))}
     </div>
   );

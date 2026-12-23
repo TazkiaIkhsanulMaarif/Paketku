@@ -287,7 +287,7 @@ function MissionChart({ weeks, revealed, buffer }: { weeks: Analysis["mission_we
   const h = hover != null ? weeks[hover] : null;
   return (
     <div>
-      <div className="mb-1 flex flex-wrap gap-3 text-[11px] muted">
+      <div className="mb-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] muted">
         <span className="flex items-center gap-1"><i className="inline-block w-4 border-t-2 border-dashed border-white/60" />Ramalan + rentang 80%</span>
         <span className="flex items-center gap-1"><i className="inline-block h-0.5 w-4 bg-white" />Kapasitas terpilih</span>
         <span className="flex items-center gap-1"><i className="inline-block h-0.5 w-4 bg-[var(--series-1)]" />Aktual 2026</span>

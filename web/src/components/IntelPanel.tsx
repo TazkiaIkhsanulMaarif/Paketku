@@ -4,6 +4,7 @@ import { useState } from "react";
 import { fmtNum, fmtPct, useGame, type Analysis } from "@/lib/store";
 import PanelIntro from "./PanelIntro";
 import PanelTabs from "./PanelTabs";
+import { PanelLayout } from "./ui";
 
 type Tab = "hipotesis" | "anomali" | "volume" | "sumber";
 const TABS: { id: Tab; label: string }[] = [
@@ -33,8 +34,7 @@ export default function IntelPanel() {
   const flagOthers = a.anomaly_monthly.filter((r) => r.courier !== "anteraja" && r.flag).length;
 
   return (
-    <div className="space-y-3">
-      <PanelIntro
+    <PanelLayout wide intro={<PanelIntro
         title="Hasil uji hipotesis dan keandalan sumber data"
         lede={<>
           Empat hipotesis beserta kriterianya ditetapkan sebelum analisis. {h.length - ok} di antaranya tidak terbukti dan tetap
@@ -47,22 +47,21 @@ export default function IntelPanel() {
           { k: "Lonjakan Lebaran", v: `${fmtNum(trMin, 1)}–${fmtNum(Math.max(...tb.map((r) => r.trends_lebaran)), 1)}×`, sub: `di Trends; kargo BPS maks ${fmtNum(bpsMax, 2)}×` },
           { k: "Anomali rating", v: `${flagged.length} bulan`, sub: `Anteraja; kurir lain ${flagOthers} bulan` },
         ]}
-      />
-      <PanelTabs label="Bagian Intel" value={tab} onChange={setTab} tabs={TABS} />
+      />} tabs={<PanelTabs label="Bagian Intel" value={tab} onChange={setTab} tabs={TABS} />}>
 
       {tab === "hipotesis" && (
-        <section className="space-y-2" role="tabpanel">
+        <section className="space-y-4" role="tabpanel">
           <p className="leading-relaxed">Kriteria ditetapkan sebelum data dianalisis. Hipotesis yang gagal tidak dihapus dan kriterianya tidak diubah.</p>
           {h.map((x) => (
-            <article key={x.id} className="rounded-md bg-[var(--surface-2)] p-2">
+            <article key={x.id} className="border-t border-[var(--line)] pt-2.5">
               <div className="flex items-start gap-2">
                 <span className="font-semibold">{x.id}</span>
-                <span className="flex-1 leading-snug">{x.hipotesis}</span>
+                <span className="flex-1 font-medium leading-snug">{x.hipotesis}</span>
                 <span className={`shrink-0 rounded border px-1.5 text-[11px] ${x.status === "didukung" ? "border-white text-white" : "border-[var(--line)] muted"}`}>
                   {STATUS[x.status].icon} {STATUS[x.status].label}
                 </span>
               </div>
-              <dl className="mt-1 space-y-0.5 text-[11px]">
+              <dl className="mt-1.5 space-y-1 pl-7 text-xs leading-relaxed">
                 <div><dt className="inline muted">Kriteria: </dt><dd className="inline">{x.kriteria}</dd></div>
                 <div><dt className="inline muted">Hasil: </dt><dd className="inline">{x.hasil}</dd></div>
                 <div className="muted">{x.catatan}</div>
@@ -73,7 +72,7 @@ export default function IntelPanel() {
       )}
 
       {tab === "anomali" && (
-        <section className="space-y-2" role="tabpanel">
+        <section className="space-y-4" role="tabpanel">
           <p className="leading-relaxed">
             Porsi ulasan positif Anteraja naik menjadi {fmtPct(Math.min(...flagged.map((r) => r.pos)), 0)}–{fmtPct(Math.max(...flagged.map((r) => r.pos)), 0)},
             sedangkan median normalnya {fmtPct(flagged[0]?.courier_median_pos ?? 0, 0)}. Pada Okt–Des 2025, hingga {fmtPct(Math.max(...flagged.map((r) => r.dup)), 0)} ulasan
@@ -88,7 +87,7 @@ export default function IntelPanel() {
       )}
 
       {tab === "volume" && (
-        <section className="space-y-2" role="tabpanel">
+        <section className="space-y-4" role="tabpanel">
           <p className="leading-relaxed">
             Setiap tahun, minat “cek resi” menjelang Lebaran naik {fmtNum(trMin, 2)}–{fmtNum(Math.max(...tb.map((r) => r.trends_lebaran)), 2)}×,
             sedangkan kargo udara BPS hanya {fmtNum(Math.min(...tb.map((r) => r.bps_pra_lebaran)), 2)}–{fmtNum(bpsMax, 2)}×. Trends digunakan
@@ -103,22 +102,22 @@ export default function IntelPanel() {
       )}
 
       {tab === "sumber" && (
-        <section className="space-y-2" role="tabpanel">
+        <section className="space-y-4" role="tabpanel">
           <p className="leading-relaxed">Setiap sumber hanya digunakan untuk pertanyaan yang sesuai dengan cakupannya.</p>
           {a.intel_sources.map((s) => (
-            <article key={s.sumber} className="rounded-md bg-[var(--surface-2)] px-2 py-1.5">
+            <article key={s.sumber} className="border-t border-[var(--line)] pt-2">
               <div className="flex items-baseline gap-2">
                 <span className="flex-1 font-medium">{s.sumber}</span>
                 <span className="shrink-0 text-[11px] muted">kepercayaan: <b className="text-white">{s.kepercayaan}</b></span>
               </div>
-              <div className="text-[11px] muted">{s.isi} · {s.n} · {s.cakupan}</div>
-              <div className="mt-0.5 text-[11px]">{s.dipakai}. <span className="muted">Batasan: {s.batasan}.</span></div>
+              <div className="text-xs muted">{s.isi} · {s.n} · {s.cakupan}</div>
+              <div className="mt-0.5 text-xs">{s.dipakai}. <span className="muted">Batasan: {s.batasan}.</span></div>
             </article>
           ))}
           <p className="leading-relaxed muted">Tingkat kepercayaan merupakan penilaian kualitatif atas kesesuaian sumber dengan pertanyaan, bukan skor statistik.</p>
         </section>
       )}
-    </div>
+    </PanelLayout>
   );
 }
 

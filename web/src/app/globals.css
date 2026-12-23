@@ -15,7 +15,7 @@
 }
 
 html, body { height: 100%; background: var(--surface-0); color: var(--text-primary); }
-body { font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+body { font-family: var(--font-plex), ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
 /* Tanpa backdrop-filter: blur di atas kanvas 3D yang terus bergerak berat untuk GPU laptop. */
 .panel { background: color-mix(in srgb, var(--surface-1) 95%, transparent); border: 1px solid var(--line); border-radius: 10px; }
 /* Bilah gulir tipis dan senada panel; bilah bawaan Windows lebar dan terang. */
@@ -47,4 +47,41 @@ button:active:not(:disabled) { scale: .96; }
 @keyframes fx-rise { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------------------------------------------------------------- komponen panel */
+.metrics { display: grid; border-block: 1px solid var(--line); padding-block: .6rem; font-variant-numeric: tabular-nums; }
+.metrics > div { padding-inline: .7rem; display: flex; flex-direction: column; }
+.metrics > div:first-child { padding-left: 0; }
+.metrics > div:last-child { padding-right: 0; }
+.metrics > div + div { border-left: 1px solid var(--line); }
+.metrics dt { margin-bottom: .15rem; }
+
+.chip { min-height: 26px; padding: 0 .55rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); font-size: 12px; }
+.chip:hover { border-color: #5b6064; }
+.chip[aria-checked="true"], .chip[aria-pressed="true"] { background: var(--text-primary); border-color: var(--text-primary); color: #000; }
+
+.tabs { display: flex; gap: 1.1rem; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+.tabs button { flex: none; margin-bottom: -1px; padding: .3rem 0 .45rem; border-bottom: 2px solid transparent; color: var(--text-secondary); }
+.tabs button:hover { color: var(--text-primary); }
+.tabs button[aria-selected="true"] { border-color: var(--text-primary); color: var(--text-primary); font-weight: 500; }
+.tabs button:focus-visible { outline-offset: -2px; }
+
+.notes summary { display: flex; align-items: center; gap: .4rem; min-height: 26px; width: fit-content; cursor: pointer; list-style: none; color: #b9bdc0; }
+.notes summary::-webkit-details-marker { display: none; }
+.notes summary::before { content: ""; width: 5px; height: 5px; margin-left: 2px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(-45deg); transition: transform .15s; }
+.notes[open] summary::before { transform: rotate(45deg); }
+.notes summary:hover { color: var(--text-primary); }
+
+table { font-variant-numeric: tabular-nums; }
+
+input[type="range"] { appearance: none; height: 22px; background: transparent; cursor: pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: #4a4e52; }
+input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: #4a4e52; }
+input[type="range"]::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; background: var(--text-primary); border: 3px solid var(--surface-1); box-shadow: 0 0 0 1px var(--text-primary); }
+input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--text-primary); border: 3px solid var(--surface-1); box-shadow: 0 0 0 1px var(--text-primary); }
+
+@media (pointer: coarse) {
+  .chip, .notes summary { min-height: 36px; }
+  .tabs button { padding-block: .6rem .7rem; }
 }

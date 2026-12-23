@@ -21,6 +21,7 @@ const SHORTCUTS: [string, string][] = [
 export default function Hud() {
   const moved = useGame((g) => g.moved);
   const mission = useGame((g) => g.mission);
+  const mode = useGame((g) => g.mode);
   const [sound, setSound] = useState(false);
   const [help, setHelp] = useState(false);
   const [hint, setHint] = useState(false);
@@ -126,8 +127,8 @@ export default function Hud() {
         </button>
         <button className={btn} onClick={() => setHelp((h) => !h)} aria-expanded={help} aria-label="Kontrol dan pintasan" title="Kontrol dan pintasan">?</button>
       </div>
-      {hint && !help && mission === "off" && (
-        <p className="panel fx-pop absolute left-0 top-0 max-w-[calc(100%-100px)] px-3 py-1.5 text-[11px] leading-snug muted lg:bottom-0 lg:left-[432px] lg:top-auto lg:max-w-none">
+      {hint && !help && mission === "off" && mode !== "pengaruh" && mode !== "intel" && (
+        <p className="panel fx-pop absolute left-0 top-0 max-w-[calc(100%-100px)] px-3 py-1.5 text-[11px] leading-snug muted lg:bottom-0 lg:left-[calc(var(--panel)+12px)] lg:top-auto lg:max-w-none">
           Klik bangunan atau kendaraan untuk rincian. Klik dua kali untuk mendekat.
         </p>
       )}
@@ -154,7 +155,7 @@ function WeekToast() {
     return () => clearTimeout(t);
   }, [note]);
   return (
-    <div role="status" className="absolute left-0 top-0 max-w-[calc(100%-96px)] lg:bottom-0 lg:left-[432px] lg:top-auto lg:max-w-none">
+    <div role="status" className="absolute left-0 top-0 max-w-[calc(100%-96px)] lg:bottom-0 lg:left-[calc(var(--panel)+12px)] lg:top-auto lg:max-w-none">
       {note && (
         <div key={note.key} className="panel fx-toast px-3 py-1.5 text-[11px] leading-snug">
           <div><b>Minggu data {fmtDate(note.date)}</b>{note.entered && <> · {SEASON_LABEL[note.season]}</>}</div>

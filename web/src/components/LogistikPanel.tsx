@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { boxesFor, capacityFor, fmtNum, useGame } from "@/lib/store";
+import { boxesFor, capacityFor, fmtDate, fmtNum, useGame } from "@/lib/store";
 import PanelIntro from "./PanelIntro";
 import PanelTabs from "./PanelTabs";
+import { Chips, Metrics, Notes, PanelLayout } from "./ui";
 
 const RATIOS = [1, 2, 3, 5, 10];
 const BMIN = -0.3, BMAX = 0.6;
@@ -32,8 +33,7 @@ export default function LogistikPanel() {
   const levelCheaper = !!(fromBt && lv && lv.biaya_2026 < fromBt.biaya_2026);
 
   return (
-    <div className="space-y-3">
-      {fromBt && nv && lv && (
+    <PanelLayout intro={fromBt && nv && lv && (
         <PanelIntro
           title={`Cadangan ${pctTxt(fromBt.buffer_dari_backtest)} di atas ramalan menurunkan biaya ${Math.round(saving * 100)}% dibandingkan naive`}
           lede={<>
@@ -47,40 +47,50 @@ export default function LogistikPanel() {
             { k: "Minggu kurang", v: `${fromBt.minggu_kurang_2026}/${fromBt.dari_minggu}`, sub: `optimum hindsight: ${fmtNum(fromBt.biaya_terbaik_2026_jika_tahu, 1)} di ${pctTxt(fromBt.buffer_terbaik_2026)}` },
           ]}
         />
-      )}
-      <PanelTabs label="Bagian Logistik" value={tab} onChange={setTab}
-                 tabs={[{ id: "atur", label: "Atur cadangan" }, { id: "kurva", label: "Kurva biaya" }]} />
+      )} tabs={<PanelTabs label="Bagian Logistik" value={tab} onChange={setTab}
+                 tabs={[{ id: "atur", label: "Atur cadangan" }, { id: "kurva", label: "Kurva biaya" }]} />}
+      note={<Notes title="Batasan satuan biaya"><p>
+        Satuan biaya adalah poin indeks minat “cek resi”, bukan jumlah paket, sehingga nilainya tidak dapat diterapkan langsung pada
+        operasional gudang. Yang dapat diterapkan adalah metode penentuan cadangannya.
+      </p></Notes>}>
 
       {tab === "atur" && (
-        <section className="space-y-3" role="tabpanel">
+        <section className="space-y-4" role="tabpanel">
       <div>
-        <label htmlFor="buffer" className="mt-1 block font-medium">
-          Cadangan kapasitas: {buffer >= 0 ? "+" : ""}{Math.round(buffer * 100)}% di atas ramalan
-        </label>
-        <input id="buffer" type="range" min={BMIN} max={BMAX} step={0.05} value={buffer}
-               onChange={(e) => setBuffer(Math.round(parseFloat(e.target.value) * 20) / 20)}
-               className="mt-1 w-full accent-white" />
-        <p className="muted">
-          Kapasitas ditetapkan 5–8 minggu sebelumnya.{" "}
-          {cur?.f == null && "Sebelum 2024 belum tersedia ramalan, sehingga batas dihitung dari minggu normal × (1 + cadangan)."}
-        </p>
+        <div className="flex items-baseline justify-between">
+          <label htmlFor="buffer" className="font-medium">Cadangan di atas ramalan</label>
+          <output htmlFor="buffer" className="text-lg font-semibold tabular-nums">{pctTxt(buffer)}</output>
+        </div>
+        <input id="buffer" type="range" min={BMIN} max={BMAX} step={0.05} value={buffer} aria-valuetext={pctTxt(buffer)}
+               onChange={(e) => setBuffer(Math.round(parseFloat(e.target.value) * 20) / 20)} className="block w-full" />
+        {/* skala: jempol geser 18 px, sehingga titik 0% dan 100% berjarak 9 px dari tepi */}
+        <div className="relative mx-[9px] h-4 text-[11px] tabular-nums muted">
+          {[BMIN, 0, 0.3, BMAX].map((b) => (
+            <span key={b} className="absolute -translate-x-1/2" style={{ left: `${((b - BMIN) / (BMAX - BMIN)) * 100}%` }}>{b ? pctTxt(b) : "0%"}</span>
+          ))}
+        </div>
+        {fromBt && (near(buffer, fromBt.buffer_dari_backtest)
+          ? <p className="mt-1.5 muted">Sama dengan pilihan backtest. Kapasitas ditetapkan 5–8 minggu sebelumnya.</p>
+          : <button className="chip mt-1.5" onClick={() => setBuffer(fromBt.buffer_dari_backtest)}>Kembali ke pilihan backtest ({pctTxt(fromBt.buffer_dari_backtest)})</button>)}
+        {cur?.f == null && <p className="mt-1 muted">Sebelum 2024 belum tersedia ramalan, sehingga batas dihitung dari minggu normal × (1 + cadangan).</p>}
       </div>
 
-      <div className="grid grid-cols-2 gap-2">
-        <Tile k="Muatan berlebih" v={`${Math.max(0, n - cap)}`} sub="palet di atas batas" />
-        <Tile k="Kapasitas menganggur" v={`${Math.max(0, cap - n)}`} sub="slot kosong" />
-      </div>
+      {cur && <LoadMeter n={n} cap={cap} date={cur.w} />}
 
       {at && (
-        <div className="grid grid-cols-3 gap-2">
-          <Tile k="Minggu kurang" v={`${at.weeks_short}/${at.weeks}`} />
-          <Tile k="Kekurangan" v={fmtNum(at.short, 1)} sub="poin indeks" />
-          <Tile k="Menganggur" v={fmtNum(at.idle, 1)} sub="poin indeks" />
+        <div>
+          <div className="mb-1.5 font-medium">{split === "uji_2026" ? "Seluruh data uji 2026" : "Seluruh backtest 2024–25"}</div>
+          <Metrics items={[
+            { k: "Minggu kurang", v: `${at.weeks_short}/${at.weeks}` },
+            { k: "Kekurangan", v: fmtNum(at.short, 1), sub: "poin indeks" },
+            { k: "Menganggur", v: fmtNum(at.idle, 1), sub: "poin indeks" },
+            { k: `Biaya ${costRatio}:1`, v: fmtNum(costRatio * at.short + at.idle, 1) },
+          ]} />
         </div>
       )}
       {at && opt && (
         <p className="leading-relaxed">
-          Biaya pada cadangan terpilih: <b>{fmtNum(costRatio * at.short + at.idle, 1)}</b>. Biaya minimum pada data ini:{" "}
+          Biaya minimum pada data ini:{" "}
           <b>{fmtNum(opt.cost, 1)}</b> pada cadangan {opt.best_buffer >= 0 ? "+" : ""}{Math.round(opt.best_buffer * 100)}%
           {split === "uji_2026" && fromBt && (
             <> (hindsight, hanya diketahui setelah 2026 berakhir). Cadangan hasil backtest {fromBt.buffer_dari_backtest >= 0 ? "+" : ""}
@@ -92,49 +102,42 @@ export default function LogistikPanel() {
       )}
 
       {tab === "kurva" && (
-        <section className="space-y-3" role="tabpanel">
-      <div className="flex items-center gap-2">
-        <span className="muted">Dinilai di</span>
-        {(["uji_2026", "backtest_2024_2025"] as const).map((s) => (
-          <button key={s} onClick={() => setSplit(s)} aria-pressed={split === s}
-                  className={`rounded-md border px-2 py-0.5 text-[11px] ${split === s ? "border-white bg-white text-black" : "border-[var(--line)] bg-[var(--surface-2)]"}`}>
-            {s === "uji_2026" ? "Uji 2026" : "Backtest 2024–25"}
-          </button>
-        ))}
-      </div>
+        <section className="space-y-4" role="tabpanel">
+      <Chips label="Data penilaian" value={split} onChange={setSplit}
+             options={[{ id: "uji_2026", label: "Uji 2026" }, { id: "backtest_2024_2025", label: "Backtest 2024–25" }]} />
 
       <CurveChart rows={rows} buffer={buffer} best={opt?.best_buffer} />
 
       <div>
-        <div className="flex items-center gap-1">
-          <span className="muted">Biaya kekurangan : menganggur (asumsi)</span>
-        </div>
-        <div className="mt-1 flex gap-1">
-          {RATIOS.map((r) => (
-            <button key={r} onClick={() => setCostRatio(r)} aria-pressed={costRatio === r}
-                    className={`rounded-md border px-2 py-0.5 text-[11px] ${costRatio === r ? "border-white bg-white text-black" : "border-[var(--line)] bg-[var(--surface-2)]"}`}>
-              {r} : 1
-            </button>
-          ))}
-        </div>
+        <div className="mb-1.5 font-medium">Biaya kekurangan : menganggur <span className="font-normal muted">(asumsi)</span></div>
+        <Chips label="Rasio biaya" value={costRatio} onChange={setCostRatio} options={RATIOS.map((r) => ({ id: r, label: `${r} : 1` }))} />
       </div>
 
         </section>
       )}
-      <p className="leading-relaxed muted">
-        Satuan biaya adalah poin indeks minat “cek resi”, <b className="text-white/90">bukan jumlah paket</b>, sehingga nilainya tidak
-        dapat diterapkan langsung pada operasional gudang. Yang dapat diterapkan adalah metode penentuan cadangannya.
-      </p>
-    </div>
+    </PanelLayout>
   );
 }
 
-function Tile({ k, v, sub }: { k: string; v: string; sub?: string }) {
+/** Muatan minggu berjalan terhadap kapasitas: batang = palet, garis putih = batas, oranye = bagian yang melebihi batas. */
+function LoadMeter({ n, cap, date }: { n: number; cap: number; date: string }) {
+  const max = Math.max(48, n, cap); // 48 palet = dua lapis = 2× minggu normal
+  const over = Math.max(0, n - cap), idle = Math.max(0, cap - n);
+  const pct = (v: number) => `${(v / max) * 100}%`;
   return (
-    <div className="rounded-md bg-[var(--surface-2)] p-2">
-      <div className="muted">{k}</div>
-      <div className="text-base font-semibold">{v}</div>
-      {sub && <div className="muted">{sub}</div>}
+    <div>
+      <div className="mb-1.5 flex items-baseline justify-between gap-2">
+        <span className="font-medium">Minggu {fmtDate(date)}</span>
+        <span className="muted">{n} palet dari kapasitas {cap}</span>
+      </div>
+      <div className="relative h-4" role="img" aria-label={`${n} palet dari kapasitas ${cap}`}>
+        <div className="absolute inset-0 overflow-hidden rounded bg-[var(--surface-2)]">
+          <i className="absolute inset-y-0 left-0 bg-[#9c8766] transition-[width] duration-500" style={{ width: pct(Math.min(n, cap)) }} />
+          {over > 0 && <i className="absolute inset-y-0 bg-[var(--series-2)] transition-[left,width] duration-500" style={{ left: pct(cap), width: pct(over) }} />}
+        </div>
+        <i className="absolute -inset-y-1 w-0.5 bg-[var(--text-primary)] transition-[left] duration-200" style={{ left: pct(cap) }} />
+      </div>
+      <p className="mt-1.5">{over > 0 ? <><b className="font-semibold">{over} palet</b> melebihi batas kapasitas.</> : idle > 0 ? <><b className="font-semibold">{idle} slot</b> kosong.</> : "Muatan tepat sama dengan kapasitas."}</p>
     </div>
   );
 }
@@ -152,7 +155,7 @@ function CurveChart({ rows, buffer, best }: {
   const h = hover != null ? rows[hover] : null;
   return (
     <div>
-      <div className="mb-1 flex flex-wrap gap-3 text-[11px] muted">
+      <div className="mb-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] muted">
         <span className="flex items-center gap-1"><i className="inline-block h-0.5 w-4 bg-[var(--series-2)]" />Kekurangan</span>
         <span className="flex items-center gap-1"><i className="inline-block h-0.5 w-4 bg-[var(--series-3)]" />Menganggur</span>
         <span className="flex items-center gap-1"><i className="inline-block w-4 border-t-2 border-dashed border-white/80" />Biaya terendah</span>

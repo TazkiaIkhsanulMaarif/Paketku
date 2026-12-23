@@ -15,6 +15,7 @@ import { COURIER_LABEL, PROBLEM_LABEL, STATION_STAGE, stageShares } from "@/lib/
 import RadarPanel from "./RadarPanel";
 import SceneGate from "./SceneGate";
 import Hud from "./Hud";
+import { Notes } from "./ui";
 import { play } from "@/lib/fx";
 import { focusStation } from "@/lib/stations";
 
@@ -44,6 +45,8 @@ export default function Game() {
   const inMission = mission !== "off";
   const missionPanel = mission === "decide" || mission === "run";
   const showPanel = panelOpen || missionPanel;
+  const noMap = (mode === "pengaruh" || mode === "intel") && !inMission; // mode tanpa peta: panel memakai dua kolom
+  const [tall, setTall] = useState(false); // lembar bawah di HP diperbesar
   const modeName = MODES.find((m) => m.id === mode)?.name ?? "";
 
   useEffect(() => {
@@ -70,8 +73,9 @@ export default function Game() {
       const a = sheetRef.current?.getBoundingClientRect();
       const side = window.innerWidth >= SIDE_PANEL_MIN;
       inset.top = h ? h.bottom : 0;
-      inset.left = a && side ? a.right : 0;
-      inset.bottom = a && !side ? window.innerHeight - a.top : 0;
+      // panel dua kolom (mode tanpa peta) tidak menggeser atau mengecilkan peta yang sedang diredupkan
+      inset.left = a && side ? Math.min(a.right, a.left + 420) : 0;
+      inset.bottom = a && !side ? Math.min(window.innerHeight - a.top, window.innerHeight * 0.47) : 0;
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -79,17 +83,17 @@ export default function Game() {
     if (sheetRef.current) ro.observe(sheetRef.current);
     window.addEventListener("resize", measure);
     return () => { ro.disconnect(); window.removeEventListener("resize", measure); };
-  }, [showPanel, mission, mode]);
+  }, [showPanel, mission, mode, tall]);
 
   const sim = cur ? simTime(cur.w, half) : null;
 
   return (
-    <main className="relative h-dvh w-screen">
+    <main className={`relative h-dvh w-screen ${!showPanel ? "[--panel:-12px]" : noMap ? "[--panel:420px] xl:[--panel:860px]" : "[--panel:420px]"}`}>
       <div className="absolute inset-0">
         <SceneGate />
       </div>
       <Labels />
-      {(mode === "pengaruh" || mode === "intel") && showPanel && !inMission && (
+      {noMap && showPanel && (
         // Data merek tidak punya tempat di rantai pengiriman: peta diredupkan selama panel terbuka. Klik di sini menutup panel.
         <div className="absolute inset-0 bg-[var(--surface-0)]/75" aria-hidden onClick={() => setPanelOpen(false)} />
       )}
@@ -110,7 +114,7 @@ export default function Game() {
             className="panel pointer-events-auto order-2 whitespace-nowrap px-3 text-xs font-semibold sm:order-3"
             style={inMission ? undefined : { background: "var(--series-2)", borderColor: "var(--series-2)", color: "#000" }}
           >
-            {inMission ? "✕ Keluar misi" : <>▶ Misi Lebaran<span className="hidden sm:inline"> 2026</span></>}
+            {inMission ? "✕ Keluar misi" : <>▶ Misi Lebaran<span className="hidden sm:inline xl:hidden min-[1400px]:inline"> 2026</span></>}
           </button>
           <nav className="panel pointer-events-auto order-3 flex w-full items-center gap-0.5 overflow-x-auto p-1 sm:order-2 sm:w-auto" aria-label="Mode">
             {MODES.map((m) => (
@@ -120,9 +124,10 @@ export default function Game() {
                 aria-pressed={mode === m.id}
                 onClick={() => ready(m.id) && setMode(m.id)} // klik tab aktif juga membuka panel lagi
                 title={`${m.role} · tombol ${MODES.indexOf(m) + 1}`}
-                className={`flex-1 whitespace-nowrap rounded-md px-2 py-1.5 text-xs disabled:opacity-40 sm:flex-none ${mode === m.id ? "bg-white font-medium text-black" : "hover:bg-white/10"}`}
+                className={`flex-1 whitespace-nowrap rounded-md px-2 py-1.5 text-left text-xs leading-tight disabled:opacity-40 sm:flex-none xl:px-2.5 ${mode === m.id ? "bg-[var(--text-primary)] text-black" : "hover:bg-white/10"}`}
               >
-                {m.name}
+                <span className="block text-center font-medium xl:text-left">{m.name}</span>
+                <span className={`hidden text-[11px] xl:block ${mode === m.id ? "text-black/65" : "muted"}`}>{m.role}</span>
               </button>
             ))}
           </nav>
@@ -163,23 +168,31 @@ export default function Game() {
           )}
           {showPanel && (
             <aside ref={sheetRef} key={mission === "off" ? "mode" : mission}
-                   className="panel fx-panel pointer-events-auto absolute inset-x-0 bottom-0 flex max-h-[46dvh] flex-col text-xs lg:inset-x-auto lg:left-0 lg:top-0 lg:max-h-none lg:w-[420px]">
+                   className={`panel fx-panel pointer-events-auto absolute inset-x-0 bottom-0 flex ${tall ? "z-[5] max-h-full" : "max-h-[46dvh]"} flex-col text-[13px] lg:inset-x-auto lg:left-0 lg:top-0 lg:max-h-none lg:w-[420px] ${noMap ? "xl:w-[860px]" : ""}`}>
               {!missionPanel && (
                 // kepala panel tidak ikut tergulung, sehingga isi memakai lebar penuh tanpa tertimpa tombol tutup
-                <div className="flex items-center justify-between gap-2 pl-3 pr-1.5 pt-1.5">
-                  <span className="text-[11px] uppercase tracking-wide muted">{modeName} · {MODES.find((m) => m.id === mode)?.role}</span>
+                <div className="flex items-center justify-between gap-2 pl-4 pr-1.5 pt-1.5">
+                  <span className="text-xs muted"><b className="font-medium text-white">{modeName}</b> · {MODES.find((m) => m.id === mode)?.role}</span>
+                  <button onClick={() => setTall((t) => !t)} aria-expanded={tall} className="ml-auto h-9 rounded-md px-2 text-xs muted hover:bg-white/10 hover:text-white lg:hidden">{tall ? "Perkecil" : "Perbesar"}</button>
                   <button onClick={() => setPanelOpen(false)} aria-label="Tutup panel"
-                          className="grid h-7 w-7 shrink-0 place-items-center rounded-md muted hover:bg-white/10 hover:text-white">✕</button>
+                          className="grid h-9 w-9 shrink-0 place-items-center rounded-md muted hover:bg-white/10 hover:text-white lg:h-7 lg:w-7">✕</button>
                 </div>
               )}
-              <div key={mode} className={`fx-body min-h-0 flex-1 overflow-y-auto px-3 pb-3 ${missionPanel ? "pt-3" : "pt-0.5"}`}>
+              <div key={mode} className={`fx-body min-h-0 flex-1 overflow-y-auto px-4 pb-4 ${missionPanel ? "pt-3" : "pt-1"}`}>
                 {missionPanel ? <MissionPanel />
                   : mode === "radar" ? <RadarPanel /> : mode === "suara" ? <SuaraPanel /> : mode === "pengaruh" ? <PengaruhPanel /> : mode === "intel" ? <IntelPanel /> : <LogistikPanel />}
-                {mode !== "pengaruh" && mode !== "intel" && (
-                  <p className="mt-3 border-t border-[var(--line)] pt-2 leading-relaxed muted">
-                    Jumlah palet di halaman staging (sebelah timur gudang) merepresentasikan rasio minat “cek resi” terhadap tren (Google Trends). 24 palet = minggu normal. Paket di jalur sortir, jumlah truk aktif (1–3), dan jumlah motor kurir aktif (2–8) mengikuti rasio yang sama; kendaraan yang tidak aktif parkir di pangkalan. Satu giliran = 12 jam; nilai-nilai ini hanya berubah saat minggu data berganti (setiap 14 giliran), karena sumber datanya mingguan.
-                    Nilai ini adalah <b className="text-white/90">indeks minat, bukan jumlah paket</b>.
-                  </p>
+                {!noMap && (
+                  <div className="mt-4 border-t border-[var(--line)] pt-2.5">
+                    <p className="leading-relaxed muted">Seluruh nilai adalah <b className="font-medium text-white">indeks minat, bukan jumlah paket</b>.</p>
+                    <Notes title="Cara membaca peta">
+                      <p>
+                        Jumlah palet di halaman staging (sebelah timur gudang) merepresentasikan rasio minat “cek resi” terhadap tren (Google Trends).
+                        24 palet = minggu normal. Paket di jalur sortir, jumlah truk aktif (1–3), dan jumlah motor kurir aktif (2–8) mengikuti rasio
+                        yang sama; kendaraan yang tidak aktif parkir di pangkalan.
+                      </p>
+                      <p>Satu giliran = 12 jam. Nilai hanya berubah saat minggu data berganti (setiap 14 giliran), karena sumber datanya mingguan.</p>
+                    </Notes>
+                  </div>
                 )}
               </div>
             </aside>

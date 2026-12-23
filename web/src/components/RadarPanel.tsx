@@ -4,6 +4,7 @@ import { useState } from "react";
 import { fmtDate, fmtNum, fmtPct, useGame, type MissionRow } from "@/lib/store";
 import PanelIntro from "./PanelIntro";
 import PanelTabs from "./PanelTabs";
+import { Chips, Metrics, Notes, PanelLayout } from "./ui";
 
 const ORDER = ["naive_musiman", "naive_lebaran", "regresi_level", "arimax_hariraya", "regresi_hariraya"];
 
@@ -21,12 +22,16 @@ export default function RadarPanel() {
   const ms = a.mission_summary.find((s) => s.model === model);
   const best = "regresi_hariraya", base = "naive_musiman", ctrl = "regresi_level";
   const u = (id: string) => get("uji_2026", id), b = (id: string) => get("backtest_2024_2025", id);
+  // sel tabel; galat terendah per kolom ditebalkan
+  const low = (split: string, k: "WAPE" | "WAPE_lebaran", v?: number | null) => {
+    const min = Math.min(...ORDER.map((id) => get(split, id)?.[k] ?? Infinity));
+    return `pl-3 text-right ${v != null && v === min ? "font-semibold" : "text-[#b9bdc0]"}`;
+  };
   const lift = a.h1_peak_lift[a.h1_peak_lift.length - 1];
   const btLebBetter = (b(best)?.WAPE_lebaran ?? 1) < (b(ctrl)?.WAPE_lebaran ?? 0);
 
   return (
-    <div className="space-y-3">
-      <PanelIntro
+    <PanelLayout intro={<PanelIntro
         title="Puncak Lebaran 2026 terdeteksi 8 minggu sebelumnya"
         lede={<>
           Model regresi dengan variabel hari raya menghasilkan WAPE {fmtPct(u(best)?.WAPE ?? 0)} pada data uji 2026, dibandingkan
@@ -39,52 +44,39 @@ export default function RadarPanel() {
           { k: "WAPE backtest", v: fmtPct(b(best)?.WAPE ?? 0), sub: `2024–25; naive ${fmtPct(b(base)?.WAPE ?? 0)}` },
           { k: `Puncak Lebaran ${lift.year}`, v: `${fmtNum(lift.lift_lebaran, 1)}×`, sub: "minat “cek resi” terhadap minggu normal" },
         ]}
-      />
-      <PanelTabs label="Bagian Radar" value={tab} onChange={setTab}
-                 tabs={[{ id: "coba", label: "Simulasi ramalan 2026" }, { id: "banding", label: "Perbandingan model" }]} />
+      />} tabs={<PanelTabs label="Bagian Radar" value={tab} onChange={setTab}
+                 tabs={[{ id: "coba", label: "Simulasi ramalan 2026" }, { id: "banding", label: "Perbandingan model" }]} />}>
 
       {tab === "coba" && (
-        <section className="space-y-3" role="tabpanel">
+        <section className="space-y-4" role="tabpanel">
       <p className="leading-relaxed">
         Titik asal ramalan: <b>18 Jan 2026</b>, 8 minggu sebelum Lebaran. Pilih model untuk membandingkan hasil ramalan dengan data aktual.
       </p>
 
-      <div className="flex flex-wrap gap-1" role="radiogroup" aria-label="Model ramalan">
-        {ORDER.map((id) => (
-          <button
-            key={id}
-            role="radio"
-            aria-checked={model === id}
-            onClick={() => setModel(id)}
-            className={`rounded-md border px-2 py-1 text-[11px] ${model === id ? "border-white bg-white text-black" : "border-[var(--line)] bg-[var(--surface-2)] hover:bg-white/10"}`}
-          >
-            {label(id)}
-          </button>
-        ))}
-      </div>
+      <Chips label="Model ramalan" value={model} onChange={setModel} options={ORDER.map((id) => ({ id, label: label(id) }))} />
 
       <MissionChart rows={mission} />
       {ms && (
-        <div className="grid grid-cols-2 gap-2">
-          <Tile k="WAPE simulasi" v={fmtPct(ms.WAPE)} />
-          <Tile k="Cakupan interval 80%" v={`${Math.round(ms.cakupan80 * ms.n_minggu)} dari ${ms.n_minggu} minggu`} />
-        </div>
+        <Metrics items={[
+          { k: "WAPE simulasi", v: fmtPct(ms.WAPE) },
+          { k: "Aktual di dalam rentang 80%", v: `${Math.round(ms.cakupan80 * ms.n_minggu)} dari ${ms.n_minggu} minggu` },
+        ]} />
       )}
 
         </section>
       )}
 
       {tab === "banding" && (
-        <section className="space-y-3" role="tabpanel">
+        <section className="space-y-4" role="tabpanel">
       <div>
         <div className="mb-1 font-medium">WAPE horizon 5–8 minggu <span className="muted font-normal">(backtest = 2024–25)</span></div>
-        <table className="w-full text-[11px]">
+        <table className="w-full text-xs">
           <thead className="muted">
             <tr>
               <th className="py-1 text-left font-normal">Model</th>
-              <th className="text-right font-normal">Backtest</th>
-              <th className="text-right font-normal">Uji 2026</th>
-              <th className="text-right font-normal">Lebaran 2026</th>
+              <th className="pl-3 text-right font-normal">Backtest</th>
+              <th className="pl-3 text-right font-normal">Uji 2026</th>
+              <th className="pl-3 text-right font-normal">Lebaran 2026</th>
             </tr>
           </thead>
           <tbody>
@@ -93,33 +85,25 @@ export default function RadarPanel() {
               const u = get("uji_2026", id);
               return (
                 <tr key={id} className={`border-t border-[var(--line)] ${id === model ? "bg-white/10" : ""}`}>
-                  <td className="py-1 pr-1">{label(id)}</td>
-                  <td className="text-right">{b ? fmtPct(b.WAPE) : "–"}</td>
-                  <td className="text-right">{u ? fmtPct(u.WAPE) : "–"}</td>
-                  <td className="text-right">{u?.WAPE_lebaran != null ? fmtPct(u.WAPE_lebaran) : "–"}</td>
+                  <td className="py-1.5 pr-1">{label(id)}</td>
+                  <td className={low("backtest_2024_2025", "WAPE", b?.WAPE)}>{b ? fmtPct(b.WAPE) : "–"}</td>
+                  <td className={low("uji_2026", "WAPE", u?.WAPE)}>{u ? fmtPct(u.WAPE) : "–"}</td>
+                  <td className={low("uji_2026", "WAPE_lebaran", u?.WAPE_lebaran)}>{u?.WAPE_lebaran != null ? fmtPct(u.WAPE_lebaran) : "–"}</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
+        <p className="mt-1.5 muted">Angka tebal = galat terendah di kolomnya.</p>
       </div>
-      <p className="leading-relaxed muted">
+      <Notes title="Mengapa naive musiman tertinggal"><p>
         Naive musiman tertinggal jauh karena minat “cek resi” menurun setiap tahun, sehingga ramalannya bias ke atas.
         Pembanding yang setara adalah <i>regresi level saja</i>. Variabel Lebaran memberi perbaikan pada 2026, tetapi tidak pada
         backtest, dan satu Lebaran tetap merupakan satu kejadian.
-      </p>
+      </p></Notes>
         </section>
       )}
-    </div>
-  );
-}
-
-function Tile({ k, v }: { k: string; v: string }) {
-  return (
-    <div className="rounded-md bg-[var(--surface-2)] p-2">
-      <div className="muted">{k}</div>
-      <div className="text-base font-semibold">{v}</div>
-    </div>
+    </PanelLayout>
   );
 }
 
@@ -139,7 +123,7 @@ function MissionChart({ rows }: { rows: MissionRow[] }) {
 
   return (
     <div>
-      <div className="mb-1 flex flex-wrap gap-3 text-[11px] muted">
+      <div className="mb-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] muted">
         <span className="flex items-center gap-1"><i className="inline-block h-0.5 w-4 bg-[var(--series-1)]" />Aktual</span>
         <span className="flex items-center gap-1"><i className="inline-block w-4 border-t-2 border-dashed border-white/80" />Ramalan</span>
         <span className="flex items-center gap-1"><i className="inline-block h-3 w-3 rounded-sm bg-white/15" />Rentang 80%</span>

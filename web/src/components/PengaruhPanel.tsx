@@ -4,6 +4,7 @@ import { useState } from "react";
 import { BRANDS, BRAND_LABEL, sosAt } from "@/lib/marketing";
 import PanelIntro from "./PanelIntro";
 import PanelTabs from "./PanelTabs";
+import { Chips, Notes, PanelLayout } from "./ui";
 import { fmtDate, fmtNum, fmtPct, useGame, type Analysis, type Brand } from "@/lib/store";
 
 const FOCUS = "#efefef";
@@ -43,8 +44,7 @@ export default function PengaruhPanel() {
   const robust = yr4.every((r, i) => order4(r) === order4(yr[i]));
 
   return (
-    <div className="space-y-3">
-      <PanelIntro
+    <PanelLayout wide intro={<PanelIntro
         title="Share of search J&T turun saat volume paketnya naik"
         lede="Share of search umum dipakai sebagai proksi pangsa pasar. Pada kurir, proksi ini tidak konsisten. Porsi pencarian J&T menurun, sementara volume paketnya meningkat."
         tiles={[
@@ -52,34 +52,22 @@ export default function PengaruhPanel() {
           { k: `J&T ${vol[0].year}–${vol[vol.length - 1].year}`, v: `${fmtNum(volX, 1)}×`, sub: `volume paket; pencarian ${fmtNum(jntSosX, 2)}×` },
           { k: "Lebaran vs kampanye", v: `${fmtNum(Math.max(...leb), 1)}×`, sub: `puncak Lebaran; 11.11/12.12 maksimal ${fmtNum(Math.max(...camp), 1)}×` },
         ]}
-      />
-
-      <PanelTabs label="Temuan" value={tab} onChange={setTab} tabs={TABS} />
+      />} tabs={<PanelTabs label="Temuan" value={tab} onChange={setTab} tabs={TABS} />}
+      note={<Notes><p>
+        Mode ini tidak menggunakan peta karena data merek tidak terkait dengan tahap pengiriman tertentu. Data merek Google Trends
+        baru diambil {a.trends_brand_runs} kali, sehingga nilainya dapat sedikit bergeser pada pengambilan ulang.
+      </p></Notes>}>
 
       {tab === "porsi" && (
-        <section className="space-y-2" role="tabpanel">
+        <section className="space-y-4" role="tabpanel">
           <p className="leading-relaxed">
             {BRAND_LABEL[leader]} mendominasi pencarian ({fmtPct(first[leader], 0)} → {fmtPct(last[leader], 0)}). Merek dengan porsi menurun sejak {first.year}:{" "}
             {BRANDS.filter((b) => last[b] < first[b]).map((b) => BRAND_LABEL[b]).join(", ")}.
           </p>
-          <div className="flex flex-wrap gap-1" role="radiogroup" aria-label="Sorot merek">
-            {BRANDS.map((b) => (
-              <button key={b} role="radio" aria-checked={brand === b} onClick={() => setBrand(b)}
-                      className={`rounded-md border px-2 py-0.5 text-[11px] ${brand === b ? "border-white bg-white text-black" : "border-[var(--line)] bg-[var(--surface-2)] hover:bg-white/10"}`}>
-                {BRAND_LABEL[b]}
-              </button>
-            ))}
-          </div>
-          <div className="flex items-center">
+          <Chips label="Sorot merek" value={brand} onChange={setBrand} options={BRANDS.map((b) => ({ id: b, label: BRAND_LABEL[b] }))} />
+          <div className="flex items-center justify-between pt-1">
             <span className="font-medium">Porsi per tahun</span>
-            <span className="ml-auto flex gap-1 text-[11px]" role="radiogroup" aria-label="Cakupan merek">
-              {[false, true].map((v) => (
-                <button key={String(v)} role="radio" aria-checked={noPos === v} onClick={() => setNoPos(v)}
-                        className={`rounded border px-1.5 ${noPos === v ? "border-white bg-white text-black" : "border-[var(--line)]"}`}>
-                  {v ? "Tanpa Pos" : "5 merek"}
-                </button>
-              ))}
-            </span>
+            <Chips label="Cakupan merek" value={noPos} onChange={setNoPos} options={[{ id: false, label: "5 merek" }, { id: true, label: "Tanpa Pos" }]} />
           </div>
           <SosChart rows={noPos ? (yr4 as unknown as Analysis["share_of_search_yearly"]) : yr}
                     brands={noPos ? BRANDS.filter((b) => b !== "pos") : BRANDS} focus={brand} curYear={curYear} />
@@ -100,7 +88,7 @@ export default function PengaruhPanel() {
       )}
 
       {tab === "dipakai" && (
-        <section className="space-y-2" role="tabpanel">
+        <section className="space-y-4" role="tabpanel">
           <p className="leading-relaxed">
             Share of search J&T turun menjadi {fmtNum(jntSosX, 2)}× nilai {vol[0].year}, sementara volume paketnya naik {fmtNum(volX, 1)}×
             ({vol[0].year}→{vol[vol.length - 1].year}). <b>Untuk J&T, share of search tidak dapat digunakan sebagai proksi pangsa pasar.</b>
@@ -114,7 +102,7 @@ export default function PengaruhPanel() {
       )}
 
       {tab === "kepuasan" && (
-        <section className="space-y-2" role="tabpanel">
+        <section className="space-y-4" role="tabpanel">
           <p className="leading-relaxed">
             {BRAND_LABEL[topSos.courier]} memiliki share of search tertinggi, tetapi {fmtPct(topSos.pct_negatif, 0)} ulasannya negatif.{" "}
             Porsi ulasan negatif terendah ada pada {BRAND_LABEL[lowNeg.courier]} ({fmtPct(lowNeg.pct_negatif, 0)}).
@@ -125,12 +113,13 @@ export default function PengaruhPanel() {
       )}
 
       {tab === "kampanye" && (
-        <section className="space-y-2" role="tabpanel">
+        <section className="space-y-4" role="tabpanel">
           <p className="leading-relaxed">
             11.11 dan 12.12 menaikkan minat “cek resi” {fmtNum(Math.min(...camp), 2)}–{fmtNum(Math.max(...camp), 2)}×, sedangkan Lebaran
             {" "}{fmtNum(Math.min(...leb), 2)}–{fmtNum(Math.max(...leb), 2)}×. <b>Lebaran merupakan momen komunikasi dengan dampak terbesar.</b>
           </p>
-          <table className="w-full text-[11px]">
+          <LiftChart rows={a.h1_peak_lift} curYear={curYear} />
+          <table className="w-full text-xs">
             <thead className="muted">
               <tr><th className="py-1 text-left font-normal">Tahun</th><th className="text-right font-normal">Lebaran</th>
                 <th className="text-right font-normal">11.11</th><th className="text-right font-normal">12.12</th></tr>
@@ -138,7 +127,7 @@ export default function PengaruhPanel() {
             <tbody>
               {a.h1_peak_lift.map((r) => (
                 <tr key={r.year} className={`border-t border-[var(--line)] ${r.year === curYear ? "bg-white/10" : ""}`}>
-                  <td className="py-1">{r.year}</td>
+                  <td className="py-1.5">{r.year}</td>
                   <td className="text-right font-semibold">{fmtNum(r.lift_lebaran, 2)}×</td>
                   <td className="text-right">{fmtNum(r.lift_1111, 2)}×</td>
                   <td className="text-right">{fmtNum(r.lift_1212, 2)}×</td>
@@ -150,10 +139,43 @@ export default function PengaruhPanel() {
         </section>
       )}
 
-      <p className="border-t border-[var(--line)] pt-2 leading-relaxed muted">
-        Mode ini tidak menggunakan peta karena data merek tidak terkait dengan tahap pengiriman tertentu. Data merek Google Trends
-        baru diambil {a.trends_brand_runs} kali, sehingga nilainya dapat sedikit bergeser pada pengambilan ulang.
-      </p>
+    </PanelLayout>
+  );
+}
+
+/* --------------------------------------------------------------- puncak Lebaran vs kampanye per tahun */
+function LiftChart({ rows, curYear }: { rows: Analysis["h1_peak_lift"]; curYear: number }) {
+  const W = 376, rowH = 26, P = { l: 40, r: 34, t: 4, b: 18 };
+  const H = P.t + rows.length * rowH + P.b;
+  const x = (v: number) => P.l + ((v - 0.9) / 1.3) * (W - P.l - P.r);
+  return (
+    <div>
+      <div className="mb-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] muted">
+        <span className="flex items-center gap-1"><i className="inline-block h-2.5 w-2.5 rounded-full bg-[var(--series-2)]" />Lebaran</span>
+        <span className="flex items-center gap-1"><i className="inline-block h-2.5 w-2.5 rounded-full bg-[var(--series-3)]" />12.12</span>
+        <span className="flex items-center gap-1"><i className="inline-block h-2.5 w-2.5 rounded-full border-2 border-[var(--series-3)]" />11.11</span>
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: W }} role="img" aria-label="Kenaikan minat cek resi saat Lebaran, 11.11, dan 12.12 per tahun; angkanya ada di tabel">
+        {[1, 1.5, 2].map((t) => (
+          <g key={t}>
+            <line x1={x(t)} x2={x(t)} y1={P.t} y2={H - P.b} stroke="var(--line)" />
+            <text x={x(t)} y={H - 4} fontSize={9} textAnchor="middle" fill="var(--text-secondary)">{t === 1 ? "normal" : `${fmtNum(t, 1)}×`}</text>
+          </g>
+        ))}
+        {rows.map((r, i) => {
+          const cy = P.t + i * rowH + rowH / 2;
+          return (
+            <g key={r.year}>
+              <text x={P.l - 8} y={cy + 3} fontSize={10} textAnchor="end" fill={r.year === curYear ? "var(--text-primary)" : "var(--text-secondary)"}>{r.year}</text>
+              <line x1={x(Math.min(r.lift_1111, r.lift_1212))} x2={x(r.lift_lebaran)} y1={cy} y2={cy} stroke="#4a4e52" strokeWidth={1.5} />
+              <circle cx={x(r.lift_1111)} cy={cy} r={4} fill="var(--surface-1)" stroke="var(--series-3)" strokeWidth={2} />
+              <circle cx={x(r.lift_1212)} cy={cy} r={5} fill="var(--series-3)" stroke="var(--surface-1)" strokeWidth={2} />
+              <circle cx={x(r.lift_lebaran)} cy={cy} r={5} fill="var(--series-2)" stroke="var(--surface-1)" strokeWidth={2} />
+              <text x={x(r.lift_lebaran) + 9} y={cy + 3} fontSize={10} fill="var(--text-primary)">{fmtNum(r.lift_lebaran, 2)}×</text>
+            </g>
+          );
+        })}
+      </svg>
     </div>
   );
 }
